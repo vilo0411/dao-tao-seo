@@ -1,0 +1,192 @@
+---
+order: '01'
+title: 'Quy trình SEO tổng thể'
+summary: 'Ba trụ cột và bốn giai đoạn của một dự án SEO chuẩn: từ nghiên cứu hiện trạng, lượng hóa mục tiêu, triển khai đến review và điều chỉnh.'
+pillar: 'Nền tảng'
+level: 'Cơ bản'
+icon: '🧭'
+readingTime: 14
+source: 'Tài liệu nội bộ'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import StepExplorer from '../../components/StepExplorer.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Đây là quy trình chuẩn của công ty — khung xương của mọi dự án SEO bạn sẽ tham gia. Nắm chắc quy trình này để hiểu mỗi công việc cụ thể (nghiên cứu từ khóa, viết bài, xây link...) nằm ở đâu trong bức tranh lớn.
+
+<Objectives>
+- Nêu được 3 trụ cột và vì sao phải đánh giá **tách bạch** từng trụ cột.
+- Kể tên 4 giai đoạn dự án và câu hỏi cốt lõi của mỗi giai đoạn.
+- Hiểu đầu ra Giai đoạn 1 (bảng khoảng cách) là đầu vào để lượng hóa mục tiêu.
+- Giải thích vì sao SEO là **vòng lặp**, không phải đường thẳng.
+</Objectives>
+
+## Vì sao lại là 3 trụ cột?
+
+SEO được vận hành dựa trên 3 trụ cột chính: **Content, Backlink và Technical.**
+
+Kết quả SEO chỉ đạt được khi cả ba trụ cột cùng đạt chuẩn — nội dung tốt nhưng website chạy chậm hoặc thiếu backlink hỗ trợ vẫn không mang lại hiệu quả như kỳ vọng. Do đó, mỗi trụ cột cần được đánh giá, lượng hóa và theo dõi **riêng biệt**, thay vì gộp chung như cách triển khai SEO truyền thống.
+
+<Callout type="note">
+Đây là tư tưởng xuyên suốt: thay vì hỏi "dự án SEO thế nào rồi?", ta hỏi ba câu tách bạch — Content đang ở đâu? Backlink đang ở đâu? Technical đang ở đâu? Nhờ vậy mới phân bổ nguồn lực đúng chỗ.
+</Callout>
+
+## Bốn giai đoạn của dự án
+
+| Giai đoạn | Câu hỏi cốt lõi | Hạng mục |
+| :-- | :-- | :-- |
+| **1. Nghiên cứu & đánh giá hiện trạng** | Website đang ở đâu, đối thủ đang ở đâu? | Nghiên cứu đối thủ, nghiên cứu từ khóa, audit technical |
+| **2. Chốt mục tiêu & lượng hóa** | Cần đạt gì? Bao nhiêu bài viết, bao nhiêu backlink? | Chốt OKRs/KPI tổng, tính số bài / số link / checklist audit / chi phí / thời gian |
+| **3. Triển khai** | Ai làm gì, theo thứ tự nào? | Content Action, Backlink Action, Technical Action |
+| **4. Review & điều chỉnh** | Dự án có đi đúng kế hoạch không? Mục tiêu tiếp theo? | Review định kỳ và tổng kết dự án |
+
+<StepExplorer steps={[
+  { icon: '🔎', title: 'Nghiên cứu', sub: 'Hiện trạng', points: [
+    { label: 'Câu hỏi cốt lõi', text: 'Website đang ở đâu, đối thủ đang ở đâu?' },
+    { label: 'Hạng mục', text: 'Nghiên cứu đối thủ, nghiên cứu từ khóa, audit technical.' },
+    { label: 'Đầu ra', text: 'Bảng tổng hợp khoảng cách theo từng trụ cột (Content / Backlink / Technical).' },
+  ]},
+  { icon: '🎯', title: 'Lượng hóa', sub: 'Mục tiêu', points: [
+    { label: 'Câu hỏi cốt lõi', text: 'Cần đạt gì? Bao nhiêu bài viết, bao nhiêu backlink?' },
+    { label: 'Hạng mục', text: 'Chốt OKRs/KPI tổng, tính số bài / số link / chi phí / thời gian.' },
+    { label: 'Ví dụ', text: '45 bài/quý · 30 backlink/quý · tốc độ tải < 2s.' },
+  ]},
+  { icon: '🚀', title: 'Triển khai', sub: 'Song song', points: [
+    { label: 'Câu hỏi cốt lõi', text: 'Ai làm gì, theo thứ tự nào?' },
+    { label: 'Hạng mục', text: 'Content Action · Backlink Action · Technical Action (chạy song song).' },
+    { label: 'Lưu ý', text: 'Cần Technical ổn định trước để bài viết được index tốt.' },
+  ]},
+  { icon: '🔄', title: 'Review', sub: 'Điều chỉnh', points: [
+    { label: 'Câu hỏi cốt lõi', text: 'Dự án có đi đúng kế hoạch không? Mục tiêu tiếp theo?' },
+    { label: 'Hạng mục', text: 'Review định kỳ (tuần/tháng) và tổng kết cuối chu kỳ OKRs.' },
+    { label: 'Lưu ý', text: 'Kết thúc GĐ4 là bắt đầu chu kỳ mới — SEO là vòng lặp.' },
+  ]},
+]} />
+
+## Giai đoạn 1: Nghiên cứu & Đánh giá hiện trạng
+
+Giai đoạn này xác định vị trí hiện tại của website so với đối thủ, làm cơ sở cho việc đặt mục tiêu ở Giai đoạn 2.
+
+<Callout type="note">
+Giai đoạn 1 **luôn được thực hiện đầy đủ** — áp dụng cho cả website mới lẫn website đã vận hành lâu năm — và được lặp lại mỗi khi bắt đầu một chu kỳ OKRs mới hoặc mở rộng sang topic mới.
+</Callout>
+
+### Nghiên cứu đối thủ
+
+Xác định đối thủ cạnh tranh (trực tiếp và gián tiếp), phân tích mức độ triển khai SEO của họ theo đúng 3 trụ cột:
+
+- **Content:** mức độ phủ topic và độ sâu nội dung của đối thủ, so với website hiện tại.
+- **Backlink:** số lượng Referring Domains (RD), Domain Rating (DR) và chất lượng backlink của đối thủ.
+- **Technical:** cấu trúc website, tốc độ tải trang, UI/UX so với website hiện tại.
+
+> Chi tiết đầy đủ ở **Module 03 — Nghiên cứu đối thủ cạnh tranh.**
+
+### Nghiên cứu từ khóa
+
+Xác định các từ khóa, cụm từ tìm kiếm liên quan tới sản phẩm/dịch vụ. Quy trình gồm 4 bước: xác định mục tiêu, brainstorm chủ quan, mở rộng bằng công cụ, và gom nhóm/xếp ưu tiên.
+
+> Chi tiết đầy đủ ở **Module 02 — Nghiên cứu từ khóa.**
+
+### Audit Technical hiện trạng
+
+Kiểm tra nhanh các vấn đề kỹ thuật cơ bản: tốc độ tải, lỗi crawl, cấu trúc URL, thẻ meta, tình trạng index. Mục đích là có đủ dữ liệu để xác định khoảng cách kỹ thuật giữa website và đối thủ.
+
+<Callout type="tip" title="Đầu ra Giai đoạn 1">
+Một **bảng tổng hợp khoảng cách theo từng trụ cột**: số bài viết & độ phủ topic (Content), số RD & DR (Backlink), tốc độ tải & chỉ số kỹ thuật (Technical) — tất cả so với đối thủ. Bảng này là đầu vào trực tiếp cho việc lượng hóa mục tiêu ở Giai đoạn 2.
+</Callout>
+
+## Giai đoạn 2: Chốt mục tiêu & Lượng hóa
+
+Mục tiêu tổng thể cần được chuyển hóa thành chỉ số cụ thể cho từng trụ cột. Việc lượng hóa rõ ràng giúp đo lường tiến độ chính xác và phân bổ nguồn lực hợp lý.
+
+### Chốt mục tiêu tổng (OKRs/KPI)
+
+Thiết lập mục tiêu SEO theo phương pháp OKRs: thứ hạng mục tiêu, traffic mục tiêu (theo quý/năm)...
+
+### Lượng hóa theo 3 trụ cột
+
+Từ mục tiêu tổng và phân tích đối thủ ở Giai đoạn 1, tính ra số liệu cụ thể:
+
+| Trụ cột | Câu hỏi lượng hóa | Ví dụ đầu ra |
+| :-- | :-- | :-- |
+| **Content** | Cần bao nhiêu bài, về topic nào, để lấp khoảng cách phủ content với đối thủ? | 45 bài/quý, ưu tiên 3 topic cluster chính |
+| **Backlink** | Cần bao nhiêu link, loại nào, để rút ngắn khoảng cách RD/DR? | 30 backlink/quý, ưu tiên báo chí & guest post |
+| **Technical** | Website cần đạt yếu tố kỹ thuật gì? Thêm/cập nhật/loại bỏ gì? | Tốc độ tải &lt; 2s, sạch lỗi crawl, chuẩn Core Web Vitals |
+
+## Giai đoạn 3: Triển khai
+
+Ba trụ cột được triển khai **song song**. Giữa chúng có một điều kiện phụ thuộc cần lưu ý khi lập tiến độ (ví dụ: cần Technical ổn định trước khi đẩy mạnh Content để bài viết được index tốt).
+
+<Collapsible title="Chi tiết công việc & đầu ra từng trụ cột">
+
+**Technical**
+- *Mô tả:* Audit, sửa lỗi, tối ưu code, kiểm tra tốc độ — thực hiện định kỳ xuyên suốt dự án, áp dụng cho cả website mới và website đã chạy lâu.
+- *Đầu ra:* File checklist các yếu tố kỹ thuật cần cập nhật, bổ sung.
+
+**Content**
+- *Mô tả:* Viết bài theo kế hoạch đã lượng hóa → đăng tải → tối ưu Onpage (URL, Title, Heading, hình ảnh, tốc độ) → xây dựng internal link theo topic cluster.
+- *Đầu ra:* File kế hoạch content SEO triển khai chi tiết.
+
+**Backlink**
+- *Mô tả:* Tìm nguồn link chất lượng (báo chí, guest post, profile...) và xây dựng backlink trỏ về website.
+- *Đầu ra:* File quản lý triển khai backlink.
+
+</Collapsible>
+
+## Giai đoạn 4: Review & Điều chỉnh
+
+### Review định kỳ
+
+Theo dõi tiến độ theo chu kỳ (thường theo tuần/tháng): so sánh số liệu thực tế với mục tiêu đã lượng hóa, phát hiện trụ cột nào đang chậm để điều chỉnh nguồn lực. Đây là lúc kỹ năng **phân tích chỉ số** (Module 07) phát huy tác dụng.
+
+### Tổng kết dự án
+
+Cuối chu kỳ OKRs: đánh giá tổng thể kết quả đạt được so với mục tiêu, rút bài học, và xác định mục tiêu cho chu kỳ tiếp theo — quay lại Giai đoạn 1 cho topic/mục tiêu mới.
+
+<Callout type="warn" title="SEO là vòng lặp, không phải đường thẳng">
+Kết thúc Giai đoạn 4 không phải "xong dự án" mà là **bắt đầu chu kỳ mới**. Thị trường, đối thủ và thuật toán Google luôn thay đổi, nên nghiên cứu và điều chỉnh phải lặp lại định kỳ.
+</Callout>
+
+<Scenario title="Đặt công việc vào đúng giai đoạn">
+Đội SEO của bạn vừa chạy PageSpeed Insights và Ahrefs, lập xong một bảng: GiayViet có 120 bài (đối thủ 400 bài), 15 <Term k="rd" /> (đối thủ 90), tốc độ tải 5s (đối thủ 2s).
+
+**Câu hỏi:** Bảng này là đầu ra của **giai đoạn nào**? Và nó phục vụ trực tiếp cho việc gì ở giai đoạn kế tiếp?
+
+<Fragment slot="answer">
+- **Giai đoạn 1 — Nghiên cứu & đánh giá hiện trạng.** Đây chính là "bảng khoảng cách theo 3 trụ cột" so với đối thủ.
+- **Phục vụ Giai đoạn 2 — Lượng hóa mục tiêu:** từ khoảng cách 280 bài, 75 RD, 3s tốc độ → tính ra cần bao nhiêu bài/quý, bao nhiêu backlink/quý, mục tiêu tốc độ cụ thể.
+- **Ý chính:** không lượng hóa mục tiêu bằng cảm tính — luôn dựa trên khoảng cách đo được với đối thủ.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Vì sao quy trình của công ty đánh giá 3 trụ cột (Content/Backlink/Technical) TÁCH BẠCH thay vì gộp chung?"
+  options={[
+    { text: 'Để báo cáo cho đẹp, nhiều số liệu hơn', explain: 'Không phải để trang trí — mục đích là phân bổ nguồn lực đúng chỗ.' },
+    { text: 'Để biết trụ cột nào đang yếu và phân bổ nguồn lực đúng chỗ', correct: true, explain: 'Chính xác! Tách bạch giúp trả lời "Content/Backlink/Technical đang ở đâu?" và dồn lực vào khâu yếu.' },
+    { text: 'Vì ba trụ cột không liên quan đến nhau', explain: 'Ngược lại — chúng phụ thuộc nhau; tách bạch chỉ để đo lường và phân bổ, không phải vì chúng độc lập.' },
+  ]}
+/>
+
+<Quiz
+  question="Đầu ra của Giai đoạn 1 (bảng khoảng cách 3 trụ cột) được dùng làm gì?"
+  options={[
+    { text: 'Làm đầu vào để lượng hóa mục tiêu ở Giai đoạn 2', correct: true, explain: 'Đúng! Biết khoảng cách với đối thủ mới tính được cần bao nhiêu bài / link / cải thiện kỹ thuật.' },
+    { text: 'Chỉ để lưu trữ, không dùng lại', explain: 'Bảng khoảng cách là đầu vào trực tiếp cho việc lượng hóa ở GĐ2, không phải để lưu trữ.' },
+    { text: 'Để gửi cho đối thủ tham khảo', explain: 'Đây là tài liệu nội bộ phục vụ lập mục tiêu, không chia sẻ ra ngoài.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 01
+
+- [ ] Thuộc 3 trụ cột và hiểu vì sao phải đánh giá **tách bạch** từng trụ cột.
+- [ ] Thuộc 4 giai đoạn và câu hỏi cốt lõi của mỗi giai đoạn.
+- [ ] Hiểu đầu ra Giai đoạn 1 (bảng khoảng cách) là đầu vào để lượng hóa Giai đoạn 2.
+- [ ] Hiểu Giai đoạn 3 triển khai 3 trụ cột song song và có phụ thuộc lẫn nhau.

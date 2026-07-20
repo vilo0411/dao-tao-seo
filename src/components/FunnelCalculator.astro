@@ -1,0 +1,223 @@
+---
+// Máy tính phễu SEO tương tác — chỉnh Impressions / CTR / tỷ lệ chuyển đổi / AOV
+// để thấy Clicks → Đơn → Doanh thu đổi theo, và khâu nào đang "rò rỉ" mạnh nhất.
+// Số liệu khởi tạo theo ví dụ GiayViet ở Module 07.
+const inputs = [
+  { key: 'impr', label: 'Impressions (lượt hiển thị)', min: 0, max: 50000, step: 500, value: 10000, unit: '' },
+  { key: 'ctr', label: 'CTR (%)', min: 0, max: 20, step: 0.1, value: 4, unit: '%' },
+  { key: 'conv', label: 'Tỷ lệ chuyển đổi (%)', min: 0, max: 15, step: 0.1, value: 3, unit: '%' },
+  { key: 'aov', label: 'Giá trị đơn TB — AOV (đồng)', min: 100000, max: 5000000, step: 50000, value: 1500000, unit: 'đ' },
+];
+---
+
+<div class="fcalc" data-fcalc>
+  <div class="fcalc__controls">
+    {inputs.map((i) => (
+      <div class="fcalc__ctrl" data-fcalc-ctrl={i.key}>
+        <div class="fcalc__ctrl-head">
+          <label for={`fc-${i.key}`}>{i.label}</label>
+          <span class="fcalc__ctrl-val" data-fcalc-val={i.key}></span>
+        </div>
+        <input id={`fc-${i.key}`} type="range" class="fcalc__range"
+          min={i.min} max={i.max} step={i.step} value={i.value}
+          data-fcalc-input={i.key} data-unit={i.unit} />
+      </div>
+    ))}
+  </div>
+
+  <div class="fcalc__results">
+    <div class="fcalc__stage" data-stage="clicks">
+      <div class="fcalc__stage-top">
+        <span class="fcalc__stage-name">Clicks</span>
+        <span class="fcalc__stage-formula">Impressions × CTR</span>
+      </div>
+      <span class="fcalc__stage-num" data-fcalc-out="clicks">—</span>
+    </div>
+    <div class="fcalc__arrow" aria-hidden="true">↓</div>
+    <div class="fcalc__stage" data-stage="orders">
+      <div class="fcalc__stage-top">
+        <span class="fcalc__stage-name">Đơn hàng</span>
+        <span class="fcalc__stage-formula">Clicks × Tỷ lệ chuyển đổi</span>
+      </div>
+      <span class="fcalc__stage-num" data-fcalc-out="orders">—</span>
+    </div>
+    <div class="fcalc__arrow" aria-hidden="true">↓</div>
+    <div class="fcalc__stage fcalc__stage--rev" data-stage="revenue">
+      <div class="fcalc__stage-top">
+        <span class="fcalc__stage-name">Doanh thu</span>
+        <span class="fcalc__stage-formula">Đơn × AOV</span>
+      </div>
+      <span class="fcalc__stage-num" data-fcalc-out="revenue">—</span>
+    </div>
+  </div>
+
+  <p class="fcalc__insight" data-fcalc-insight></p>
+</div>
+
+<script>
+  function initFcalc(root: HTMLElement) {
+    const get = (k: string) =>
+      Number(root.querySelector<HTMLInputElement>(`[data-fcalc-input="${k}"]`)!.value);
+
+    const fmtInt = (n: number) => Math.round(n).toLocaleString('vi-VN');
+    const fmtMoney = (n: number) => Math.round(n).toLocaleString('vi-VN') + 'đ';
+
+    function setVal(k: string, text: string) {
+      const el = root.querySelector<HTMLElement>(`[data-fcalc-val="${k}"]`);
+      if (el) el.textContent = text;
+    }
+    function setOut(k: string, text: string) {
+      const el = root.querySelector<HTMLElement>(`[data-fcalc-out="${k}"]`);
+      if (el) el.textContent = text;
+    }
+
+    function update() {
+      const impr = get('impr');
+      const ctr = get('ctr');
+      const conv = get('conv');
+      const aov = get('aov');
+
+      setVal('impr', fmtInt(impr));
+      setVal('ctr', ctr.toFixed(1) + '%');
+      setVal('conv', conv.toFixed(1) + '%');
+      setVal('aov', fmtMoney(aov));
+
+      const clicks = impr * (ctr / 100);
+      const orders = clicks * (conv / 100);
+      const revenue = orders * aov;
+
+      setOut('clicks', fmtInt(clicks));
+      setOut('orders', fmtInt(orders) + ' đơn');
+      setOut('revenue', fmtMoney(revenue));
+
+      // Gợi ý: khâu nào "rò rỉ" mạnh nhất — tỷ lệ giữ lại thấp nhất giữa các bước
+      const insight = root.querySelector<HTMLElement>('[data-fcalc-insight]')!;
+      const dropCTR = 1 - ctr / 100;   // rơi rụng ở bước Impressions→Clicks
+      const dropConv = 1 - conv / 100; // rơi rụng ở bước Clicks→Đơn
+      let msg = '';
+      if (impr === 0 || ctr === 0) {
+        msg = '💡 Chưa có click nào — tăng Impressions (đầu phễu) hoặc CTR (Title/Meta hấp dẫn hơn).';
+      } else if (dropCTR >= dropConv) {
+        msg = `💡 Rò rỉ lớn nhất ở bước <b>Hiển thị → Click</b>: cứ 100 lượt hiển thị chỉ ${ctr.toFixed(1)} lượt bấm. Cải thiện Title/Meta & thứ hạng để tăng CTR.`;
+      } else {
+        msg = `💡 Rò rỉ lớn nhất ở bước <b>Click → Đơn</b>: cứ 100 người vào chỉ ${conv.toFixed(1)} người mua. Tối ưu trang bán hàng (CRO): giá, nút mua, đánh giá.`;
+      }
+      insight.innerHTML = msg;
+    }
+
+    root.querySelectorAll<HTMLInputElement>('[data-fcalc-input]').forEach((el) =>
+      el.addEventListener('input', update)
+    );
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-fcalc]').forEach(initFcalc);
+</script>
+
+<style>
+  .fcalc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .fcalc__ctrl { margin-bottom: 16px; }
+  .fcalc__ctrl:last-child { margin-bottom: 0; }
+  .fcalc__ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    gap: 10px;
+  }
+  .fcalc__ctrl-head label { font-size: 0.82rem; color: var(--text-muted); }
+  .fcalc__ctrl-val {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .fcalc__range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .fcalc__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    cursor: grab;
+  }
+  .fcalc__range::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg-elevated);
+    cursor: grab;
+  }
+
+  .fcalc__results { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  .fcalc__stage {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .fcalc__stage--rev {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .fcalc__stage-top { display: flex; flex-direction: column; gap: 2px; }
+  .fcalc__stage-name { font-weight: 700; font-size: 0.9rem; }
+  .fcalc__stage-formula { font-size: 0.7rem; color: var(--text-faint); }
+  .fcalc__stage-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .fcalc__stage--rev .fcalc__stage-num { color: var(--accent); }
+  .fcalc__arrow {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .fcalc__insight {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--note-bg);
+    border: 1px solid var(--note-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+  }
+
+  @media (max-width: 620px) {
+    .fcalc { grid-template-columns: 1fr; }
+  }
+</style>

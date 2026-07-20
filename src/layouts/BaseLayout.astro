@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+}
+const { title, description = 'Khóa đào tạo SEO nội bộ cho nhân sự mới.', current } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <!-- Đặt theme trước khi render để tránh nháy sáng/tối -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('dao-tao-seo:theme');
+          if (t) document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <Sidebar current={current} />
+      <main class="main">
+        <slot />
+      </main>
+    </div>
+
+    <script>
+      import { initProgress } from '../scripts/progress.js';
+
+      // --- Tiến độ ---
+      initProgress();
+
+      // --- Menu mobile ---
+      const toggle = document.querySelector('[data-nav-toggle]');
+      const sidebar = document.querySelector('[data-sidebar]');
+      const backdrop = document.querySelector('[data-sidebar-backdrop]');
+      function closeNav() {
+        sidebar?.classList.remove('is-open');
+        backdrop?.classList.remove('is-open');
+      }
+      toggle?.addEventListener('click', () => {
+        sidebar?.classList.toggle('is-open');
+        backdrop?.classList.toggle('is-open');
+      });
+      backdrop?.addEventListener('click', closeNav);
+
+      // --- Đổi giao diện sáng/tối ---
+      const themeBtn = document.querySelector('[data-theme-toggle]');
+      const themeIcon = document.querySelector('[data-theme-icon]');
+      const themeLabel = document.querySelector('[data-theme-label]');
+      function currentTheme() {
+        return (
+          document.documentElement.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        );
+      }
+      function paintThemeBtn() {
+        const isDark = currentTheme() === 'dark';
+        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        if (themeLabel) themeLabel.textContent = isDark ? 'Giao diện sáng' : 'Giao diện tối';
+      }
+      paintThemeBtn();
+      themeBtn?.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('dao-tao-seo:theme', next);
+        } catch (e) {}
+        paintThemeBtn();
+      });
+    </script>
+  </body>
+</html>

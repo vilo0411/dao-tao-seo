@@ -1,0 +1,114 @@
+---
+// Thuật ngữ có tooltip — di chuột / focus / chạm để xem định nghĩa ngắn ngay trong bài.
+// Cách dùng:
+//   <Term k="rd" />                → hiện "RD" + định nghĩa từ từ điển
+//   <Term k="rd">Referring Domains</Term>  → hiện chữ tùy ý, định nghĩa từ từ điển
+//   <Term def="Giải thích..." full="Tên đầy đủ">chữ</Term>  → tự truyền định nghĩa
+import { glossary } from '../glossary';
+interface Props {
+  k?: string;
+  def?: string;
+  full?: string;
+}
+const { k, def, full } = Astro.props;
+const entry = k ? glossary[k] : undefined;
+if (k && !entry) {
+  throw new Error(`<Term k="${k}" /> không có trong glossary.ts`);
+}
+const label = entry?.label ?? '';
+const definition = def ?? entry?.def ?? '';
+const fullName = full ?? entry?.full;
+const hasDefault = Astro.slots.has('default');
+---
+
+<button type="button" class="term" data-term aria-label={`Thuật ngữ: ${definition}`}>
+  <span class="term__label">{hasDefault ? <slot /> : label}</span>
+  <span class="term__pop" role="tooltip">
+    {fullName && <span class="term__full">{fullName}</span>}
+    <span class="term__def">{definition}</span>
+  </span>
+</button>
+
+<script>
+  // Trên thiết bị cảm ứng: chạm để mở/đóng; chạm ra ngoài để đóng.
+  document.querySelectorAll<HTMLElement>('[data-term]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const open = el.classList.contains('is-open');
+      document.querySelectorAll('[data-term].is-open').forEach((o) => o.classList.remove('is-open'));
+      if (!open) el.classList.add('is-open');
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-term]')) {
+      document.querySelectorAll('[data-term].is-open').forEach((o) => o.classList.remove('is-open'));
+    }
+  });
+</script>
+
+<style>
+  .term {
+    position: relative;
+    display: inline;
+    font: inherit;
+    color: var(--accent);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .term:hover, .term:focus-visible { color: var(--accent-hover); }
+  .term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  .term__pop {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    z-index: 40;
+    width: max-content;
+    max-width: 260px;
+    text-align: left;
+    background: var(--text);
+    color: var(--bg);
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    white-space: normal;
+  }
+  .term__pop::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--text);
+  }
+  .term:hover .term__pop,
+  .term:focus-visible .term__pop,
+  .term.is-open .term__pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .term__full {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .term__def { display: block; opacity: 0.92; }
+
+  @media (max-width: 520px) {
+    .term__pop { max-width: 220px; }
+  }
+</style>

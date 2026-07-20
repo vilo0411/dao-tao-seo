@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const terms = [
+  { abbr: 'SEO', full: 'Search Engine Optimization', desc: 'Tối ưu hóa website để lên hạng cao trên kết quả tìm kiếm tự nhiên.' },
+  { abbr: 'SERP', full: 'Search Engine Results Page', desc: 'Trang kết quả tìm kiếm.' },
+  { abbr: 'GSC', full: 'Google Search Console', desc: 'Công cụ Google báo cáo dữ liệu tìm kiếm (bốn chỉ số gốc: impressions, clicks, CTR, position).' },
+  { abbr: 'GA4', full: 'Google Analytics 4', desc: 'Đo lưu lượng và hành vi người dùng trên website.' },
+  { abbr: 'Impression', full: '—', desc: 'Một lần trang hiển thị trên SERP.' },
+  { abbr: 'Click', full: '—', desc: 'Một lần người dùng nhấp vào kết quả trên SERP.' },
+  { abbr: 'CTR', full: 'Click-Through Rate', desc: 'Tỷ lệ nhấp = Clicks ÷ Impressions.' },
+  { abbr: 'Position', full: '—', desc: 'Vị trí trung bình của trang trên SERP.' },
+  { abbr: 'Canonical URL', full: '—', desc: 'URL chuẩn do Google chọn đại diện cho một nội dung (khi có nhiều bản trùng).' },
+  { abbr: 'Session', full: '—', desc: 'Một lượt truy cập (không phải một người).' },
+  { abbr: 'User', full: '—', desc: 'Một người dùng (một cặp thiết bị + trình duyệt).' },
+  { abbr: 'Engaged Session', full: '—', desc: 'Lượt truy cập có tương tác thực sự — thay cho Bounce Rate cũ.' },
+  { abbr: 'Quality Traffic', full: '—', desc: 'Ở lại ≥30 giây VÀ cuộn ≥50% trang — chặt hơn engaged session.' },
+  { abbr: 'Search Intent', full: '—', desc: 'Ý định ẩn sau một truy vấn: thông tin, điều hướng, thương mại, giao dịch.' },
+  { abbr: 'Keyword', full: '—', desc: 'Từ/cụm từ người dùng gõ vào ô tìm kiếm.' },
+  { abbr: 'Seed Keyword', full: '—', desc: 'Từ khóa hạt giống ban đầu để mở rộng bộ từ khóa.' },
+  { abbr: 'Topic Cluster', full: '—', desc: 'Nhóm bài viết cùng chủ đề, liên kết quanh một trang trụ (pillar page).' },
+  { abbr: 'E-E-A-T', full: 'Experience, Expertise, Authoritativeness, Trust', desc: 'Bộ tiêu chí Google đánh giá chất lượng & độ tin cậy nội dung.' },
+  { abbr: 'Onpage SEO', full: '—', desc: 'Tối ưu ngay trên trang: title, meta, heading, URL, ảnh, internal link.' },
+  { abbr: 'Technical SEO', full: '—', desc: 'Tối ưu kỹ thuật giúp Google crawl/index/hiển thị trang tốt hơn.' },
+  { abbr: 'LCP / INP / CLS', full: 'Core Web Vitals', desc: 'Tốc độ tải / độ phản hồi / độ ổn định bố cục.' },
+  { abbr: 'Crawl', full: '—', desc: 'Googlebot đi theo link để phát hiện và tải nội dung trang.' },
+  { abbr: 'Index', full: '—', desc: 'Google lưu và phân loại trang vào chỉ mục; chưa index = không hiển thị.' },
+  { abbr: 'Sitemap', full: 'XML Sitemap', desc: 'File liệt kê các URL của website để Google crawl hiệu quả.' },
+  { abbr: 'Robots.txt', full: '—', desc: 'File chỉ dẫn bot được/không được crawl phần nào của website.' },
+  { abbr: 'Structured Data', full: 'Schema Markup', desc: 'Mã đánh dấu giúp Google hiểu nội dung & hiển thị rich result.' },
+  { abbr: 'Redirect 301', full: '—', desc: 'Chuyển hướng vĩnh viễn từ URL cũ sang URL mới (giữ giá trị SEO).' },
+  { abbr: 'Backlink', full: '—', desc: 'Link từ website khác trỏ về trang của bạn — phiếu tín nhiệm.' },
+  { abbr: 'RD / DR', full: 'Referring Domains / Domain Rating', desc: 'Số tên miền trỏ về và điểm uy tín tên miền (Ahrefs).' },
+  { abbr: 'Anchor Text', full: '—', desc: 'Đoạn chữ được gắn link.' },
+  { abbr: 'Dofollow / Nofollow', full: '—', desc: 'Thuộc tính link truyền / không truyền giá trị SEO.' },
+  { abbr: 'Cannibalization', full: '—', desc: 'Nhiều trang cùng domain cạnh tranh nhau cho một truy vấn.' },
+  { abbr: 'Content Decay', full: '—', desc: 'Trang mất traffic dần theo thời gian.' },
+  { abbr: 'Intent Shift', full: '—', desc: 'Ý định tìm kiếm sau một từ khóa thay đổi theo thời gian.' },
+  { abbr: 'Conversion', full: '—', desc: 'Khách thực hiện hành động mong muốn: mua, để lại liên hệ...' },
+  { abbr: 'CAC / CPL / CPC', full: '—', desc: 'Chi phí mỗi khách hàng / mỗi lead / mỗi click.' },
+  { abbr: 'AOV / LTV', full: '—', desc: 'Giá trị đơn trung bình / giá trị khách trong vòng đời.' },
+  { abbr: 'Attribution', full: '—', desc: 'Cách phân bổ đóng góp của đơn hàng cho các kênh marketing.' },
+  { abbr: 'Zero-Click Search', full: '—', desc: 'Người dùng đọc câu trả lời ngay trên SERP/AI, không nhấp vào website.' },
+  { abbr: 'GEO / AEO', full: 'Generative / Answer Engine Optimization', desc: 'Tối ưu để thương hiệu được nhắc trong câu trả lời của AI.' },
+  { abbr: 'PageRank', full: '—', desc: 'Thuật toán gốc của Google: xếp hạng dựa trên số lượng & chất lượng link trỏ về.' },
+  { abbr: 'Core Update', full: 'Broad Core Update', desc: 'Đợt cập nhật lớn, định kỳ đánh giá lại chất lượng tổng thể — không nhắm lỗi cụ thể.' },
+  { abbr: 'Helpful Content', full: 'Helpful Content System', desc: 'Hệ thống ưu tiên nội dung viết cho người dùng, hạ nội dung viết chỉ để lên hạng.' },
+  { abbr: 'Manual Action', full: '—', desc: 'Án phạt thủ công của Google; báo trong GSC, có thể gửi reconsideration request.' },
+  { abbr: 'Striking Distance', full: '—', desc: 'Từ khóa ở vị trí ~5–15 — gần trang 1, dễ đẩy lên nhất khi tối ưu.' },
+  { abbr: 'Content Pruning', full: '—', desc: 'Rà soát rồi cắt/gộp/xóa nội dung kém để nâng chất lượng tổng thể của site.' },
+  { abbr: 'OKR / KPI', full: 'Objectives and Key Results / Key Performance Indicator', desc: 'Khung đặt mục tiêu và chỉ số đo hiệu quả then chốt.' },
+  { abbr: 'RACI', full: '—', desc: 'Ma trận phân vai: Responsible, Accountable, Consulted, Informed (mỗi việc một A).' },
+  { abbr: 'Roadmap', full: '—', desc: 'Lộ trình SEO chia giai đoạn, gắn mục tiêu với đầu việc và nguồn lực.' },
+];
+---
+
+<BaseLayout title="Thuật ngữ SEO · Đào tạo SEO" current="thuat-ngu">
+  <div class="content-wrap">
+    <div class="module-head">
+      <span class="module-head__num">Tra cứu nhanh</span>
+      <h1>📖 Thuật ngữ SEO</h1>
+      <p class="text-muted">
+        Bảng từ viết tắt và khái niệm dùng xuyên suốt khóa học. Gặp thuật ngữ lạ ở bất kỳ module nào, hãy quay lại đây.
+      </p>
+    </div>
+
+    <div class="prose">
+      <table>
+        <thead>
+          <tr>
+            <th>Viết tắt / Thuật ngữ</th>
+            <th>Tên đầy đủ</th>
+            <th>Ý nghĩa</th>
+          </tr>
+        </thead>
+        <tbody>
+          {terms.map((t) => (
+            <tr>
+              <td><strong>{t.abbr}</strong></td>
+              <td>{t.full}</td>
+              <td>{t.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .module-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .module-head__num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .module-head h1 { margin: 8px 0 10px; }
+</style>

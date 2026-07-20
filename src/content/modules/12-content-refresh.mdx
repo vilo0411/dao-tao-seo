@@ -1,0 +1,143 @@
+---
+order: '12'
+title: 'Tối ưu nội dung cũ (Content Refresh)'
+summary: 'Nội dung cũ là mỏ vàng bị bỏ quên: hiểu content decay & cannibalization, ba quyết định Refresh / Consolidate / Prune, cách chọn bài "striking distance" để đẩy nhanh và quy trình làm mới một bài.'
+pillar: 'Content'
+level: 'Trung cấp'
+icon: '🔄'
+readingTime: 15
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import StepExplorer from '../../components/StepExplorer.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Người mới thường nghĩ SEO nội dung = **viết bài mới**. Nhưng khi site đã có hàng trăm bài, **tối ưu bài cũ thường cho ROI cao hơn viết mới**: bài đã được index, đã có chút thứ hạng, chỉ cần một cú đẩy là lên trang 1. Module này dạy cách biến kho nội dung cũ thành mỏ vàng — và dọn sạch những bài đang kéo cả site đi xuống.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+Nội dung mất traffic dần theo thời gian (<Term k="decay">content decay</Term>) và đôi khi các bài tự cạnh tranh nhau (<Term k="cannibalization" />). Với mỗi bài cũ, chọn 1 trong 3: **Refresh** (làm mới), **Consolidate** (gộp nhiều bài yếu thành 1 bài mạnh), hoặc **Prune** (cắt — xóa/redirect bài vô giá trị). Ưu tiên đẩy các từ khóa **<Term k="striking">striking distance</Term>** (vị trí ~5–15) vì chúng gần trang 1 nhất. Ít bài chất lượng > nhiều bài mỏng.
+</Callout>
+
+<Objectives>
+- Giải thích **content decay** và **cannibalization** — hai lý do phải chăm nội dung cũ.
+- Ra quyết định đúng giữa **Refresh / Consolidate / Prune** cho từng bài.
+- Dùng GSC tìm bài **striking distance** để đẩy nhanh với ít công nhất.
+- Thực hiện quy trình **refresh một bài** và **xử lý cannibalization**.
+</Objectives>
+
+## 1. Vì sao nội dung cũ cần được chăm
+
+**<Term k="decay">Content decay</Term> — nội dung "hao mòn".** Một bài từng top 3 sẽ dần tụt nếu: thông tin lỗi thời (số liệu, giá, năm), đối thủ viết bài mới đầy đủ hơn, hoặc ý định tìm kiếm thay đổi. Traffic không mất đột ngột mà **rò rỉ từ từ** — dễ bị bỏ qua nếu chỉ nhìn tổng traffic.
+
+**<Term k="cannibalization" /> — các bài tự "ăn thịt" nhau.** Khi nhiều trang cùng site nhắm cùng một truy vấn, Google bối rối không biết xếp trang nào, làm **cả hai đều yếu**. Ví dụ GiayViet.com có 3 bài: "cách chọn giày chạy bộ", "chọn giày chạy bộ sao cho đúng", "hướng dẫn chọn giày chạy bộ" — chúng chia nhỏ tín hiệu thay vì dồn vào một bài mạnh.
+
+<Callout type="tip">
+Refresh một bài đã có nền tảng thường **nhanh và rẻ hơn** viết bài mới từ số 0 — vì bài cũ đã được index, đã có backlink, đã có chút thứ hạng để đẩy tiếp.
+</Callout>
+
+## 2. Ba quyết định: Refresh / Consolidate / Prune
+
+Với mỗi bài cũ, chọn **một** hướng:
+
+| Quyết định | Khi nào dùng | Hành động |
+| :-- | :-- | :-- |
+| **Refresh** (làm mới) | Bài có tiềm năng, chủ đề còn giá trị nhưng đã cũ/thiếu | Cập nhật nội dung, bổ sung, tối ưu lại onpage — giữ nguyên URL |
+| **Consolidate** (gộp) | Nhiều bài yếu cùng chủ đề, gây <Term k="cannibalization" /> | Gộp thành 1 bài mạnh nhất, <Term k="redirect">301</Term> các URL còn lại về đó |
+| **Prune** (cắt tỉa) | Bài vô giá trị: không traffic, không link, lỗi thời, không cứu được | Xóa & 301 về trang liên quan, hoặc để 410 nếu không có trang thay thế |
+
+<Callout type="warn" title="Prune nghe đáng sợ nhưng cần thiết">
+Xóa bớt nội dung có thể **làm site khỏe hơn**. Hàng trăm bài mỏng, vô giá trị làm loãng chất lượng tổng thể (liên quan tới Helpful Content — Module 10) và lãng phí ngân sách crawl. <Term k="pruning">Content pruning</Term> đúng cách là dọn rác, không phải phá nhà. **Luôn 301 redirect** trang bị xóa về trang liên quan để không mất link và không tạo lỗi 404 hàng loạt.
+</Callout>
+
+## 3. Tìm bài "striking distance" — đẩy nhanh nhất
+
+Nguồn lực có hạn, nên bắt đầu từ nơi **ít công mà hiệu quả nhất**: các từ khóa **<Term k="striking">striking distance</Term>** — đang ở vị trí ~5–15. Chúng đã gần trang 1; một cú đẩy nhỏ có thể nhảy lên top 3, nơi phần lớn click nằm ở đó.
+
+<Collapsible title="Cách tìm bằng GSC — từng bước">
+
+1. Mở **<Term k="gsc" />** → Performance → thêm cột **Average Position**.
+2. Lọc các query/trang có **Position từ 5 đến 15**.
+3. Trong nhóm đó, ưu tiên trang có **Impressions cao** (nhu cầu lớn) nhưng **CTR/Clicks thấp** (đang bỏ lỡ traffic).
+4. Đây là danh sách refresh ưu tiên — "quả chín thấp" (low-hanging fruit).
+
+</Collapsible>
+
+<Callout type="note">
+Ngược lại, một trang ở **vị trí 40+** thường cần đầu tư lớn (nội dung + link) mới lên nổi — không phải "striking distance". Đừng dồn công vào đó trước khi vắt hết các quả chín thấp.
+</Callout>
+
+## 4. Quy trình refresh một bài
+
+<StepExplorer steps={[
+  { icon: '🔍', title: 'Chẩn đoán vì sao tụt', sub: 'Bước 1', points: [
+    { label: 'Việc làm', text: 'So bài của bạn với 3 bài đang top: họ có gì mình thiếu? Thông tin của mình có lỗi thời (năm, số liệu, giá) không? Ý định tìm kiếm đã đổi chưa?' },
+  ]},
+  { icon: '✍️', title: 'Cập nhật nội dung', sub: 'Bước 2', points: [
+    { label: 'Việc làm', text: 'Bổ sung phần còn thiếu, cập nhật số liệu mới, cắt phần lỗi thời/thừa, cải thiện E-E-A-T (Module 04). Thêm hình/ví dụ nếu giúp người đọc.' },
+    { label: 'Tránh', text: 'Đừng chỉ đổi năm trên tiêu đề mà không cải thiện thực chất — Google nhìn nội dung, không nhìn con số ngoài title.' },
+  ]},
+  { icon: '🏷️', title: 'Tối ưu onpage lại', sub: 'Bước 3', points: [
+    { label: 'Việc làm', text: 'Rà lại Title/Meta để tăng CTR (Module 04), heading, internal link tới/từ bài, alt ảnh. Giữ nguyên URL.' },
+  ]},
+  { icon: '🔗', title: 'Củng cố internal link', sub: 'Bước 4', points: [
+    { label: 'Việc làm', text: 'Trỏ thêm internal link từ các bài liên quan/mạnh về bài vừa refresh để bơm thêm tín hiệu.' },
+  ]},
+  { icon: '📅', title: 'Đề nghị index lại & theo dõi', sub: 'Bước 5', points: [
+    { label: 'Việc làm', text: 'Dùng URL Inspection trong GSC để yêu cầu Google crawl lại. Theo dõi vị trí/CTR sau 2–4 tuần.' },
+  ]},
+]} />
+
+## 5. Xử lý cannibalization
+
+Khi phát hiện nhiều bài cạnh tranh cùng truy vấn:
+
+1. **Xác định bài "vô địch"** — bài mạnh nhất (nhiều traffic/link/chất lượng nhất).
+2. **Gộp** nội dung tốt từ các bài yếu vào bài vô địch.
+3. **301 redirect** các URL yếu về bài vô địch — dồn toàn bộ tín hiệu về một chỗ.
+4. Nếu thực sự cần giữ nhiều bài, phân hóa rõ **ý định** mỗi bài và dùng internal link + <Term k="canonical" /> hợp lý.
+
+<Scenario title="30 bài blog, phần lớn không có traffic — làm gì?">
+GiayViet.com có blog 30 bài viết 2 năm trước. Kiểm tra GSC: 6 bài mang gần như toàn bộ traffic; 3 nhóm (mỗi nhóm 2–3 bài) nhắm cùng chủ đề và đang lẹt đẹt ở vị trí 6–12; ~10 bài còn lại gần như 0 traffic, 0 backlink, nội dung mỏng lỗi thời.
+
+**Câu hỏi:** Bạn xử lý kho nội dung này theo hướng nào?
+
+<Fragment slot="answer">
+- **6 bài mạnh:** để yên hoặc refresh nhẹ nếu bắt đầu <Term k="decay">decay</Term>.
+- **3 nhóm bị <Term k="cannibalization" /> ở vị trí 6–12:** đây là **striking distance** + đang tự cạnh tranh → **Consolidate**: mỗi nhóm gộp thành 1 bài vô địch, <Term k="redirect">301</Term> phần còn lại về đó, rồi refresh. Đây là đòn bẩy nhanh nhất.
+- **~10 bài mỏng, 0 traffic/0 link:** **Prune** — xóa và 301 về trang liên quan (danh mục hoặc bài trụ). Dọn rác giúp chất lượng tổng thể site tốt hơn.
+- **Thứ tự ưu tiên:** làm nhóm striking distance trước (ROI nhanh nhất), rồi mới pruning.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Nhóm từ khóa nào nên ưu tiên tối ưu TRƯỚC vì cho kết quả nhanh, tốn ít công nhất?"
+  options={[
+    { text: 'Đang ở vị trí 40–60', explain: 'Vị trí này thường cần đầu tư lớn (nội dung + link) mới lên nổi.' },
+    { text: 'Đang ở vị trí 5–15 (striking distance)', correct: true, explain: 'Chính xác! Gần trang 1 nhất — một cú đẩy nhỏ có thể nhảy lên top, nơi tập trung click.' },
+    { text: 'Đang ở vị trí 1–3', explain: 'Đã ở top rồi — dư địa tăng nhỏ, không phải nơi ưu tiên công sức.' },
+  ]}
+/>
+
+<Quiz
+  question="Bạn có 3 bài yếu cùng nhắm 'cách chọn giày chạy bộ', tất cả kẹt ở trang 2. Hướng xử lý tốt nhất?"
+  options={[
+    { text: 'Viết thêm bài thứ 4 về đúng chủ đề đó', explain: 'Càng làm cannibalization nặng hơn — chia nhỏ tín hiệu thêm.' },
+    { text: 'Gộp (consolidate) thành 1 bài mạnh và 301 các bài còn lại về đó', correct: true, explain: 'Đúng! Dồn toàn bộ tín hiệu về một bài vô địch để thoát cannibalization và lên hạng.' },
+    { text: 'Xóa cả 3 bài', explain: 'Lãng phí — chủ đề có giá trị và có nhu cầu; nên gộp lại chứ không xóa hết.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 12
+
+- [ ] Hiểu **content decay** và **cannibalization** — vì sao phải chăm nội dung cũ.
+- [ ] Với mỗi bài cũ, chọn đúng **Refresh / Consolidate / Prune**.
+- [ ] Luôn **301 redirect** khi gộp/xóa để giữ link và tránh 404 hàng loạt.
+- [ ] Dùng GSC tìm **striking distance (vị trí 5–15)** để đẩy trước — ROI nhanh nhất.
+- [ ] Thuộc **quy trình refresh 5 bước** và cách xử lý cannibalization bằng bài "vô địch".

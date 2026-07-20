@@ -1,0 +1,240 @@
+---
+// Câu hỏi trắc nghiệm tương tác — phản hồi tức thì + giải thích.
+// Dùng được cho mọi module. Tiến độ không lưu (chỉ để tự kiểm tra).
+//
+// Cách dùng trong MDX:
+//   <Quiz
+//     question="Thẻ 301 khác 302 ở điểm nào?"
+//     options={[
+//       { text: 'Không khác gì', explain: 'Sai — chúng khác nhau về ý nghĩa với Google.' },
+//       { text: '301 là vĩnh viễn, 302 là tạm thời', correct: true, explain: 'Chính xác! 301 chuyển ~toàn bộ giá trị SEO.' },
+//     ]}
+//   />
+interface Option {
+  text: string;
+  correct?: boolean;
+  explain?: string;
+}
+interface Props {
+  question: string;
+  options: Option[];
+  /** Cho phép chọn nhiều đáp án đúng (mặc định: chọn 1) */
+  multi?: boolean;
+}
+const { question, options, multi = false } = Astro.props;
+---
+
+<div class="quiz" data-quiz data-multi={multi ? '1' : '0'}>
+  <div class="quiz__head">
+    <span class="quiz__badge" aria-hidden="true">Kiểm tra nhanh</span>
+    <p class="quiz__q">{question}</p>
+  </div>
+  <ul class="quiz__options" role="list">
+    {options.map((o) => (
+      <li>
+        <button
+          type="button"
+          class="quiz__opt"
+          data-correct={o.correct ? '1' : '0'}
+          data-explain={o.explain ?? ''}
+        >
+          <span class="quiz__mark" aria-hidden="true"></span>
+          <span class="quiz__opt-text">{o.text}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="quiz__feedback" data-quiz-feedback hidden></p>
+  <button type="button" class="quiz__reset" data-quiz-reset hidden>Làm lại</button>
+</div>
+
+<script>
+  function initQuiz(quiz: HTMLElement) {
+    const multi = quiz.getAttribute('data-multi') === '1';
+    const opts = Array.from(quiz.querySelectorAll<HTMLButtonElement>('.quiz__opt'));
+    const feedback = quiz.querySelector<HTMLElement>('[data-quiz-feedback]');
+    const resetBtn = quiz.querySelector<HTMLButtonElement>('[data-quiz-reset]');
+    if (!feedback || !resetBtn) return;
+
+    function lock() {
+      opts.forEach((o) => {
+        o.disabled = true;
+        if (o.getAttribute('data-correct') === '1') o.classList.add('is-answer');
+      });
+    }
+
+    function reset() {
+      opts.forEach((o) => {
+        o.disabled = false;
+        o.classList.remove('is-correct', 'is-wrong', 'is-answer');
+      });
+      feedback.hidden = true;
+      feedback.textContent = '';
+      resetBtn.hidden = true;
+    }
+
+    opts.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const correct = opt.getAttribute('data-correct') === '1';
+        opt.classList.add(correct ? 'is-correct' : 'is-wrong');
+        const explain = opt.getAttribute('data-explain') || '';
+
+        if (!multi) {
+          lock();
+          feedback.hidden = false;
+          feedback.className = 'quiz__feedback ' + (correct ? 'is-ok' : 'is-no');
+          feedback.textContent = (correct ? '✅ ' : '❌ ') + (explain || (correct ? 'Chính xác!' : 'Chưa đúng.'));
+          resetBtn.hidden = false;
+        } else {
+          // Chế độ nhiều lựa chọn: hiện giải thích từng ý, không khóa
+          opt.disabled = true;
+          feedback.hidden = false;
+          feedback.className = 'quiz__feedback ' + (correct ? 'is-ok' : 'is-no');
+          feedback.textContent = (correct ? '✅ ' : '❌ ') + (explain || '');
+          if (opts.every((o) => o.disabled)) resetBtn.hidden = false;
+        }
+      });
+    });
+
+    resetBtn.addEventListener('click', reset);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach(initQuiz);
+</script>
+
+<style>
+  .quiz {
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    padding: 18px 20px;
+    margin: 1.6em 0;
+  }
+  .quiz__head {
+    margin-bottom: 14px;
+  }
+  .quiz__badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .quiz__q {
+    font-weight: 650;
+    font-size: 1.02rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .quiz__options {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz__opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+  }
+  .quiz__opt:not(:disabled):hover {
+    border-color: var(--accent);
+  }
+  .quiz__opt:not(:disabled):active {
+    transform: scale(0.995);
+  }
+  .quiz__opt:disabled {
+    cursor: default;
+  }
+  .quiz__mark {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    color: #fff;
+    transition: all 0.15s ease;
+  }
+  .quiz__opt.is-correct {
+    border-color: var(--tip-icon);
+    background: var(--tip-bg);
+  }
+  .quiz__opt.is-correct .quiz__mark {
+    border-color: var(--tip-icon);
+    background: var(--tip-icon);
+  }
+  .quiz__opt.is-correct .quiz__mark::after { content: '✓'; }
+  .quiz__opt.is-wrong {
+    border-color: var(--warn-icon);
+    background: var(--warn-bg);
+  }
+  .quiz__opt.is-wrong .quiz__mark {
+    border-color: var(--warn-icon);
+    background: var(--warn-icon);
+  }
+  .quiz__opt.is-wrong .quiz__mark::after { content: '✕'; }
+  /* Đáp án đúng được làm nổi khi đã khóa (kể cả người dùng không chọn nó) */
+  .quiz__opt.is-answer:not(.is-correct) {
+    border-color: var(--tip-icon);
+    border-style: dashed;
+  }
+  .quiz__opt.is-answer:not(.is-correct) .quiz__mark {
+    border-color: var(--tip-icon);
+    color: var(--tip-icon);
+  }
+  .quiz__opt.is-answer:not(.is-correct) .quiz__mark::after { content: '✓'; color: var(--tip-icon); }
+
+  .quiz__feedback {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+  }
+  .quiz__feedback.is-ok {
+    background: var(--tip-bg);
+    border: 1px solid var(--tip-border);
+    color: var(--text);
+  }
+  .quiz__feedback.is-no {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--text);
+  }
+  .quiz__reset {
+    margin-top: 12px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    border: none;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .quiz__reset:hover {
+    text-decoration: underline;
+  }
+</style>

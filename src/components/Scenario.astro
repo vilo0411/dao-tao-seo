@@ -1,0 +1,104 @@
+---
+// Bài tập tình huống — mô tả một ca thực tế (GiayViet), người học tự nghĩ,
+// rồi mở phần "gợi ý giải" để đối chiếu. Học bằng cách áp dụng.
+//
+// Cách dùng trong MDX:
+//   <Scenario title="Chẩn đoán traffic giảm">
+//   Nội dung tình huống + câu hỏi...
+//   <Fragment slot="answer">
+//   Gợi ý giải đáp...
+//   </Fragment>
+//   </Scenario>
+interface Props {
+  title?: string;
+}
+const { title = 'Tình huống thực hành' } = Astro.props;
+---
+
+<section class="scen" aria-label="Bài tập tình huống">
+  <div class="scen__head">
+    <span class="scen__badge">📝 Thực hành</span>
+    <span class="scen__title">{title}</span>
+  </div>
+  <div class="scen__body">
+    <slot />
+  </div>
+  <details class="scen__reveal">
+    <summary class="scen__summary">
+      <span class="scen__chevron" aria-hidden="true">›</span>
+      <span>Xem gợi ý giải</span>
+    </summary>
+    <div class="scen__answer">
+      <slot name="answer" />
+    </div>
+  </details>
+</section>
+
+<style>
+  .scen {
+    border: 1px solid var(--example-border);
+    background: var(--example-bg);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 1.8em 0;
+  }
+  .scen__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .scen__badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--example-icon);
+    background: var(--bg-elevated);
+    border: 1px solid var(--example-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .scen__title { font-weight: 700; font-size: 1rem; }
+  .scen__body { font-size: 0.94rem; line-height: 1.6; }
+  .scen__body :global(> :first-child) { margin-top: 0; }
+  .scen__body :global(> :last-child) { margin-bottom: 0; }
+
+  .scen__reveal {
+    margin-top: 14px;
+    border-top: 1px dashed var(--example-border);
+    padding-top: 12px;
+  }
+  .scen__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 0.9rem;
+    color: var(--example-icon);
+    list-style: none;
+    user-select: none;
+  }
+  .scen__summary::-webkit-details-marker { display: none; }
+  .scen__chevron {
+    display: inline-block;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform 0.18s ease;
+  }
+  .scen__reveal[open] .scen__chevron { transform: rotate(90deg); }
+  .scen__answer {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .scen__answer :global(> :first-child) { margin-top: 0; }
+  .scen__answer :global(> :last-child) { margin-bottom: 0; }
+</style>

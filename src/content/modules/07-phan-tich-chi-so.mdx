@@ -1,0 +1,387 @@
+---
+order: '07'
+title: 'Phân tích chỉ số SEO'
+summary: 'Đọc, diễn giải và chẩn đoán chỉ số SEO: phễu SEO, 4 chỉ số gốc GSC, đọc sâu từng nhóm, chẩn đoán khi traffic giảm, phân tích danh mục trang và GA4.'
+pillar: 'Đo lường'
+level: 'Nâng cao'
+icon: '📊'
+readingTime: 28
+source: 'Tài liệu nội bộ'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import FunnelDiagram from '../../components/FunnelDiagram.astro';
+import FunnelCalculator from '../../components/FunnelCalculator.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Đây là module dày nhất và quan trọng nhất về đo lường. Mục tiêu không dừng ở việc *biết* các chỉ số là gì, mà là **đọc, diễn giải và chẩn đoán** — nhìn một con số là hiểu nó phản ánh điều gì và cần hành động ra sao. Toàn bộ bám theo ví dụ xuyên suốt **GiayViet.com**.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+Phân biệt <Term k="vanity">vanity metric</Term> và **business KPI**; luôn nối chỉ số **đầu phễu → doanh thu**. Thuộc 4 chỉ số gốc <Term k="gsc" /> và công thức **Clicks = Impressions × CTR** (đọc Impressions–Position–CTR **đồng thời**). Kỹ năng cốt lõi: **mô tả đúng trước, chẩn đoán sau**. Và nhớ 3 bẫy <Term k="ga4" />: User≠Session, session hết hạn 30 phút, đếm trùng theo scope.
+</Callout>
+
+<Objectives>
+- Phân biệt **vanity metric** và **business KPI**, luôn nối chỉ số về doanh thu.
+- Đọc bộ ba **Impressions – Position – CTR** đồng thời và chẩn đoán nhanh.
+- Dùng ma trận **Quality Traffic × Conversion** để chẩn đoán landing page.
+- Phân loại trang (Top→Dead) và xử lý **Content Decay / Cannibalization**.
+- Tránh 3 bẫy đọc số của **GA4**.
+</Objectives>
+
+## Phần 1 — Tư duy đo lường
+
+Khó khăn của nghề SEO không nằm ở việc thiếu số liệu — công cụ tạo ra rất nhiều chỉ số — mà ở việc xác định con số nào **đáng tin**, chúng liên kết ra sao, và đọc chúng để đưa ra hành động.
+
+### Tránh vanity metrics
+
+<Callout type="example">
+GiayViet đứng **vị trí số 1** cho từ khóa "giày chạy bộ" — nghe rất tích cực. Nhưng nếu tháng đó không bán được sản phẩm nào thì vị trí số 1 ấy **không tạo giá trị thực**.
+</Callout>
+
+| Loại | Bản chất | Ví dụ | Cách dùng |
+| :-- | :-- | :-- | :-- |
+| **Vanity metric** | Gây ấn tượng nhưng tự thân ít ý nghĩa | thứ hạng, impressions, page views | Chỉ có giá trị khi đặt cạnh chỉ số cuối phễu |
+| **Business KPI** | Gắn trực tiếp doanh thu, khách hàng, chi phí | conversion rate, doanh thu/từ khóa, CPL | Nên dùng để báo cáo với quản lý |
+
+<Callout type="note" title="Nguyên tắc: phân tích từ dữ liệu thô lên">
+Không tin một con số tổng hợp một cách máy móc. Khi hiểu con số được tính từ đâu, ta mới nhận ra lúc nào nó gây hiểu nhầm — chẳng hạn vì sao **clicks trong GSC ≠ sessions trong GA4**.
+</Callout>
+
+## Phần 2 — Phễu SEO và bản đồ chỉ số
+
+Gọi là *phễu* vì miệng rộng ở trên (nhiều người thấy thương hiệu) thu hẹp dần xuống đáy (ít người thực sự mua). Nhiệm vụ SEO: đưa nhiều người vào miệng phễu và **hạn chế rò rỉ** để nhiều người nhất đi xuống đáy.
+
+<FunnelDiagram />
+
+| Giai đoạn | Câu hỏi | Chỉ số tiêu biểu | Công cụ |
+| :-- | :-- | :-- | :-- |
+| **Awareness** | Thương hiệu có được thấy không? | impressions, position, branded search | GSC |
+| **Acquisition** | Bao nhiêu người truy cập? | clicks, CTR, organic sessions | GSC + GA4 |
+| **Engagement** | Họ có thực sự quan tâm? | engaged session, quality traffic | GA4 |
+| **Conversion** | Họ có hành động không? | conversion rate, key events, CPL | GA4 |
+| **Revenue** | Có doanh thu & giữ khách? | traffic value, AOV, LTV | GA4 + CRM |
+
+Càng xuống đáy, chỉ số càng gần doanh thu và càng đáng tin để báo cáo. **Luôn liên kết chỉ số đầu phễu xuống tới cuối phễu.**
+
+## Phần 3 — Bốn chỉ số gốc của GSC
+
+Google Search Console chỉ có **bốn chỉ số gốc**, nhưng hiểu sâu quan hệ giữa chúng là nền tảng của mọi phân tích.
+
+| Chỉ số | Ý nghĩa | GiayViet (minh họa) |
+| :-- | :-- | :-- |
+| **Impressions** | Số lần trang hiển thị trên SERP | 10.000 |
+| **Clicks** | Số lần người dùng nhấp | 400 |
+| **CTR** | Clicks ÷ Impressions | 4% |
+| **Position** | Vị trí trung bình trên SERP | 4,2 |
+
+### Bốn chỉ số tác động lẫn nhau
+
+Công thức tự nhiên: **Clicks = Impressions × CTR** (và CTR phụ thuộc mạnh vào Position). Hệ quả: luôn đọc **đồng thời** bộ ba Impressions – Position – CTR, không xét riêng lẻ.
+
+- **Impressions tăng nhưng Clicks không tăng** → CTR đang giảm. Thường do Position tụt, Title/Meta kém hấp dẫn, hoặc bị AI Overview chiếm chỗ.
+- **Position cải thiện (4,2 → 2,0) nhưng Clicks vẫn thấp** → có thể Title hiển thị chưa thuyết phục, cần viết lại.
+- **CTR cao bất thường ở Position thấp** → thường do từ khóa **thương hiệu**.
+
+<Callout type="note">
+**Ngưỡng tham khảo:** CTR ở vị trí số 1 vào khoảng **40,2%**. Nếu trang ở vị trí số 1 mà CTR chỉ 10% thì có vấn đề (tiêu đề chưa tốt, hoặc SERP bị featured snippet / AI chiếm chỗ).
+</Callout>
+
+<Collapsible title="Ba điểm dễ hiểu nhầm về chỉ số GSC">
+
+1. **Clicks ≠ Sessions (GA4).** Clicks của GSC gắn với *canonical URL*, không phải URL người dùng thực sự truy cập. Một người nhấp → quay lại → nhấp tiếp = 2 clicks nhưng có thể chỉ 1 session. Đừng so sánh trực tiếp GSC Clicks với GA4 Sessions rồi kết luận sai.
+2. **Impressions theo site khác theo URL.** Cùng một lượt tìm kiếm có thể tạo nhiều impression cấp URL nhưng chỉ một impression cấp site → tổng hai cách không khớp, và đó là bình thường.
+3. **Nhận biết thương hiệu đo bằng Branded Search, không phải Impressions.** Tổng impressions bị nhiễu bởi từ khóa chung chung. Hãy theo dõi lượng tìm kiếm chứa **tên thương hiệu** (VD "giayviet", "giày việt shop").
+
+</Collapsible>
+
+## Phần 4 — Đọc sâu từng nhóm chỉ số
+
+<Collapsible title="4.1 — Visibility & Ranking (đầu phễu)">
+
+| Chỉ số | Diễn giải | Dấu hiệu cảnh báo |
+| :-- | :-- | :-- |
+| **Position** | Vị trí trung bình có trọng số theo impression | Dao động mạnh → intent đang đổi hoặc Google đang thử nghiệm |
+| **Share of Voice** | Thị phần hiển thị so với đối thủ trên cùng tập từ khóa | SoV giảm khi một đối thủ tăng nhanh → họ vừa đẩy content/backlink |
+| **Branded Search** | Lượng tìm kiếm chứa tên thương hiệu | Đi ngang dài hạn → thương hiệu không tăng dù traffic tăng |
+
+**Lưu ý:** đừng kết luận tích cực chỉ vì vị trí trung bình cải thiện từ 8 → 5. Có thể do vài truy vấn vô giá trị rớt khỏi bảng xếp hạng, trong khi truy vấn thương mại vẫn đứng yên. Luôn xét **theo từng truy vấn**, không nhìn con số trung bình toàn site.
+
+</Collapsible>
+
+<Collapsible title="4.2 — Traffic & CTR (acquisition) + Organic Traffic Value">
+
+**GiayViet:** 10.000 impressions × CTR 4% = **400 clicks.**
+
+Một chỉ số hữu ích khi báo cáo là **Organic Traffic Value** (quy đổi traffic miễn phí thành tiền). Ba cách tính trên 400 clicks:
+
+1. **Theo CPC:** nếu 1 click quảng cáo cho "giày chạy bộ" tốn 5.000đ → 400 clicks ≈ **2.000.000đ** không phải chi trả.
+2. **Theo chuyển đổi:** 400 × 3% × 1.500.000đ = **18.000.000đ.**
+3. **Theo LTV:** nhân thêm số lần khách quay lại mua.
+
+*Dùng CPC khi so với chi phí quảng cáo; dùng chuyển đổi khi thể hiện doanh thu thực.*
+
+</Collapsible>
+
+<Collapsible title="4.3 — Engagement & Quality Traffic (chất lượng, không chỉ số lượng)">
+
+400 truy cập nhưng phần lớn vào nhầm rồi rời đi thì không tạo giá trị.
+
+**Vì sao GA4 bỏ Bounce Rate:** người đọc hết bài dài 10 phút rồi rời đi vẫn bị tính "thoát". GA4 thay bằng **Engaged Session** — một phiên engaged nếu thỏa 1 trong 3: kéo dài >10 giây, HOẶC có ≥1 conversion, HOẶC xem ≥2 trang.
+
+Nhưng Engaged Session vẫn dễ đạt. Phân tích nâng cao dùng **Quality Traffic**: *ở lại ≥30 giây VÀ cuộn ≥50% trang* (hai điều kiện đồng thời).
+
+> Engaged Session (quá lỏng) → **Quality Traffic (cân bằng)** → Form/Đơn hàng (quá chặt)
+
+**Ma trận chẩn đoán landing page / nguồn traffic:**
+
+| Quality Traffic | Conversion | Chẩn đoán |
+| :-- | :-- | :-- |
+| Thấp | Thấp | Sai đối tượng — traffic không đúng người |
+| **Cao** | **Thấp** | Landing page lệch thông điệp; đúng người nhưng nội dung/ưu đãi chưa thuyết phục |
+| Thấp | Cao | Có yếu tố gây nhiễu, xem lại cách đo |
+| Cao | Cao | Lành mạnh |
+
+**GiayViet:** trang "giày chạy bộ" có Quality Traffic cao nhưng Conversion thấp → đúng đối tượng nhưng có thể giá cao / nút mua khó thấy / thiếu đánh giá. Việc cần làm là **tối ưu trang bán hàng (CRO)**, không phải tăng traffic.
+
+**Ngưỡng Quality Traffic Rate:** điều chỉnh sao cho **5–80%** phiên kích hoạt; >80% là quá lỏng, &lt;5% là quá chặt.
+
+</Collapsible>
+
+<Collapsible title="4.4 — Conversion (chạm tới doanh thu)">
+
+**GiayViet:** 400 × 3% = **12 đơn.**
+
+| Chỉ số | Ngưỡng tham khảo |
+| :-- | :-- |
+| **Organic Conversion Rate** | Organic thường đạt **2,7–3,3%** |
+| **Key Events / Goal** | Điền form, gọi điện, thêm giỏ — cấu hình trong GA4 |
+| **Ecommerce Transactions** | Giao dịch mua thực tế |
+
+**Cảnh báo:** conversion organic giảm từ 3% xuống 0,5% trong khi traffic giữ nguyên → kiểm tra trang thanh toán lỗi, giá thay đổi đột ngột, hoặc hệ thống đo lường trục trặc.
+
+</Collapsible>
+
+<Collapsible title="4.5 — Technical SEO & Core Web Vitals">
+
+Core Web Vitals là bộ ba chỉ số Google dùng làm yếu tố xếp hạng:
+
+| Metric | Đo | Tốt | Cần cải thiện | Kém |
+| :-- | :-- | :-- | :-- | :-- |
+| **LCP** (Largest Contentful Paint) | Tốc độ tải | &lt; 2,5s | 2,5–4s | > 4s |
+| **INP** (Interaction to Next Paint) | Độ phản hồi | &lt; 200ms | 200–500ms | > 500ms |
+| **CLS** (Cumulative Layout Shift) | Ổn định bố cục | &lt; 0,1 | 0,1–0,25 | > 0,25 |
+
+**Lưu ý:** INP thay thế FID từ tháng 3/2024 (INP đo mọi tương tác, FID chỉ đo tương tác đầu). Dữ liệu thực lấy từ Chrome UX Report (CrUX), xem trong GSC.
+
+**GiayViet:** trang sản phẩm có LCP = 6 giây (mức Kém) → tỷ lệ thoát tăng, conversion giảm. Đó là lý do nhóm kỹ thuật dù không trực tiếp tạo doanh thu vẫn ảnh hưởng mọi giai đoạn phễu. Xem thêm **Module 05.**
+
+</Collapsible>
+
+<Collapsible title="4.6 — Content Performance & 4.7 — Zero-Click / AI Search">
+
+**Content Performance:** một bài thành công nếu đạt ít nhất **2/3** tiêu chí: đúng đối tượng đọc, hỗ trợ bán hàng, mang giá trị thực. *GiayViet:* bài "Cách chọn size giày chạy bộ" traffic thấp nhưng sales hay gửi cho khách đang phân vân → vẫn là bài thành công. **Đừng vội xóa bài ít traffic SEO.**
+
+**Zero-Click & AI Search (xu hướng 2026):** ngày càng nhiều người đọc câu trả lời ngay ở AI Overviews / ChatGPT mà không vào website nào. *GiayViet:* khách hỏi ChatGPT "giày chạy bộ tốt nhất tầm 1,5 triệu", ChatGPT nhắc tên GiayViet nhưng khách không nhấp link → **không xuất hiện trong 400 clicks** — điểm mù của chỉ số truyền thống. Chi tiết ở **Module 09.**
+
+</Collapsible>
+
+## Phần 5 — Chẩn đoán khi chỉ số biến động
+
+Đây là kỹ năng phân biệt nhân viên phân tích giỏi với người chỉ đọc số. Hai tầng:
+
+| Tầng | Câu hỏi | Ví dụ |
+| :-- | :-- | :-- |
+| **Descriptive** (Mô tả) | Điều gì đã xảy ra? | Organic traffic giảm 20% trong tháng |
+| **Diagnostic** (Chẩn đoán) | Vì sao xảy ra? | Vì 5 trang chủ lực mất top 3 sau Core Update |
+
+> **Không thể chẩn đoán nếu chưa mô tả chính xác.** "Traffic giảm 20%" mới là điểm bắt đầu, chưa phải kết luận.
+
+<Collapsible title="Quy trình drill-down khi traffic giảm">
+
+1. **Chia nhỏ theo URL & truy vấn.** Giảm đều toàn site hay tập trung vài trang? Thường phần lớn mức giảm đến từ một số ít URL.
+2. **Đối chiếu mốc thời gian.** Trùng đợt deploy code mới, Google Core Update, hay yếu tố mùa vụ?
+3. **So sánh với đối thủ.** Mức giảm có tương quan với một đối thủ tăng nhanh không? Nếu có → nguyên nhân là cạnh tranh.
+4. **Phân tách theo trụ cột:** Content (intent đổi, nội dung cũ), Technical (lỗi index, CWV kém), Backlink (mất link mạnh).
+
+**Quy tắc đọc nhanh:** nếu **Impressions giữ nguyên** nhưng CTR/Position giảm → vấn đề thứ hạng & cạnh tranh. Nếu **Impressions giảm** → vấn đề nhu cầu hoặc index (intent đổi, bị gỡ index, mùa vụ).
+
+</Collapsible>
+
+<Callout type="example" title="Ví dụ chẩn đoán hoàn chỉnh (GiayViet)">
+- **Mô tả:** trang "giày chạy bộ nam" mất 60% clicks trong một tháng.
+- **Drill-down:** Position 3 → 9; Impressions giữ nguyên nhưng CTR giảm → vấn đề nằm ở thứ hạng, không phải nhu cầu.
+- **Đối chiếu thời gian:** trùng đúng đợt Google Core Update.
+- **Đối thủ:** một cửa hàng mới lên top 3 với bài đầy đủ hơn, nhiều đánh giá hơn.
+- **Kết luận:** không phải lỗi kỹ thuật mà là nội dung bị vượt qua → cập nhật bài (bổ sung bảng size, đánh giá, video) và xây thêm internal link.
+</Callout>
+
+## Phần 6 — Phân tích danh mục trang (Page Portfolio)
+
+Một website là một *danh mục trang*, tương tự danh mục đầu tư. Phân tích giỏi đánh giá cả tập trang, không chỉ từng trang.
+
+<Collapsible title="6.1 — Phân loại trang (Page Classification)">
+
+Sau khi tổng hợp GSC theo URL, phân loại theo clicks:
+
+| Nhãn | Điều kiện (clicks) | Hành động |
+| :-- | :-- | :-- |
+| **Top** | > 1.000 | Bảo vệ & mở rộng |
+| **Good** | 101–1.000 | Duy trì |
+| **Fair** | 21–100 | Tối ưu |
+| **Weak** | 1–20 | Cải thiện hoặc gộp |
+| **Opportunity** | 0 clicks, > 100 impressions | **Sửa Title & Meta** (đang hiển thị nhưng không có click) |
+| **Dead** | 0 clicks, ≤ 100 impressions | Cân nhắc xóa hoặc redirect |
+
+Nhóm **Opportunity** là cơ hội rõ rệt cho người mới: chỉ cần viết lại tiêu đề hấp dẫn là tạo ra click ngay. **Lưu ý:** trước khi xóa trang Dead, kiểm tra GA4 — trang có thể có traffic từ social/newsletter mà GSC không ghi nhận.
+
+</Collapsible>
+
+<Collapsible title="6.2 — Rủi ro tập trung traffic (Concentration Risk)">
+
+Website phụ thuộc số ít trang là website dễ tổn thương. Đo bằng ba chỉ số:
+
+1. Tỷ lệ trang có 0 clicks.
+2. Đóng góp của Top 10 trang (% tổng clicks).
+3. Tỷ lệ của Top 1% trang trong tổng clicks.
+
+**Ngưỡng cảnh báo:** nếu **Top 10 trang chiếm > 40% tổng clicks** → rủi ro cao, dễ sụt mạnh khi intent đổi hoặc xuất hiện đối thủ mới. Việc cần làm: đa dạng hóa bằng cách phát triển thêm trang ở các cluster khác.
+
+</Collapsible>
+
+<Collapsible title="6.3 — Content Decay (suy giảm nội dung)">
+
+Content decay là hiện tượng mất traffic xảy ra **tự nhiên** với bất kỳ nội dung nào, có tính tích lũy (càng để lâu càng nặng). Ba nguyên nhân: đối thủ viết đầy đủ hơn, search intent đổi, thiếu cập nhật.
+
+**Phát hiện:** so sánh impressions/clicks theo thời gian từng trang; theo dõi **Unique Query Count** (số truy vấn trang còn xếp hạng) — giảm là dấu hiệu suy giảm.
+
+| Tình huống | Hành động |
+| :-- | :-- |
+| Còn tiềm năng, nội dung cũ | **Update** — bổ sung số liệu mới, sửa tiêu đề |
+| Hai trang mỏng cạnh tranh nhau | **Consolidate** — gộp thành một trang mạnh |
+| Hết tiềm năng | **Delete / Redirect 301** sang trang liên quan |
+| Đang giảm nhưng trong chu kỳ bình thường | **Leave** — giữ nguyên & theo dõi |
+
+</Collapsible>
+
+<Collapsible title="6.4 — Keyword Cannibalization">
+
+Nhiều trang cùng domain cạnh tranh nhau cho một truy vấn. **Không phải lúc nào cũng hại:** nếu hai trang phục vụ *intent khác nhau* thì là tín hiệu tốt (độ phủ). Chỉ hại khi hai trang nhắm **cùng intent cho cùng truy vấn**, khiến Google khó chọn trang xếp hạng và phân tán link equity.
+
+**GiayViet:** cả trang "giày chạy bộ nam" và "top giày chạy bộ nam 2026" cùng cố xếp hạng cho "giày chạy bộ nam" → cạnh tranh nội bộ.
+
+| Tình huống | Hành động |
+| :-- | :-- |
+| Hai trang cùng intent, cùng truy vấn | **Merge** — redirect 301 trang yếu sang trang mạnh |
+| Một trang lấy mất traffic không nên có | **De-optimize** — bỏ target keyword khỏi trang đó |
+| Muốn giữ cả hai nhưng chỉ index một | **Canonical tag** — chỉ định trang ưu tiên |
+
+Quy trình: phát hiện → phân loại intent → xác nhận cùng intent → hành động → theo dõi 2–4 tuần.
+
+</Collapsible>
+
+## Phần 7 — GA4: ba điểm bắt buộc hiểu đúng
+
+<Callout type="warn">
+**1. User ≠ Session.** Một người truy cập sáng và tối = 2 sessions nhưng 1 user. GiayViet có 400 sessions nhưng chỉ 350 users. Đừng nói "400 khách" khi GA4 ghi 400 sessions.
+
+**2. Session kết thúc sau 30 phút không hoạt động.** Rời đi 40 phút rồi quay lại = 2 sessions.
+
+**3. Đếm trùng là sai sót âm thầm.** Một khách vào 2 lần (organic rồi Facebook): báo cáo theo nguồn cộng thành 2 người, thực tế 1 người. Quy tắc: chia theo nguồn thì **đếm theo lượt**, không đếm theo người. *Khi một con số lớn bất thường, hãy nghi ngờ đếm trùng trước tiên.*
+</Callout>
+
+## Phần 8 — Bối cảnh Digital Marketing
+
+<Collapsible title="Chi phí, giá trị & attribution">
+
+**Chi phí — tốn bao nhiêu để có một khách?**
+
+| Chỉ số | Ý nghĩa | Ví dụ GiayViet |
+| :-- | :-- | :-- |
+| **CPC** | Chi phí mỗi click quảng cáo | Facebook Ads: 5.000đ/click |
+| **CPL** | Chi phí mỗi khách để lại thông tin | So sánh SEO với quảng cáo |
+| **CAC** | Chi phí để có một khách mua | Tổng chi phí ÷ số khách mới |
+
+*So sánh:* CAC qua Facebook 200.000đ/khách, SEO chỉ 50.000đ/khách (đã tính nhân sự) → SEO hiệu quả hơn dài hạn.
+
+**Giá trị — một khách đáng bao nhiêu?**
+
+| Chỉ số | Ý nghĩa | Ví dụ |
+| :-- | :-- | :-- |
+| **AOV** | Giá trị đơn trung bình | 1.500.000đ |
+| **LTV** | Giá trị khách trong vòng đời | mua 2 lần/năm × 3 năm = 9.000.000đ |
+| **Revenue per Keyword** | Doanh thu theo từng từ khóa | "giày chạy bộ" tạo 18 triệu/tháng |
+
+Revenue per Keyword là chỉ số quan trọng nhất — trả lời trực tiếp mỗi từ khóa tạo bao nhiêu doanh thu.
+
+**Attribution:** khách hiếm khi mua ngay lần đầu. Các mô hình: First-click, Last-click, Linear, Time-decay, Position-based. *Đừng tin tuyệt đối last-click* — sẽ đánh giá thấp kênh mở đầu hành trình (như Facebook).
+
+</Collapsible>
+
+## Phần 9 — Chuỗi liên kết & điểm rò rỉ
+
+Mục tiêu học chỉ số không phải đo thật nhiều, mà **nhận ra chuỗi nhân quả và xác định khâu nào đang rò rỉ:**
+
+> 10.000 Impressions → 400 Clicks (CTR 4%) → ~300 Engaged (75%) → 12 Đơn (conv 3%) → 18.000.000đ (AOV 1,5tr)
+
+**Tự kéo các thanh trượt** để thấy mỗi khâu ảnh hưởng doanh thu cuối phễu ra sao — và công cụ sẽ chỉ ra khâu nào đang **rò rỉ** mạnh nhất:
+
+<FunnelCalculator />
+
+| Điểm rò rỉ | Triệu chứng | Nguyên nhân thường gặp | Hành động |
+| :-- | :-- | :-- | :-- |
+| Impressions cao, Clicks thấp | CTR kém | Title/Meta chưa hấp dẫn, Position tụt, AI Overview | Viết lại Title & Meta (nhóm Opportunity) |
+| Clicks cao, Engaged thấp | Vào rồi rời đi | Lệch intent, website chậm | Sửa nội dung đúng intent, tối ưu CWV |
+| Engaged tốt, Conversion thấp | Xem kỹ nhưng không mua | Giá, nút mua, thiếu niềm tin | Tối ưu trang bán hàng (CRO) |
+
+<Callout type="tip" title="Ba nguyên tắc khép lại">
+1. **Chỉ số phải dẫn tới hành động** — loại khỏi báo cáo bất kỳ chỉ số nào không thay đổi một quyết định cụ thể.
+2. **Đo đúng trước khi đo sâu** — mô tả chính xác trước khi chẩn đoán.
+3. **Luôn liên kết chỉ số đầu phễu xuống tới doanh thu.**
+</Callout>
+
+<Scenario title="Tìm điểm rò rỉ của phễu">
+Trang "giày chạy bộ nam" của GiayViet tháng này:
+- Impressions: 20.000 · <Term k="ctr" />: 4,5% · <Term k="quality">Quality Traffic</Term>: 78% · Conversion: **0,6%** (bình thường 3%).
+- Position ổn định ở 3,5; tốc độ trang tốt; đúng đối tượng đang tìm mua giày.
+
+**Câu hỏi:** Khâu nào của phễu đang rò rỉ? Nên hành động gì (và **không** nên làm gì)?
+
+<Fragment slot="answer">
+- **Rò rỉ ở khâu cuối: Click → Đơn (Conversion).** Đầu phễu khỏe (impressions cao, CTR tốt), giữa phễu khỏe (Quality Traffic 78% → đúng người, ở lại & cuộn). Nhưng conversion 0,6% so với chuẩn 3% là bất thường.
+- **Theo ma trận Quality×Conversion:** ô "Cao × Thấp" = *đúng người nhưng trang bán hàng chưa thuyết phục*. Hành động: **tối ưu trang bán hàng (<Term k="cro" />)** — kiểm tra giá, nút mua có dễ thấy không, thiếu đánh giá/ảnh thật không, **và kiểm tra trang thanh toán có lỗi không** (conversion tụt đột ngột hay bị lỗi kỹ thuật).
+- **KHÔNG nên:** đổ tiền kéo thêm traffic — traffic đã đúng và đủ chất; thêm người vào cái phễu đang thủng đáy chỉ lãng phí.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Một landing page có Quality Traffic CAO nhưng Conversion THẤP. Theo ma trận chẩn đoán, nên làm gì?"
+  options={[
+    { text: 'Tăng traffic — kéo thêm người vào', explain: 'Traffic đã đúng người (Quality cao). Kéo thêm người không giải quyết việc họ không mua.' },
+    { text: 'Tối ưu trang bán hàng (CRO): giá, nút mua, đánh giá', correct: true, explain: 'Chính xác! Đúng người nhưng không mua → vấn đề ở trang bán hàng, không phải ở nguồn traffic.' },
+    { text: 'Xóa trang vì không hiệu quả', explain: 'Trang đang thu hút đúng đối tượng — cần tối ưu chuyển đổi, không phải xóa.' },
+  ]}
+/>
+
+<Quiz
+  question="Trang 'giày chạy bộ nam' mất 60% clicks. Position tụt 3 → 9 nhưng Impressions GIỮ NGUYÊN. Vấn đề nằm ở đâu?"
+  options={[
+    { text: 'Nhu cầu tìm kiếm giảm', explain: 'Impressions giữ nguyên nghĩa là nhu cầu (số lần hiển thị) không đổi.' },
+    { text: 'Bị gỡ khỏi index', explain: 'Nếu bị gỡ index thì Impressions đã sụt, không thể giữ nguyên.' },
+    { text: 'Thứ hạng & cạnh tranh — Position tụt kéo CTR xuống', correct: true, explain: 'Đúng! Impressions giữ nguyên + Position tụt → vấn đề xếp hạng/cạnh tranh, thường do Core Update hoặc đối thủ mạnh lên.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 07
+
+- [ ] Phân biệt **vanity metric** và **business KPI**; luôn liên kết đầu phễu → doanh thu.
+- [ ] Thuộc 4 chỉ số gốc GSC và công thức **Clicks = Impressions × CTR**.
+- [ ] Đọc bộ ba Impressions – Position – CTR đồng thời; nhớ quy tắc chẩn đoán nhanh.
+- [ ] Nắm ma trận **Quality Traffic × Conversion** và ngưỡng CWV.
+- [ ] Biết phân loại trang (Top/Good/Fair/Weak/Opportunity/Dead) và xử lý Content Decay / Cannibalization.
+- [ ] Hiểu ba bẫy GA4: User≠Session, session 30 phút, đếm trùng theo scope.

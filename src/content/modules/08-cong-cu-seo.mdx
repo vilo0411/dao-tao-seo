@@ -1,0 +1,152 @@
+---
+order: '08'
+title: 'Bộ công cụ SEO'
+summary: 'Mỗi công cụ dùng để làm gì và khi nào dùng: GSC, GA4, Ahrefs/SEMrush, Keyword Planner, PageSpeed Insights, Screaming Frog và các công cụ miễn phí khác.'
+pillar: 'Đo lường'
+level: 'Cơ bản'
+icon: '🧰'
+readingTime: 12
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Người mới thường bối rối vì có quá nhiều công cụ. Module này sắp xếp chúng theo **công việc bạn cần làm**, để bạn biết mở công cụ nào cho tình huống nào. Không cần thành thạo tất cả ngay — nắm 2 công cụ nền tảng (<Term k="gsc" />, <Term k="ga4" />) trước.
+
+<Objectives>
+- Biết hai công cụ nền tảng: **GSC** (đầu phễu, index) và **GA4** (hành vi, conversion).
+- Biết **Ahrefs/SEMrush** dùng cho từ khóa, đối thủ và backlink.
+- Biết **PageSpeed Insights** và **Screaming Frog** cho technical.
+- Dùng được bảng "công việc → công cụ" để chọn đúng công cụ cho mỗi tình huống.
+</Objectives>
+
+## Hai công cụ nền tảng (miễn phí, bắt buộc)
+
+### Google Search Console (GSC)
+
+Nguồn dữ liệu chuẩn về **đầu phễu** — website xuất hiện thế nào trên Google. Dùng để:
+
+- Xem 4 chỉ số gốc: impressions, clicks, CTR, position (Module 07).
+- Kiểm tra tình trạng **index** (Pages/Coverage) và lỗi crawl.
+- **URL Inspection** — kiểm tra một URL cụ thể đã index chưa, yêu cầu index lại.
+- Xem báo cáo **Core Web Vitals** và Mobile Usability.
+- Khai báo **sitemap**.
+
+### Google Analytics 4 (GA4)
+
+Đo **hành vi sau khi khách vào website** — phần giữa và cuối phễu. Dùng để:
+
+- Xem sessions, users, engaged sessions, engagement rate.
+- Theo dõi **conversion / key events** (điền form, mua hàng).
+- Phân tích nguồn traffic (organic, social, direct...).
+
+<Callout type="warn">
+Nhớ ba bẫy GA4 ở Module 07: **User ≠ Session**, session hết hạn sau 30 phút, và **đếm trùng theo scope**. Khi một con số lớn bất thường, nghi ngờ đếm trùng trước.
+</Callout>
+
+## Công cụ nghiên cứu & phân tích đối thủ (trả phí)
+
+| Công cụ | Mạnh nhất ở | Dùng trong module |
+| :-- | :-- | :-- |
+| **Ahrefs** | Backlink/RD/DR, Organic Keywords, Top Pages, Site Audit | 02, 03, 06 |
+| **SEMrush** | Nghiên cứu từ khóa, Keyword Difficulty, phân tích đối thủ | 02, 03 |
+
+Đây là hai "dao đa năng" của SEO. Ahrefs đặc biệt mạnh về backlink; SEMrush mạnh về từ khóa & quảng cáo. Nhiều đội chỉ cần một trong hai.
+
+## Công cụ nghiên cứu từ khóa
+
+| Công cụ | Dùng để | Chi phí |
+| :-- | :-- | :-- |
+| **Google Keyword Planner** | Volume & gợi ý từ khóa từ Google Ads | Miễn phí |
+| **AnswerThePublic** | Gợi ý câu hỏi quanh từ khóa (brainstorm) | Miễn phí (giới hạn) |
+| **Google Suggest / People Also Ask** | Gợi ý ngay trên SERP | Miễn phí |
+| **KeywordTool.io** | Mở rộng từ khóa | Freemium |
+| **SpySERP** | Gom nhóm từ khóa tự động | Trả phí |
+
+## Công cụ Technical & tốc độ
+
+| Công cụ | Dùng để |
+| :-- | :-- |
+| **PageSpeed Insights** | Đo Core Web Vitals (LCP/INP/CLS) một trang, gợi ý cải thiện |
+| **Screaming Frog** | Crawl toàn site tìm lỗi 404/5xx, redirect, meta trùng, cấu trúc |
+| **Rich Results Test** | Kiểm tra structured data có hợp lệ & hiển thị rich result không |
+| **Mobile-Friendly Test** | Kiểm tra hiển thị trên mobile |
+
+## Bản đồ "công việc → công cụ"
+
+<Collapsible title="Tra nhanh: cần làm việc này thì mở công cụ nào?">
+
+| Bạn cần... | Mở công cụ |
+| :-- | :-- |
+| Xem website lên top từ khóa nào, CTR bao nhiêu | GSC |
+| Kiểm tra một trang đã index chưa | GSC → URL Inspection (hoặc `site:`) |
+| Xem khách vào rồi làm gì, có mua không | GA4 |
+| Tìm & mở rộng từ khóa | Keyword Planner, Ahrefs/SEMrush |
+| Xem đối thủ mạnh cỡ nào (traffic, RD, DR) | Ahrefs / SEMrush |
+| Phân tích backlink của mình/đối thủ | Ahrefs |
+| Kiểm tra tốc độ trang | PageSpeed Insights |
+| Tìm lỗi kỹ thuật toàn site | Screaming Frog |
+| Kiểm tra schema | Rich Results Test |
+
+</Collapsible>
+
+<Callout type="tip" title="Lời khuyên cho người mới">
+Đừng cố học hết. Thành thạo **GSC + GA4** trước (miễn phí, là nền tảng của mọi báo cáo). Khi cần nghiên cứu đối thủ và backlink thì học **Ahrefs hoặc SEMrush**. Các công cụ còn lại tra khi cần.
+</Callout>
+
+<Scenario title="Một buổi sáng, 3 việc — mở công cụ nào?">
+Sáng nay sếp giao bạn 3 việc:
+1. Trang khuyến mãi mới đăng hôm qua chưa thấy trên Google — kiểm tra đã index chưa.
+2. Báo cáo tháng: website lên top những từ khóa nào, <Term k="ctr" /> bao nhiêu.
+3. Xem đối thủ mới nổi mạnh cỡ nào về backlink (<Term k="rd" />, <Term k="dr" />).
+
+**Câu hỏi:** Mỗi việc mở công cụ nào?
+
+<Fragment slot="answer">
+1. **<Term k="gsc" /> → URL Inspection** (hoặc gõ `site:` để kiểm tra nhanh) — xem trang đã index chưa, yêu cầu index lại nếu cần.
+2. **GSC** — 4 chỉ số gốc (impressions, clicks, CTR, position) và từ khóa đang lên top.
+3. **Ahrefs** — mạnh nhất về backlink/RD/DR và phân tích hồ sơ link đối thủ (SEMrush cũng được cho từ khóa/đối thủ).
+- *Mẹo:* việc 1–2 dùng công cụ **miễn phí nền tảng** (GSC); chỉ việc 3 mới cần công cụ trả phí.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh — chọn đúng công cụ
+
+<Quiz
+  question="Bạn cần kiểm tra một URL cụ thể đã được Google index chưa. Mở công cụ nào?"
+  options={[
+    { text: 'GA4', explain: 'GA4 đo hành vi khách trên site, không cho biết tình trạng index trên Google.' },
+    { text: 'GSC → URL Inspection', correct: true, explain: 'Đúng! URL Inspection trong GSC kiểm tra một URL đã index chưa và cho phép yêu cầu index lại.' },
+    { text: 'PageSpeed Insights', explain: 'PageSpeed chỉ đo tốc độ/Core Web Vitals, không liên quan tình trạng index.' },
+  ]}
+/>
+
+<Quiz
+  question="Bạn muốn biết đối thủ mạnh cỡ nào về backlink (RD, DR) và họ đang có những link nào. Công cụ phù hợp nhất?"
+  options={[
+    { text: 'Google Keyword Planner', explain: 'Keyword Planner chỉ cho volume & gợi ý từ khóa, không phân tích backlink.' },
+    { text: 'Ahrefs', correct: true, explain: 'Đúng! Ahrefs mạnh nhất về backlink/RD/DR và phân tích hồ sơ link của đối thủ.' },
+    { text: 'Screaming Frog', explain: 'Screaming Frog crawl site của bạn tìm lỗi kỹ thuật, không phân tích backlink đối thủ.' },
+  ]}
+/>
+
+<Quiz
+  question="Khách vào website rồi làm gì, có mua hàng không — xem ở đâu?"
+  options={[
+    { text: 'GSC', explain: 'GSC là dữ liệu đầu phễu (hiển thị, click trên Google), không theo dõi hành vi sau khi vào site.' },
+    { text: 'GA4', correct: true, explain: 'Đúng! GA4 đo hành vi sau khi khách vào site: sessions, engagement, conversion/key events.' },
+    { text: 'Rich Results Test', explain: 'Rich Results Test chỉ kiểm tra structured data, không đo hành vi người dùng.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 08
+
+- [ ] Nắm hai công cụ nền tảng: **GSC** (đầu phễu, index) và **GA4** (hành vi, conversion).
+- [ ] Biết **Ahrefs/SEMrush** dùng cho nghiên cứu từ khóa & đối thủ & backlink.
+- [ ] Biết **PageSpeed Insights** và **Screaming Frog** cho technical.
+- [ ] Dùng được bảng "công việc → công cụ" để chọn đúng công cụ cho từng tình huống.

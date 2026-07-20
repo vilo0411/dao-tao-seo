@@ -1,0 +1,155 @@
+---
+order: '13'
+title: 'Thực hành tổng hợp — Case GiayViet.com'
+summary: 'Bài tập cuối khóa: chạy một dự án SEO hoàn chỉnh cho GiayViet.com từ audit → mục tiêu → từ khóa → đối thủ → nội dung → technical → backlink → đo lường → refresh, buộc bạn nối lại kiến thức của cả 13 module.'
+pillar: 'Nền tảng'
+level: 'Nâng cao'
+icon: '🎓'
+readingTime: 22
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Đây là **bài kiểm tra cuối khóa** dưới dạng một dự án thật. Xuyên suốt khóa học ta dùng ví dụ **GiayViet.com**; giờ bạn sẽ chạy một chu trình SEO trọn vẹn cho nó. Hãy **tự trả lời từng tình huống trước khi mở gợi ý** — đây là lúc kiểm tra xem 13 module đã thành phản xạ chưa.
+
+<Callout type="note" title="Cách dùng module này">
+Mỗi phần là một chặng của dự án, gắn với 1–2 module đã học. Đọc đề, **tự nghĩ cách làm**, rồi mở phần đáp án để đối chiếu. Đây không phải nội dung mới — mà là chất keo nối mọi thứ lại.
+</Callout>
+
+<Objectives>
+- **Vận dụng** toàn bộ quy trình SEO vào một tình huống doanh nghiệp thực tế.
+- **Nối** các module rời rạc thành một chuỗi ra quyết định liền mạch.
+- Rèn phản xạ **ưu tiên**: việc gì làm trước, vì sao, đo bằng gì.
+</Objectives>
+
+## Bối cảnh: GiayViet.com
+
+> **GiayViet.com** là cửa hàng giày trực tuyến (giày chạy bộ, giày thể thao, giày công sở). Site 3 năm tuổi, ~200 sản phẩm và ~40 bài blog. Tình hình:
+> - Organic traffic đi ngang 12 tháng qua, phần lớn đến từ tìm kiếm thương hiệu ("giày việt").
+> - Đối thủ lớn hơn (DR cao hơn) đang giữ top cho hầu hết từ khóa sản phẩm.
+> - Sếp giao mục tiêu: **tăng doanh thu từ organic trong 12 tháng**, ngân sách vừa phải: 1 SEO Executive + 1 Content Writer part-time + hỗ trợ dev hạn chế.
+
+Bạn là người phụ trách. Bắt đầu.
+
+## Chặng 1 — Audit & mục tiêu · <span style="opacity:.7">Module 05, 07, 11</span>
+
+<Scenario title="Bắt đầu từ đâu, và đặt mục tiêu thế nào?">
+Sếp muốn "tăng doanh thu từ organic". Bạn có 30 phút đầu tiên với dự án.
+
+**Câu hỏi:** Việc đầu tiên bạn làm là gì, và bạn biến câu "tăng doanh thu" thành mục tiêu đo được ra sao?
+
+<Fragment slot="answer">
+- **Audit hiện trạng trước khi lên kế hoạch:** kiểm tra index & lỗi kỹ thuật (Module 05) trong GSC, và dựng đường nền chỉ số (Module 07) — traffic có chuyển đổi, lead/đơn hiện tại, trang mạnh/yếu. Không có đường nền thì không đo được tiến bộ.
+- **Biến thành mục tiêu SMART (Module 11):** ví dụ *"Tăng organic traffic phi thương hiệu có chuyển đổi từ X → Y phiên/tháng trong 12 tháng, đóng góp thêm ~Z đơn/tháng."* Chú ý tách **branded search** ra — traffic thương hiệu hiện tại không phản ánh nỗ lực SEO mới.
+- **Cảnh báo:** "lên top" không phải mục tiêu; phải nối về đơn hàng/doanh thu.
+</Fragment>
+</Scenario>
+
+## Chặng 2 — Từ khóa & đối thủ · <span style="opacity:.7">Module 02, 03</span>
+
+<Scenario title="Đối thủ đều mạnh hơn — chọn đánh vào đâu?">
+Nghiên cứu cho thấy các từ khóa "giày chạy bộ", "giày thể thao nam" đều do đối thủ **DR cao hơn hẳn** giữ top. Đối đầu trực diện sẽ tốn nhiều năm.
+
+**Câu hỏi:** Với nguồn lực hạn chế, bạn chọn chiến lược từ khóa nào?
+
+<Fragment slot="answer">
+- **Không đối đầu trực diện** ở các từ khóa "đầu" (head) cạnh tranh cao khi mình yếu hơn về link.
+- **Tìm Topic Win (Module 03):** ngách đối thủ bỏ trống hoặc yếu — thường là từ khóa **dài, ý định cụ thể**: "giày chạy bộ cho người nặng cân", "giày chạy bộ đau gót chân", "cách chọn size giày chạy bộ". Long-tail dễ lên hơn, ý định mua rõ hơn.
+- **Gom nhóm & ưu tiên (Module 02):** chọn cụm có nhu cầu vừa đủ, cạnh tranh thấp, và **liên quan trực tiếp tới sản phẩm đang bán** (ra đơn được), thay vì từ khóa nhiều traffic mà không chuyển đổi.
+</Fragment>
+</Scenario>
+
+## Chặng 3 — Nội dung & onpage · <span style="opacity:.7">Module 04, 12</span>
+
+<Scenario title="Viết mới hết, hay tận dụng 40 bài cũ?">
+Có 40 bài blog cũ. Content Writer chỉ part-time nên sản lượng hạn chế.
+
+**Câu hỏi:** Phân bổ công sức nội dung thế nào cho hiệu quả nhất?
+
+<Fragment slot="answer">
+- **Vắt kho cũ trước (Module 12):** dùng GSC tìm bài **striking distance (vị trí 5–15)** để refresh — ROI nhanh nhất với writer part-time. Gộp các bài bị **cannibalization**, prune bài mỏng vô giá trị.
+- **Dựng topic cluster (Module 04)** cho các Topic Win đã chọn: một pillar page + các bài cluster, internal link chặt chẽ. Củng cố **E-E-A-T** (kinh nghiệm chọn giày thật, tác giả rõ ràng).
+- **Onpage từng trang sản phẩm/bài:** Title/Meta hấp dẫn để tăng CTR, URL sạch, heading đúng, alt ảnh.
+- **Thứ tự:** refresh quả chín thấp → cluster mới → sản phẩm; không dàn đều.
+</Fragment>
+</Scenario>
+
+## Chặng 4 — Technical & backlink · <span style="opacity:.7">Module 05, 06</span>
+
+<Scenario title="Dev hỗ trợ ít, và mình yếu về link — làm gì trước?">
+Site e-commerce có nhiều trang lọc (filter) sinh URL trùng lặp; tốc độ trang sản phẩm chậm. Về offpage, RD thấp hơn đối thủ nhiều.
+
+**Câu hỏi:** Ưu tiên kỹ thuật và backlink thế nào?
+
+<Fragment slot="answer">
+- **Technical (Module 05) — chọn việc "chặn đường" nhất:** xử lý URL trùng do filter bằng <Term k="canonical" /> (đừng để cannibalization/lãng phí crawl); sửa các trang bị chặn index; cải thiện <Term k="cwv">Core Web Vitals</Term> cho trang sản phẩm/pillar quan trọng nhất trước (dev ít giờ → dồn vào trang giá trị cao). Cân nhắc structured data Product để có rich result.
+- **Backlink (Module 06) — chất lượng, đúng thứ tự:** **không** mua link số lượng lớn (rủi ro Penalty — Module 10). Xây link **cho nội dung đã tốt**: digital PR, guest post cùng ngành, cho pillar page. RD thấp thì tăng **đều đặn, tự nhiên**, ưu tiên độ liên quan.
+- **Nguyên tắc roadmap (Module 11):** kỹ thuật → nội dung → link. Đừng xây link cho trang còn lỗi index.
+</Fragment>
+</Scenario>
+
+## Chặng 5 — Đo lường, sự cố & báo cáo · <span style="opacity:.7">Module 07, 10, 11</span>
+
+<Scenario title="Tháng thứ 5: traffic bỗng tụt — và sếp đang chờ báo cáo">
+Sau 4 tháng traffic đang lên tốt. Tháng thứ 5, organic **tụt ~30%**. Bạn kiểm tra: không có Manual Action trong GSC, site index bình thường, và ngày tụt **trùng** một Broad Core Update Google vừa công bố.
+
+**Câu hỏi:** (a) Chẩn đoán & xử lý thế nào? (b) Báo cáo cho sếp ra sao?
+
+<Fragment slot="answer">
+- **(a) Chẩn đoán (Module 10):** trùng Core Update + không Manual Action + không lỗi kỹ thuật → **Broad <Term k="coreupdate">Core Update</Term>**. **Không** gửi reconsideration (vô ích với thuật toán), **không** hoảng loạn đảo site. So các trang mất nhiều nhất với đối thủ vừa vượt lên, nâng chất lượng/E-E-A-T diện rộng, refresh (Module 12), rồi **chờ đợt Core Update sau** đánh giá lại.
+- **(b) Báo cáo (Module 11):** **trung thực** — nêu rõ traffic giảm 30%, **kèm nguyên nhân** (trùng Core Update, không phải lỗi vận hành) và **kế hoạch xử lý**. Vẫn dẫn bằng chỉ số kinh doanh và tiến độ so mục tiêu năm. Giấu tin xấu làm mất niềm tin; giải thích được nó thì xây niềm tin.
+- **Chốt:** chẩn đoán đúng *loại* nguyên nhân quyết định cách chữa; báo cáo trung thực + có hướng đi giữ được dự án.
+</Fragment>
+</Scenario>
+
+## Chặng 6 — Nhìn về tương lai · <span style="opacity:.7">Module 09</span>
+
+<Scenario title="Người dùng ngày càng hỏi thẳng AI — GiayViet nên làm gì?">
+Sếp đọc tin về AI Overviews và ChatGPT, lo lắng: "SEO còn ý nghĩa không?"
+
+**Câu hỏi:** Bạn tư vấn hướng chuẩn bị cho GiayViet.com thế nào?
+
+<Fragment slot="answer">
+- **Trấn an có cơ sở (Module 09):** nền tảng SEO tốt (nội dung hữu ích, E-E-A-T, technical sạch) **cũng chính là** nền tảng để được AI trích dẫn — <Term k="geo" />/<Term k="aeo" /> không phải làm lại từ đầu.
+- **Điều chỉnh nội dung:** trả lời trực tiếp, rõ ràng ngay đầu bài; cấu trúc dễ trích; structured data; xây độ tin cậy thương hiệu để AI "chọn" mình.
+- **Đo lường mới:** theo dõi mức độ được nhắc/dẫn trên AI, không chỉ thứ hạng truyền thống; hiểu <Term k="zeroclick">zero-click</Term> thay đổi cách đánh giá thành công.
+</Fragment>
+</Scenario>
+
+## Tổng kết cả khóa
+
+<Quiz
+  question="Xuyên suốt case GiayViet.com, nguyên tắc ƯU TIÊN nào lặp lại ở gần như mọi chặng?"
+  options={[
+    { text: 'Làm càng nhiều việc cùng lúc càng tốt', explain: 'Nguồn lực hạn chế — dàn đều làm loãng hiệu quả. Cả khóa nhấn mạnh ưu tiên có chọn lọc.' },
+    { text: 'Bắt đầu từ việc "gỡ nút thắt"/ROI cao nhất, nối mọi thứ về doanh thu', correct: true, explain: 'Đúng! Sửa lỗi chặn đường trước, vắt quả chín thấp, chọn Topic Win, và luôn đo bằng kết quả kinh doanh.' },
+    { text: 'Ưu tiên từ khóa nhiều traffic nhất bất kể chuyển đổi', explain: 'Traffic không chuyển đổi ít giá trị — ưu tiên liên quan tới sản phẩm/ra đơn.' },
+  ]}
+/>
+
+<Quiz
+  question="Đâu là thứ tự trọng tâm hợp lý khi triển khai cho một site còn lỗi kỹ thuật và yếu về link?"
+  options={[
+    { text: 'Xây thật nhiều backlink trước để tăng uy tín nhanh', explain: 'Xây link cho site còn lỗi index là lãng phí; và mua link số lượng lớn gây rủi ro Penalty.' },
+    { text: 'Kỹ thuật (gỡ nút thắt) → nội dung → backlink → tối ưu', correct: true, explain: 'Chính xác! Đúng thứ tự roadmap của Module 11 — sửa nền trước, rồi nội dung, rồi link, rồi tối ưu liên tục.' },
+    { text: 'Làm đồng đều cả ba trụ cột ngay từ ngày đầu', explain: 'Nguồn lực hạn chế cần dồn theo thứ tự trọng tâm, không dàn mỏng.' },
+  ]}
+/>
+
+<Callout type="tip" title="Chúc mừng bạn đã hoàn thành khóa học 🎉">
+Nếu bạn trả lời trôi chảy các tình huống trên mà chỉ liếc qua đáp án, bạn đã nắm được điều quan trọng nhất: **SEO không phải một danh sách mẹo rời rạc, mà là chuỗi ra quyết định có ưu tiên, luôn nối về giá trị kinh doanh.** Giờ hãy áp dụng vào dự án thật của bạn.
+</Callout>
+
+## Checklist ghi nhớ Module 13
+
+- [ ] Luôn **audit + đặt đường nền** trước khi lập kế hoạch.
+- [ ] Đặt **mục tiêu SMART** gắn doanh thu; tách branded search khỏi kết quả SEO mới.
+- [ ] Khi yếu hơn đối thủ, tìm **Topic Win / long-tail** thay vì đối đầu trực diện.
+- [ ] Theo thứ tự trọng tâm **kỹ thuật → nội dung → link → tối ưu**; vắt quả chín thấp trước.
+- [ ] Chẩn đoán đúng **loại** sự cố trước khi chữa; **báo cáo trung thực**, nối về doanh thu.

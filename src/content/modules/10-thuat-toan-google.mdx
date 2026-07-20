@@ -1,0 +1,182 @@
+---
+order: '10'
+title: 'Thuật toán Google & Xử lý tụt hạng'
+summary: 'Google xếp hạng dựa trên gì: từ PageRank tới hàng trăm tín hiệu; các thuật toán lớn (Panda, Penguin, RankBrain, BERT, Helpful Content); phân biệt Core Update / Spam Update / Manual Action và quy trình chẩn đoán, phục hồi khi rớt hạng.'
+pillar: 'Nền tảng'
+level: 'Nâng cao'
+icon: '🧠'
+readingTime: 20
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import StepExplorer from '../../components/StepExplorer.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Bạn đã biết *làm* SEO (Module 00–09). Module này giải thích **vì sao nó hiệu quả**: Google quyết định thứ hạng bằng thuật toán như thế nào, và **phải làm gì khi website đột ngột tụt hạng** sau một đợt cập nhật. Đây là kiến thức giúp bạn không hoảng loạn — và không "chữa cháy" sai cách — khi traffic rơi.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+Google xếp hạng bằng **hàng trăm tín hiệu**, khởi nguồn từ <Term k="pagerank" /> (link = phiếu bầu). Qua thời gian, các thuật toán như Panda (chất lượng nội dung), Penguin (link spam), RankBrain/BERT (hiểu ngôn ngữ) và <Term k="hcu">Helpful Content</Term> được thêm vào. Khi tụt hạng, **phân biệt 3 loại nguyên nhân**: <Term k="coreupdate" /> (chất lượng tổng thể), Spam Update (vi phạm), hay <Term k="manualaction" /> (phạt thủ công) — mỗi loại cách xử lý khác nhau. **Không có nút "phục hồi nhanh"**: sửa gốc rễ rồi chờ Google đánh giá lại.
+</Callout>
+
+<Objectives>
+- Giải thích **PageRank** và vì sao link là nền tảng xếp hạng ban đầu.
+- Kể tên và nêu mục đích các **thuật toán lớn** của Google qua các năm.
+- Phân biệt **Broad Core Update**, **Spam Update** và **Manual Action**.
+- Biết **quy trình chẩn đoán** khi tụt hạng và cách **phục hồi** đúng cho từng loại.
+</Objectives>
+
+## 1. Google xếp hạng dựa trên gì?
+
+Ban đầu (1998), Google nổi bật nhờ một ý tưởng: **<Term k="pagerank" />**. Coi mỗi link như một *lá phiếu* — trang được nhiều trang uy tín trỏ về thì đáng tin hơn, xếp cao hơn. Đây chính là gốc rễ của toàn bộ Module 06 (Backlink).
+
+<Callout type="example" title="PageRank hình dung đơn giản">
+Trang A được 3 trang trỏ về, nhưng cả 3 đều là blog vô danh. Trang B chỉ được 1 trang trỏ về — nhưng đó là một tờ báo lớn. **Trang B thường mạnh hơn**, vì "phiếu bầu" của trang uy tín có trọng số cao hơn, và uy tín đó lại truyền một phần sang trang B. Link không được đếm bằng *số lượng*, mà bằng *chất lượng × độ liên quan*.
+</Callout>
+
+Nhưng nếu chỉ dựa vào link, người ta sẽ **thao túng** (mua link, spam). Nên qua hơn 25 năm, Google bổ sung **hàng trăm tín hiệu** khác: chất lượng nội dung, ý định tìm kiếm, trải nghiệm trang, độ tin cậy (E-E-A-T), tính mới… Ngày nay không ai biết chính xác công thức, nhưng ta biết **nhóm tín hiệu** và các thuật toán chính đứng sau chúng.
+
+## 2. Các thuật toán lớn qua các năm
+
+Mỗi thuật toán ra đời để **bịt một lỗ hổng** mà dân SEO mũ đen đang khai thác. Hiểu chúng = hiểu vì sao các "nguyên tắc bền vững" trong khóa học lại tồn tại.
+
+| Năm | Thuật toán | Nhắm vào | Bài học rút ra |
+| :-- | :-- | :-- | :-- |
+| 2011 | **Panda** | Nội dung mỏng, trùng lặp, kém chất lượng | Viết nội dung sâu, độc nhất (Module 04) |
+| 2012 | **Penguin** | Link spam, anchor exact-match dày đặc | Hồ sơ link tự nhiên (Module 06) |
+| 2013 | **Hummingbird** | Hiểu *ý nghĩa* truy vấn, không chỉ từ khóa | Viết theo <Term k="intent">search intent</Term>, không nhồi keyword |
+| 2015 | **Mobile-friendly** | Web không thân thiện di động | Mobile-first (Module 05) |
+| 2015 | **RankBrain** | Hiểu truy vấn mới/mơ hồ bằng máy học | Nội dung bao phủ trọn chủ đề |
+| 2019 | **BERT** | Hiểu ngôn ngữ tự nhiên, ngữ cảnh, giới từ | Viết tự nhiên cho người đọc |
+| 2021 | **MUM** | Hiểu đa ngôn ngữ, đa định dạng | Nội dung toàn diện, hữu ích |
+| 2022 | **<Term k="hcu">Helpful Content</Term>** | Nội dung viết-cho-máy-tìm-kiếm thay vì cho người | "People-first content" |
+| 2022+ | **SpamBrain / Link Spam** | Phát hiện link mua, mạng lưới spam bằng AI | Không mua link, không <Term k="pbn" /> |
+
+<Callout type="tip">
+Nhìn cả bảng, một quy luật hiện rõ: **mỗi thuật toán đều thưởng cho việc phục vụ người dùng thật và phạt việc thao túng.** Đây là lý do cả khóa học lặp đi lặp lại "chất lượng, liên quan, tự nhiên" — đó không phải khẩu hiệu, mà là cách sống sót qua mọi update.
+</Callout>
+
+<Collapsible title="Core Update là gì và vì sao nó khác các thuật toán trên?">
+
+Từ 2020, thay vì các thuật toán riêng lẻ, Google chạy các **<Term k="coreupdate">Broad Core Update</Term>** định kỳ (vài lần/năm). Đây **không nhắm vào một lỗi cụ thể** của bạn — nó là một đợt *đánh giá lại toàn diện* cách hệ thống xếp hạng chất lượng.
+
+Vì thế khi tụt hạng sau Core Update, thường **không phải bạn "làm gì sai"**, mà là Google đánh giá lại tương quan chất lượng giữa bạn và đối thủ. Cách phục hồi không phải "sửa lỗi kỹ thuật" mà là **nâng chất lượng tổng thể** — và chỉ được đánh giá lại ở đợt Core Update sau. Từ 2023, Helpful Content đã được tích hợp thẳng vào hệ thống xếp hạng cốt lõi.
+
+</Collapsible>
+
+## 3. Ba loại nguyên nhân tụt hạng — đừng nhầm lẫn
+
+Đây là phần quan trọng nhất module. **Chẩn đoán sai loại → chữa sai cách → mất thêm thời gian.**
+
+| Loại | Dấu hiệu nhận biết | Bản chất |
+| :-- | :-- | :-- |
+| **Broad Core Update** | Tụt trùng ngày Google công bố Core Update; giảm diện rộng nhiều trang | Đánh giá lại chất lượng tổng thể — **không có thông báo** |
+| **Spam Update** (thuật toán) | Tụt trùng đợt Spam/Link Spam Update; thường liên quan link hoặc nội dung spam | Vi phạm nguyên tắc — **không có thông báo** |
+| **<Term k="manualaction">Manual Action</Term>** | Có **thông báo trong GSC** → mục *Manual actions* (Tác vụ thủ công) | Người của Google review và phạt trực tiếp |
+
+<Callout type="warn" title="Khác biệt cốt lõi">
+**Manual Action** thì GSC báo rõ và bạn có thể gửi **yêu cầu xem xét lại (reconsideration request)** sau khi khắc phục. **Thuật toán (Core/Spam)** thì **không** có nút nào để bấm — không có báo, không có reconsideration; chỉ có sửa gốc rễ rồi **chờ đợt đánh giá lại**.
+</Callout>
+
+## 4. Quy trình chẩn đoán khi traffic rơi
+
+Bấm từng bước để xem việc cần làm:
+
+<StepExplorer steps={[
+  { icon: '📉', title: 'Xác nhận có tụt thật', sub: 'Bước 1', points: [
+    { label: 'Việc làm', text: 'Mở GSC → so sánh Clicks/Impressions trước và sau. Loại trừ yếu tố mùa vụ và lỗi đo (đổi tracking, gộp property).' },
+    { label: 'Lưu ý', text: 'Traffic giảm ≠ tụt hạng. Có thể do nhu cầu tìm kiếm giảm — kiểm tra Impressions vs Position tách bạch.' },
+  ]},
+  { icon: '📅', title: 'Đối chiếu mốc thời gian', sub: 'Bước 2', points: [
+    { label: 'Việc làm', text: 'Đặt ngày bắt đầu tụt cạnh lịch cập nhật của Google (Google Search Status Dashboard).' },
+    { label: 'Kết luận', text: 'Trùng Core Update? Trùng Spam Update? Hay không trùng gì (nghi lỗi kỹ thuật)?' },
+  ]},
+  { icon: '🚦', title: 'Kiểm tra Manual Action', sub: 'Bước 3', points: [
+    { label: 'Việc làm', text: 'GSC → Security & Manual Actions. Nếu có án phạt thủ công, đọc rõ loại vi phạm.' },
+    { label: 'Nếu có', text: 'Khắc phục đúng vi phạm đó → gửi reconsideration request.' },
+  ]},
+  { icon: '🔧', title: 'Loại trừ lỗi kỹ thuật', sub: 'Bước 4', points: [
+    { label: 'Việc làm', text: 'Nếu không trùng update nào: kiểm tra noindex lỡ tay, robots.txt chặn nhầm, canonical sai, redirect hỏng, site bị hack (Module 05).' },
+    { label: 'Mẹo', text: 'Tụt đột ngột về gần 0 thường là lỗi kỹ thuật/hack, không phải thuật toán.' },
+  ]},
+  { icon: '🎯', title: 'Phân loại & lập kế hoạch sửa', sub: 'Bước 5', points: [
+    { label: 'Việc làm', text: 'Gán nguyên nhân vào 1 trong 3 loại (Core / Spam / Manual / hoặc kỹ thuật) và chọn hướng xử lý tương ứng.' },
+    { label: 'Đầu ra', text: 'Danh sách hành động ưu tiên, không "vơ đũa cả nắm".' },
+  ]},
+]} />
+
+## 5. Phục hồi theo từng loại
+
+<Collapsible title="Sau Core Update (chất lượng tổng thể)">
+
+- **Không có cách sửa nhanh.** Đọc lại bộ câu hỏi tự đánh giá "Helpful Content" của Google.
+- Rà **những trang mất nhiều nhất**: nội dung có thực sự sâu, độc nhất, đáp đúng ý định không? So với đối thủ đang thay bạn ở Top (Module 03).
+- Nâng chất lượng trên diện rộng: cập nhật/gộp/cắt nội dung mỏng (xem Module 12 — Content Refresh), củng cố E-E-A-T (Module 04).
+- **Chờ đợt Core Update sau** để được đánh giá lại. Kiên nhẫn là một phần của quy trình.
+
+</Collapsible>
+
+<Collapsible title="Sau Spam / Link Spam Update">
+
+- Rà **hồ sơ backlink** (Module 06): có mua link, PBN, anchor exact-match dày đặc không?
+- Gỡ link xấu nếu gỡ được; phần còn lại dùng công cụ <Term k="disavow" />.
+- Nếu là spam nội dung (nhồi keyword, nội dung tự sinh vô giá trị) → viết lại tử tế.
+
+</Collapsible>
+
+<Collapsible title="Sau Manual Action (phạt thủ công)">
+
+1. Đọc kỹ loại vi phạm trong GSC.
+2. **Khắc phục triệt để** (gỡ/disavow link xấu, xóa nội dung vi phạm…).
+3. Gửi **reconsideration request**, mô tả trung thực đã làm gì.
+4. Chờ Google review lại (có thể vài ngày–vài tuần). Đây là loại **duy nhất** có kênh phản hồi trực tiếp.
+
+</Collapsible>
+
+<Callout type="warn">
+**Đừng làm khi hoảng loạn:** đảo lộn toàn site, xóa hàng loạt trang, đổi domain, hay mua thêm link "để bù". Những phản ứng bốc đồng thường làm tình hình tệ hơn và xóa cả tín hiệu tốt đang có. Chẩn đoán trước, sửa đúng gốc, rồi chờ.
+</Callout>
+
+<Scenario title="Traffic tụt 40% — chẩn đoán đi đâu?">
+Một website nội dung tụt ~40% organic traffic trong 3 ngày. Bạn kiểm tra: **không** có thông báo Manual Action trong GSC; site vẫn index bình thường, không lỗi kỹ thuật; ngày bắt đầu tụt **trùng khớp** với ngày Google công bố một Broad Core Update.
+
+**Câu hỏi:** Đây là loại nguyên nhân gì, và bạn KHÔNG nên làm gì?
+
+<Fragment slot="answer">
+- **Nguyên nhân: Broad <Term k="coreupdate">Core Update</Term>** — trùng ngày công bố, không có Manual Action, không lỗi kỹ thuật, giảm diện rộng.
+- **Không nên:** gửi reconsideration request (vô tác dụng với thuật toán — chỉ dùng cho Manual Action); đổ lỗi cho link rồi vội disavow lung tung; xáo trộn toàn site trong hoảng loạn.
+- **Nên làm:** so nội dung các trang mất nhiều nhất với đối thủ vừa vượt lên, nâng chất lượng/E-E-A-T trên diện rộng (kết hợp Module 12), rồi **chờ đợt Core Update sau** để được đánh giá lại.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Website của bạn nhận thông báo 'Unnatural links' trong mục Manual Actions của GSC. Bước xử lý ĐÚNG là gì?"
+  options={[
+    { text: 'Không làm gì, chờ đợt Core Update sau tự phục hồi', explain: 'Đó là cách cho thuật toán. Manual Action cần khắc phục chủ động + reconsideration request.' },
+    { text: 'Gỡ/disavow các link vi phạm rồi gửi reconsideration request', correct: true, explain: 'Chính xác! Manual Action là loại duy nhất có kênh phản hồi trực tiếp: sửa gốc rồi xin xem xét lại.' },
+    { text: 'Mua thêm nhiều link tốt để "trung hòa" link xấu', explain: 'Mua link là chính điều gây ra án phạt — sẽ làm nặng thêm.' },
+  ]}
+/>
+
+<Quiz
+  question="Thuật toán nào ra đời chủ yếu để phạt hồ sơ backlink spam và anchor exact-match dày đặc?"
+  options={[
+    { text: 'Panda', explain: 'Panda nhắm vào chất lượng NỘI DUNG (mỏng, trùng lặp).' },
+    { text: 'Penguin', correct: true, explain: 'Đúng! Penguin (2012) nhắm vào link spam và tối ưu anchor quá mức.' },
+    { text: 'BERT', explain: 'BERT là về hiểu ngôn ngữ tự nhiên của truy vấn, không liên quan link.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 10
+
+- [ ] Hiểu **PageRank** là gốc rễ (link = phiếu bầu có trọng số), nay là 1 trong hàng trăm tín hiệu.
+- [ ] Nhớ mục đích các thuật toán chính: Panda (nội dung), Penguin (link), RankBrain/BERT (ngôn ngữ), Helpful Content (people-first).
+- [ ] Phân biệt **Core Update / Spam Update / Manual Action** và dấu hiệu nhận biết mỗi loại.
+- [ ] Thuộc **quy trình chẩn đoán 5 bước** khi tụt hạng.
+- [ ] Biết chỉ **Manual Action** mới có reconsideration request; thuật toán thì sửa gốc rồi **chờ đánh giá lại**.

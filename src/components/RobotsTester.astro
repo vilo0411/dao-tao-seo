@@ -1,0 +1,254 @@
+---
+// Trình kiểm tra robots.txt tương tác — gõ đường dẫn, xem bot bị chặn hay được crawl.
+// Mô phỏng đơn giản luật Allow/Disallow (khớp tiền tố, ưu tiên luật cụ thể hơn).
+// Số liệu minh họa GiayViet.com.
+interface Rule { type: 'allow' | 'disallow'; path: string; }
+interface Props {
+  rules?: Rule[];
+  samples?: string[];
+}
+const {
+  rules = [
+    { type: 'disallow', path: '/gio-hang/' },
+    { type: 'disallow', path: '/tai-khoan/' },
+    { type: 'disallow', path: '/*?loc=' },
+    { type: 'allow', path: '/' },
+  ],
+  samples = ['/giay-nam/giay-chay-bo', '/gio-hang/', '/tai-khoan/don-hang', '/giay-nam?loc=mau-den'],
+} = Astro.props;
+
+// Dựng lại nội dung robots.txt để hiển thị
+const robotsLines = ['User-agent: *', ...rules.map((r) => `${r.type === 'allow' ? 'Allow' : 'Disallow'}: ${r.path}`)];
+---
+
+<div class="robots" data-robots data-rules={JSON.stringify(rules)}>
+  <div class="robots__grid">
+    <div class="robots__file">
+      <div class="robots__file-head">📄 giayviet.com/robots.txt</div>
+      <pre class="robots__code">{robotsLines.join('\n')}</pre>
+    </div>
+
+    <div class="robots__tester">
+      <label class="robots__label" for="robots-input">Thử một đường dẫn:</label>
+      <div class="robots__inputrow">
+        <span class="robots__prefix">giayviet.com</span>
+        <input
+          id="robots-input"
+          type="text"
+          class="robots__input"
+          value="/giay-nam/giay-chay-bo"
+          data-robots-input
+          spellcheck="false"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="robots__result" data-robots-result>
+        <span class="robots__result-icon" data-robots-icon></span>
+        <span data-robots-text></span>
+      </div>
+
+      <div class="robots__samples">
+        <span class="robots__samples-label">Bấm thử:</span>
+        {samples.map((s) => (
+          <button type="button" class="robots__chip" data-robots-sample={s}>{s}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface Rule { type: 'allow' | 'disallow'; path: string; }
+
+  // Chuyển pattern robots (có * và $) sang RegExp, khớp từ đầu path.
+  function toRegex(pattern: string): RegExp {
+    let re = '^';
+    for (const ch of pattern) {
+      if (ch === '*') re += '.*';
+      else if (ch === '$') re += '$';
+      else re += ch.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+    }
+    return new RegExp(re);
+  }
+
+  // Luật khớp dài nhất (cụ thể nhất) thắng; hòa thì Allow thắng — theo cách Google xử lý.
+  function evaluate(path: string, rules: Rule[]) {
+    let best: { rule: Rule; len: number } | null = null;
+    for (const rule of rules) {
+      if (toRegex(rule.path).test(path)) {
+        const len = rule.path.replace(/\*/g, '').length;
+        if (!best || len > best.len || (len === best.len && rule.type === 'allow')) {
+          best = { rule, len };
+        }
+      }
+    }
+    // Không luật nào khớp → mặc định được phép
+    if (!best) return { allowed: true, rule: null as Rule | null };
+    return { allowed: best.rule.type === 'allow', rule: best.rule };
+  }
+
+  function initRobots(root: HTMLElement) {
+    const rules: Rule[] = JSON.parse(root.getAttribute('data-rules') || '[]');
+    const input = root.querySelector<HTMLInputElement>('[data-robots-input]')!;
+    const result = root.querySelector<HTMLElement>('[data-robots-result]')!;
+    const icon = root.querySelector<HTMLElement>('[data-robots-icon]')!;
+    const text = root.querySelector<HTMLElement>('[data-robots-text]')!;
+
+    function run() {
+      let path = input.value.trim();
+      if (path && !path.startsWith('/')) path = '/' + path;
+      if (!path) {
+        result.dataset.state = '';
+        icon.textContent = '';
+        text.textContent = 'Nhập một đường dẫn để kiểm tra…';
+        return;
+      }
+      const { allowed, rule } = evaluate(path, rules);
+      result.dataset.state = allowed ? 'ok' : 'blocked';
+      icon.textContent = allowed ? '✅' : '🚫';
+      text.innerHTML = allowed
+        ? `Được crawl — bot của Google có thể đọc trang này.` +
+          (rule ? ` <em>(khớp luật <code>${rule.type === 'allow' ? 'Allow' : 'Disallow'}: ${rule.path}</code>)</em>` : ' <em>(không luật nào chặn)</em>')
+        : `Bị chặn crawl — bot không được đọc.` +
+          (rule ? ` <em>(khớp luật <code>Disallow: ${rule.path}</code>)</em>` : '');
+    }
+
+    input.addEventListener('input', run);
+    root.querySelectorAll<HTMLButtonElement>('[data-robots-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        input.value = btn.getAttribute('data-robots-sample') || '';
+        run();
+        input.focus();
+      });
+    });
+    run();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-robots]').forEach(initRobots);
+</script>
+
+<style>
+  .robots {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 18px;
+    margin: 1.6em 0;
+  }
+  .robots__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .robots__file-head {
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .robots__code {
+    margin: 0;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--text);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .robots__label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .robots__inputrow {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .robots__inputrow:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .robots__prefix {
+    display: grid;
+    place-items: center;
+    padding: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    background: var(--bg-subtle);
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .robots__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+  .robots__result {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    min-height: 44px;
+  }
+  .robots__result[data-state='ok'] { background: var(--tip-bg); border-color: var(--tip-border); }
+  .robots__result[data-state='blocked'] { background: var(--warn-bg); border-color: var(--warn-border); }
+  .robots__result-icon { font-size: 1.1rem; flex: 0 0 auto; }
+  .robots__result :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    background: var(--bg-elevated);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .robots__result :global(em) { color: var(--text-muted); font-style: normal; }
+  .robots__samples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .robots__samples-label { font-size: 0.78rem; color: var(--text-faint); }
+  .robots__chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .robots__chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  @media (max-width: 620px) {
+    .robots__grid { grid-template-columns: 1fr; }
+  }
+</style>

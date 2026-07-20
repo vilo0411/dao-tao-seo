@@ -1,0 +1,56 @@
+---
+// Hộp "Mục tiêu học" đặt ở đầu module — cho người học biết trước sẽ làm được gì.
+// Cách dùng trong MDX:
+//   <Objectives>
+//   - Mục tiêu 1
+//   - Mục tiêu 2
+//   </Objectives>
+interface Props {
+  title?: string;
+}
+const { title = 'Sau module này bạn sẽ' } = Astro.props;
+---
+
+<aside class="obj" aria-label="Mục tiêu học">
+  <div class="obj__head">
+    <span class="obj__icon" aria-hidden="true">🎯</span>
+    <span class="obj__title">{title}</span>
+  </div>
+  <div class="obj__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .obj {
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 0 0 1.8em;
+  }
+  .obj__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .obj__icon { font-size: 1.05rem; }
+  .obj__title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .obj__body :global(ul) {
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .obj__body :global(li) {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .obj__body :global(li::marker) { color: var(--accent); }
+  .obj__body :global(p) { margin: 0; }
+</style>

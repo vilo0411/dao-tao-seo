@@ -1,0 +1,170 @@
+---
+order: '06'
+title: 'Backlink & Offpage'
+summary: 'Vì sao cần backlink, các chỉ số RD/DR, dofollow/nofollow, anchor text, các nguồn link (báo chí, guest post, profile, entity), outreach và cách đánh giá chất lượng link.'
+pillar: 'Backlink'
+level: 'Trung cấp'
+icon: '🔗'
+readingTime: 16
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import AnchorTextMix from '../../components/AnchorTextMix.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Offpage SEO là các hoạt động **bên ngoài website** để tăng uy tín, trong đó quan trọng nhất là **<Term k="backlink" />** — link từ website khác trỏ về bạn. Đây là trụ cột Backlink trong quy trình tổng thể, và là yếu tố khó kiểm soát nhất vì phụ thuộc bên thứ ba.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+Backlink = **phiếu tín nhiệm**. Nhìn <Term k="rd" /> (số tên miền trỏ về) và <Term k="dr" /> trước, **không** nhìn tổng số link. Hồ sơ tự nhiên có cả <Term k="dofollow" />/<Term k="nofollow" /> và ít <Term k="anchor">exact-match anchor</Term>. Nguyên tắc: **chất lượng > số lượng, liên quan > tất cả**. Lạm dụng có thể dính <Term k="penalty">Google Penalty</Term> → cần <Term k="disavow" />.
+</Callout>
+
+<Objectives>
+- Giải thích vì sao backlink là "phiếu tín nhiệm" và bổ trợ chữ **A** trong E-E-A-T.
+- Đọc chỉ số **RD/DR** và hiểu vì sao RD quan trọng hơn tổng backlink.
+- Phân biệt **dofollow/nofollow** và các loại **anchor text**.
+- Đánh giá chất lượng một backlink và biết dùng **Disavow** khi gặp link xấu.
+</Objectives>
+
+## Vì sao cần backlink?
+
+Google xem mỗi backlink như một **phiếu tín nhiệm**: nếu nhiều trang uy tín trỏ về bạn, Google tin nội dung của bạn đáng tin cậy hơn → xếp hạng cao hơn. Đây là ý tưởng gốc của thuật toán PageRank.
+
+<Callout type="note">
+Backlink bổ trợ cho **E-E-A-T** (Module 04): chữ **A – Authoritativeness** phần lớn được xây từ việc các trang khác trích dẫn, trỏ link về bạn.
+</Callout>
+
+## Các chỉ số backlink cốt lõi
+
+| Chỉ số | Ý nghĩa | Ghi chú |
+| :-- | :-- | :-- |
+| **Referring Domains (RD)** | Số **tên miền** khác nhau trỏ về | Quan trọng hơn tổng số backlink — 100 link từ 1 site kém giá trị hơn 10 link từ 10 site |
+| **Domain Rating (DR)** / Authority Score | Điểm uy tín tổng thể của tên miền (0–100, Ahrefs) | Dùng để so với đối thủ (Module 03) |
+| **URL Rating (UR)** | Uy tín của một trang cụ thể | |
+| **Backlinks** | Tổng số link trỏ về | Xem cùng RD, đừng nhìn riêng |
+
+<Callout type="tip">
+Khi đánh giá sức mạnh offpage của đối thủ, nhìn **RD và DR** trước tiên, không nhìn tổng backlink. Một website có 50 RD chất lượng thường mạnh hơn website có 5.000 backlink từ 20 domain rác.
+</Callout>
+
+## Dofollow vs Nofollow
+
+- **Dofollow:** truyền giá trị SEO (link equity) sang trang đích — loại link ta muốn xây.
+- **Nofollow** (`rel="nofollow"`): không truyền (hoặc truyền rất ít) giá trị. Google cũng có `sponsored` (link trả phí) và `ugc` (nội dung do người dùng tạo).
+
+<Callout type="note">
+Một hồ sơ backlink **tự nhiên** luôn có cả dofollow lẫn nofollow. Nếu 100% link đều dofollow anchor chính xác → trông giống thao túng, dễ bị Google nghi ngờ.
+</Callout>
+
+## Anchor Text
+
+Đoạn chữ được gắn link. Google dùng anchor để hiểu trang đích nói về gì. Các loại:
+
+| Loại anchor | Ví dụ (đích: trang giày chạy bộ) |
+| :-- | :-- |
+| **Exact match** | "giày chạy bộ nam" |
+| **Partial match** | "các mẫu giày chạy bộ tốt" |
+| **Brand** | "GiayViet" |
+| **Naked URL** | "giayviet.com" |
+| **Generic** | "xem tại đây", "website này" |
+
+<Callout type="warn">
+**Đừng lạm dụng anchor exact match.** Hồ sơ tự nhiên có tỷ trọng lớn là brand + naked URL + generic. Quá nhiều exact match là dấu hiệu điển hình của thao túng và có thể dẫn tới **Google Penalty**.
+</Callout>
+
+**Tự kéo tỷ trọng** để thấy đâu là hồ sơ anchor tự nhiên — và khi nào nó chuyển sang vùng nguy cơ bị Google phạt:
+
+<AnchorTextMix />
+
+## Các nguồn backlink phổ biến
+
+| Nguồn | Mô tả | Chất lượng |
+| :-- | :-- | :-- |
+| **Báo chí (PR)** | Đăng bài trên các trang báo uy tín | Cao — DR lớn, tăng cả thương hiệu |
+| **Guest Post** | Viết bài cho blog/website cùng ngành, kèm link | Trung bình–cao, tùy site |
+| **Entity / Social profile** | Hồ sơ thương hiệu trên các nền tảng (mạng xã hội, danh bạ) | Nền tảng, xây độ tin cậy thương hiệu |
+| **Forum / Comment** | Link trong diễn đàn, bình luận | Thấp — dễ thành spam nếu lạm dụng |
+| **Broken Link Building** | Tìm link hỏng trên site khác, đề xuất thay bằng link của bạn | Cao — win-win |
+| **Digital PR** | Tạo nội dung đáng đưa tin (nghiên cứu, số liệu) để tự nhiên được link | Rất cao nhưng tốn công |
+
+## Outreach (đi xin link)
+
+Quy trình cơ bản để có guest post / link:
+
+<div class="flow flow--wrap">
+  <div class="flow__step"><b>1. Tìm site mục tiêu</b><span>Cùng ngành, DR tốt, có traffic thật</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>2. Tìm liên hệ</b><span>Email biên tập / chủ site</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>3. Gửi pitch</b><span>Cá nhân hóa, nêu giá trị cho họ</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>4. Cung cấp nội dung</b><span>Bài chất lượng, link tự nhiên</span></div>
+</div>
+
+## Đánh giá chất lượng một backlink
+
+Trước khi xây (hoặc khi audit link đối thủ), đánh giá theo các tiêu chí:
+
+<Collapsible title="7 tiêu chí đánh giá một link tốt">
+
+1. **Độ liên quan** — site trỏ link có cùng chủ đề/ngành không? (Quan trọng nhất.)
+2. **Uy tín (DR/DA)** — tên miền có điểm uy tín cao không?
+3. **Traffic thật** — site có lượng truy cập thực hay chỉ là site làm link?
+4. **Vị trí link** — trong nội dung chính (tốt) hay ở footer/sidebar (kém hơn).
+5. **Dofollow** — có truyền giá trị không.
+6. **Anchor text** — tự nhiên, không nhồi exact match.
+7. **Hàng xóm link (outbound)** — site đó có trỏ link ra hàng loạt site rác không?
+
+</Collapsible>
+
+<Callout type="warn" title="Link độc hại & Google Penalty">
+Mua link số lượng lớn, link từ PBN/site rác, hoặc anchor exact match dày đặc có thể khiến website bị Google phạt (mất hạng nghiêm trọng). Nếu phát hiện nhiều link xấu trỏ về (có thể do đối thủ chơi xấu — negative SEO), dùng công cụ **Disavow** của Google để từ chối các link đó.
+</Callout>
+
+<Callout type="tip" title="Nguyên tắc offpage bền vững">
+**Chất lượng quan trọng hơn số lượng, và liên quan quan trọng hơn tất cả.** Vài link từ báo lớn cùng ngành có giá trị hơn hàng trăm link forum rác. Xây link đều đặn, tự nhiên — đừng tăng đột biến bất thường.
+</Callout>
+
+<Scenario title="Có nên nhận gói backlink này không?">
+Một đơn vị chào bán gói: **"2.000 backlink dofollow, anchor 'giày chạy bộ nam' chính xác 100%, chỉ 1 triệu đồng, lên trong 7 ngày"**. Các link đến từ ~30 blog lạ, không liên quan ngành, gần như không có traffic.
+
+**Câu hỏi:** Bạn có nhận không? Vì sao? Có rủi ro gì?
+
+<Fragment slot="answer">
+- **Không nhận.** Đây là mẫu điển hình của link thao túng, rủi ro <Term k="penalty">Google Penalty</Term> cao.
+- **Các dấu hiệu đỏ:** (1) <Term k="anchor">exact-match anchor</Term> 100% — cực kỳ bất thường, hồ sơ tự nhiên phần lớn là brand/naked/generic; (2) site **không liên quan ngành** (độ liên quan là tiêu chí số 1); (3) **không có traffic thật** → giống <Term k="pbn" />/site rác; (4) tăng đột biến 2.000 link/7 ngày — không tự nhiên.
+- **Nên làm thay thế:** vài link **chất lượng, cùng ngành** (báo, guest post uy tín) giá trị hơn hàng nghìn link rác. Nếu lỡ dính link xấu → dùng <Term k="disavow" />.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Website A có 5.000 backlink từ 20 domain. Website B có 300 backlink từ 60 domain uy tín cùng ngành. Bên nào có hồ sơ offpage mạnh hơn?"
+  options={[
+    { text: 'Website A — nhiều backlink hơn hẳn', explain: 'Tổng backlink dễ gây nhầm. 5.000 link nhưng chỉ từ 20 domain (RD thấp) thường là link kém giá trị.' },
+    { text: 'Website B — nhiều Referring Domains chất lượng hơn', correct: true, explain: 'Chính xác! RD quan trọng hơn tổng backlink. 60 domain uy tín cùng ngành mạnh hơn 20 domain lặp lại.' },
+    { text: 'Bằng nhau, chỉ cần nhìn tổng số link', explain: 'Không nên nhìn tổng backlink riêng lẻ — luôn xét cùng RD và độ liên quan.' },
+  ]}
+/>
+
+<Quiz
+  question="Bạn phát hiện hàng loạt link xấu từ site rác bất ngờ trỏ về website (nghi ngờ đối thủ chơi xấu — negative SEO). Nên làm gì?"
+  options={[
+    { text: 'Mua thêm thật nhiều link tốt để "trung hòa"', explain: 'Mua link số lượng lớn lại là một rủi ro Penalty khác — không phải cách xử lý link xấu.' },
+    { text: 'Dùng công cụ Disavow của Google để từ chối các link đó', correct: true, explain: 'Đúng! Disavow cho phép từ chối các link độc hại để Google không tính chúng khi đánh giá site.' },
+    { text: 'Bỏ qua, link xấu không ảnh hưởng gì', explain: 'Link xấu dày đặc có thể khiến site bị phạt — cần chủ động Disavow.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 06
+
+- [ ] Hiểu backlink là "phiếu tín nhiệm" và bổ trợ chữ **A** trong E-E-A-T.
+- [ ] Nhớ **RD quan trọng hơn tổng backlink**; DR/AS để so với đối thủ.
+- [ ] Phân biệt **dofollow/nofollow** và hiểu hồ sơ tự nhiên cần cả hai.
+- [ ] Biết các loại **anchor text** và vì sao không lạm dụng exact match.
+- [ ] Thuộc các nguồn link và 7 tiêu chí đánh giá link tốt; biết Disavow khi gặp link xấu.

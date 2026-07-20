@@ -1,0 +1,197 @@
+---
+// Mô phỏng tỷ trọng anchor text — kéo các thanh để tạo hồ sơ backlink,
+// xem nó "tự nhiên" hay có dấu hiệu thao túng (quá nhiều exact match → Penalty).
+// Minh họa cho Module 06.
+const types = [
+  { key: 'brand', label: 'Brand', example: '"GiayViet"', color: '#0d9488', start: 35 },
+  { key: 'naked', label: 'Naked URL', example: '"giayviet.com"', color: '#0891b2', start: 15 },
+  { key: 'generic', label: 'Generic', example: '"xem tại đây"', color: '#6366f1', start: 15 },
+  { key: 'partial', label: 'Partial match', example: '"các mẫu giày chạy bộ"', color: '#f59e0b', start: 20 },
+  { key: 'exact', label: 'Exact match', example: '"giày chạy bộ nam"', color: '#dc2626', start: 15 },
+];
+---
+
+<div class="anchor" data-anchor>
+  <p class="anchor__hint">
+    Kéo các thanh để thay đổi tỷ trọng từng loại anchor. Hồ sơ <strong>tự nhiên</strong> có nhiều
+    Brand / Naked / Generic; <strong>quá nhiều Exact match</strong> là dấu hiệu thao túng dễ bị Google phạt.
+  </p>
+
+  <div class="anchor__bar" data-anchor-bar aria-hidden="true">
+    {types.map((t) => (
+      <span class="anchor__seg" data-anchor-seg={t.key} style={`background:${t.color}`}></span>
+    ))}
+  </div>
+
+  <div class="anchor__verdict" data-anchor-verdict>
+    <span class="anchor__verdict-dot"></span>
+    <span data-anchor-verdict-text>—</span>
+  </div>
+
+  <div class="anchor__controls">
+    {types.map((t) => (
+      <div class="anchor__row" data-anchor-row={t.key}>
+        <div class="anchor__meta">
+          <span class="anchor__swatch" style={`background:${t.color}`}></span>
+          <span class="anchor__name">{t.label}</span>
+          <span class="anchor__example">{t.example}</span>
+        </div>
+        <input type="range" class="anchor__range" min="0" max="100" step="1" value={t.start}
+          data-anchor-input={t.key} aria-label={t.label} />
+        <span class="anchor__pct" data-anchor-pct={t.key}>0%</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  function initAnchor(root: HTMLElement) {
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-anchor-input]'));
+    const verdict = root.querySelector<HTMLElement>('[data-anchor-verdict]')!;
+    const verdictText = root.querySelector<HTMLElement>('[data-anchor-verdict-text]')!;
+
+    function update() {
+      const vals: Record<string, number> = {};
+      let total = 0;
+      inputs.forEach((i) => {
+        const v = Number(i.value);
+        vals[i.dataset.anchorInput!] = v;
+        total += v;
+      });
+      if (total === 0) total = 1;
+
+      Object.entries(vals).forEach(([key, v]) => {
+        const pct = (v / total) * 100;
+        const seg = root.querySelector<HTMLElement>(`[data-anchor-seg="${key}"]`);
+        const label = root.querySelector<HTMLElement>(`[data-anchor-pct="${key}"]`);
+        if (seg) seg.style.flexBasis = pct + '%';
+        if (label) label.textContent = Math.round(pct) + '%';
+      });
+
+      const exactPct = (vals['exact'] / total) * 100;
+      const safePct = ((vals['brand'] + vals['naked'] + vals['generic']) / total) * 100;
+
+      let state: string, msg: string;
+      if (exactPct > 30) {
+        state = 'bad';
+        msg = `🚫 Nguy cơ Penalty cao — Exact match chiếm ${Math.round(exactPct)}%. Hồ sơ trông như thao túng, cần giảm mạnh exact match.`;
+      } else if (exactPct > 15 || safePct < 40) {
+        state = 'warn';
+        msg = `⚠️ Cần thận trọng — Exact match ${Math.round(exactPct)}%, nhóm an toàn (Brand/Naked/Generic) ${Math.round(safePct)}%. Nên tăng anchor thương hiệu & tự nhiên.`;
+      } else {
+        state = 'ok';
+        msg = `✅ Hồ sơ tự nhiên — Exact match chỉ ${Math.round(exactPct)}%, phần lớn là anchor thương hiệu & tự nhiên. An toàn.`;
+      }
+      verdict.dataset.state = state;
+      verdictText.textContent = msg;
+    }
+
+    inputs.forEach((i) => i.addEventListener('input', update));
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-anchor]').forEach(initAnchor);
+</script>
+
+<style>
+  .anchor {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .anchor__hint {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0 0 16px;
+  }
+  .anchor__bar {
+    display: flex;
+    height: 30px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .anchor__seg {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 20%;
+    transition: flex-basis 0.15s ease;
+  }
+  .anchor__verdict {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    transition: all 0.2s ease;
+  }
+  .anchor__verdict-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--text-faint); flex: 0 0 auto; }
+  .anchor__verdict[data-state='ok'] { background: var(--tip-bg); border-color: var(--tip-border); }
+  .anchor__verdict[data-state='ok'] .anchor__verdict-dot { background: var(--tip-icon); }
+  .anchor__verdict[data-state='warn'] { background: var(--example-bg); border-color: var(--example-border); }
+  .anchor__verdict[data-state='warn'] .anchor__verdict-dot { background: var(--example-icon); }
+  .anchor__verdict[data-state='bad'] { background: var(--warn-bg); border-color: var(--warn-border); }
+  .anchor__verdict[data-state='bad'] .anchor__verdict-dot { background: var(--warn-icon); }
+
+  .anchor__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px 42px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 11px;
+  }
+  .anchor__row:last-child { margin-bottom: 0; }
+  .anchor__meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .anchor__swatch { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; }
+  .anchor__name { font-size: 0.85rem; font-weight: 650; white-space: nowrap; }
+  .anchor__example {
+    font-size: 0.76rem;
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .anchor__range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .anchor__range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg-elevated);
+    box-shadow: var(--shadow-sm); cursor: grab;
+  }
+  .anchor__range::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg-elevated); cursor: grab;
+  }
+  .anchor__pct {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  @media (max-width: 560px) {
+    .anchor__row { grid-template-columns: 1fr 34px; }
+    .anchor__range { grid-column: 1 / -1; order: 3; }
+    .anchor__example { display: none; }
+  }
+</style>

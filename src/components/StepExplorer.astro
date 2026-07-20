@@ -1,0 +1,198 @@
+---
+// Trình khám phá quy trình theo bước — bấm mỗi bước để hiện chi tiết.
+// Dùng chung cho mọi quy trình nhiều bước (giai đoạn dự án, quy trình N bước...).
+//
+// Cách dùng trong MDX:
+//   <StepExplorer steps={[
+//     { icon: '🔎', title: 'Nghiên cứu', sub: '1 ngày', points: [
+//        { label: 'Câu hỏi', text: 'Website đang ở đâu?' },
+//        { label: 'Đầu ra', text: 'Bảng khoảng cách 3 trụ cột' },
+//     ]},
+//   ]} />
+interface Point { label: string; text: string; }
+interface Step { icon?: string; title: string; sub?: string; points: Point[]; }
+interface Props { steps: Step[]; }
+const { steps } = Astro.props;
+---
+
+<div class="step" data-step>
+  <p class="step__hint">Bấm vào từng bước để xem chi tiết.</p>
+  <div class="step__flow" role="tablist">
+    {steps.map((s, i) => (
+      <Fragment>
+        <button
+          type="button"
+          class={`step__node${i === 0 ? ' is-active' : ''}`}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-step-node={i}
+        >
+          <span class="step__num">{i + 1}</span>
+          {s.icon && <span class="step__icon" aria-hidden="true">{s.icon}</span>}
+          <span class="step__title">{s.title}</span>
+          {s.sub && <span class="step__sub">{s.sub}</span>}
+        </button>
+        {i < steps.length - 1 && <span class="step__arrow" aria-hidden="true">→</span>}
+      </Fragment>
+    ))}
+  </div>
+
+  <div class="step__panels">
+    {steps.map((s, i) => (
+      <div class={`step__panel${i === 0 ? ' is-active' : ''}`} data-step-panel={i} role="tabpanel" hidden={i !== 0}>
+        <h4 class="step__panel-title">
+          <span class="step__panel-num">Bước {i + 1}</span>
+          {s.icon && <span aria-hidden="true">{s.icon}</span>} {s.title}
+          {s.sub && <span class="step__panel-sub">· {s.sub}</span>}
+        </h4>
+        <dl class="step__points">
+          {s.points.map((p) => (
+            <div class="step__point">
+              <dt>{p.label}</dt>
+              <dd>{p.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  function initStep(root: HTMLElement) {
+    const nodes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-step-node]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-step-panel]'));
+
+    function select(idx: string) {
+      nodes.forEach((n) => {
+        const on = n.getAttribute('data-step-node') === idx;
+        n.classList.toggle('is-active', on);
+        n.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        const on = p.getAttribute('data-step-panel') === idx;
+        p.classList.toggle('is-active', on);
+        p.hidden = !on;
+      });
+    }
+
+    nodes.forEach((n) => n.addEventListener('click', () => select(n.getAttribute('data-step-node')!)));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-step]').forEach(initStep);
+</script>
+
+<style>
+  .step {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .step__hint {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+  }
+  .step__flow {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+  .step__node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+    text-align: center;
+    padding: 12px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+  .step__node:hover { border-color: var(--accent); color: var(--text); }
+  .step__node.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .step__num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--border);
+    color: var(--text);
+  }
+  .step__node.is-active .step__num { background: var(--accent); color: #fff; }
+  .step__icon { font-size: 1.25rem; line-height: 1; }
+  .step__title { font-size: 0.8rem; font-weight: 650; line-height: 1.25; }
+  .step__sub { font-size: 0.68rem; color: var(--text-faint); }
+  .step__arrow {
+    display: grid; place-items: center;
+    color: var(--text-faint);
+    font-size: 1rem;
+    flex: 0 0 auto;
+  }
+
+  .step__panel { display: none; }
+  .step__panel.is-active { display: block; }
+  .step__panel-title {
+    font-size: 1.02rem;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .step__panel-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .step__panel-sub { color: var(--text-muted); font-weight: 500; font-size: 0.9rem; }
+  .step__points { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .step__point {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .step__point dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding-top: 1px;
+  }
+  .step__point dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 620px) {
+    .step__flow { flex-direction: column; }
+    .step__node { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; }
+    .step__icon { font-size: 1.1rem; }
+    .step__arrow { transform: rotate(90deg); padding: 2px 0; }
+    .step__point { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { url } from '../utils/url';
+
+interface Props {
+  module: CollectionEntry<'modules'>;
+}
+const { module } = Astro.props;
+const { data, slug } = module;
+
+const all = (await getCollection('modules')).sort((a, b) =>
+  a.data.order.localeCompare(b.data.order)
+);
+const idx = all.findIndex((m) => m.slug === slug);
+const prev = idx > 0 ? all[idx - 1] : null;
+const next = idx < all.length - 1 ? all[idx + 1] : null;
+
+const pillarClass: Record<string, string> = {
+  'Nền tảng': 'badge--nen-tang',
+  Content: 'badge--content',
+  Technical: 'badge--technical',
+  Backlink: 'badge--backlink',
+  'Đo lường': 'badge--do-luong',
+};
+---
+
+<BaseLayout title={`${data.title} · Đào tạo SEO`} description={data.summary} current={slug}>
+  <div class="content-wrap">
+    <div class="module-head">
+      <div class="module-head__meta">
+        <span class="module-head__num">Module {data.order}</span>
+        <span class={`badge badge--pillar ${pillarClass[data.pillar]}`}>{data.pillar}</span>
+        <span class="badge">{data.level}</span>
+        {data.readingTime && <span class="badge">⏱ {data.readingTime} phút đọc</span>}
+        <span class="badge">{data.source}</span>
+      </div>
+      <h1 class="module-head__title">{data.icon} {data.title}</h1>
+      <p class="module-head__summary">{data.summary}</p>
+
+      <button class="complete-btn" data-complete-btn={slug}>
+        <span class="complete-btn__box">✓</span>
+        <span data-btn-label>Đánh dấu đã học</span>
+      </button>
+    </div>
+
+    <article class="prose">
+      <slot />
+    </article>
+
+    <nav class="module-nav" aria-label="Điều hướng module">
+      {prev ? (
+        <a href={url(prev.slug)} class="module-nav__link module-nav__link--prev">
+          <span class="module-nav__dir">← Trước đó</span>
+          <span class="module-nav__name">{prev.data.icon} {prev.data.title}</span>
+        </a>
+      ) : (
+        <a href={url('/')} class="module-nav__link module-nav__link--prev">
+          <span class="module-nav__dir">← Quay lại</span>
+          <span class="module-nav__name">🏠 Trang chủ</span>
+        </a>
+      )}
+      {next && (
+        <a href={url(next.slug)} class="module-nav__link module-nav__link--next">
+          <span class="module-nav__dir">Tiếp theo →</span>
+          <span class="module-nav__name">{next.data.icon} {next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .module-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 8px;
+  }
+  .module-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .module-head__num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .module-head__title {
+    font-size: 2.1rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.35em;
+  }
+  .module-head__summary {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    margin: 0 0 20px;
+    line-height: 1.6;
+  }
+
+  .complete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .complete-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .complete-btn__box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    color: transparent;
+    transition: all 0.15s ease;
+  }
+  .complete-btn.is-done {
+    border-color: var(--pillar-do-luong);
+    color: var(--pillar-do-luong);
+    background: var(--tip-bg);
+  }
+  .complete-btn.is-done .complete-btn__box {
+    background: var(--pillar-do-luong);
+    border-color: var(--pillar-do-luong);
+    color: #fff;
+  }
+
+  .module-nav {
+    display: flex;
+    gap: 14px;
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .module-nav__link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.15s ease;
+    background: var(--bg-elevated);
+  }
+  .module-nav__link:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .module-nav__link--next { text-align: right; }
+  .module-nav__dir {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .module-nav__name {
+    font-weight: 650;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 640px) {
+    .module-nav { flex-direction: column; }
+    .module-head__title { font-size: 1.7rem; }
+  }
+</style>

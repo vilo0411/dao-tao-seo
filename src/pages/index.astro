@@ -1,0 +1,329 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/url';
+
+const modules = (await getCollection('modules')).sort((a, b) =>
+  a.data.order.localeCompare(b.data.order)
+);
+const total = modules.length;
+
+const pillarClass: Record<string, string> = {
+  'Nền tảng': 'badge--nen-tang',
+  Content: 'badge--content',
+  Technical: 'badge--technical',
+  Backlink: 'badge--backlink',
+  'Đo lường': 'badge--do-luong',
+};
+
+const roadmap = [
+  { phase: 'Tuần 1', title: 'Nền tảng & Quy trình', items: ['00 · Nhập môn SEO', '01 · Quy trình SEO tổng thể'] },
+  { phase: 'Tuần 2', title: 'Nghiên cứu', items: ['02 · Nghiên cứu từ khóa', '03 · Nghiên cứu đối thủ'] },
+  { phase: 'Tuần 3–4', title: 'Triển khai 3 trụ cột', items: ['04 · Onpage & Content', '05 · Technical SEO', '06 · Backlink'] },
+  { phase: 'Tuần 5', title: 'Đo lường & Nâng cao', items: ['07 · Phân tích chỉ số', '08 · Bộ công cụ', '09 · AI Search (GEO)'] },
+];
+---
+
+<BaseLayout title="Đào tạo SEO · Lộ trình cho nhân sự mới">
+  <div class="home">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero__eyebrow">Khóa đào tạo nội bộ</span>
+      <h1 class="hero__title">Trở thành nhân viên SEO<br />qua <span>{total} module</span> thực chiến</h1>
+      <p class="hero__sub">
+        Lộ trình bài bản từ nền tảng đến nâng cao, kết hợp quy trình chuẩn của công ty
+        và kiến thức SEO mới nhất 2026. Học trực quan, theo dõi tiến độ, thực hành ngay.
+      </p>
+      <div class="hero__actions">
+        <a href={url(modules[0].slug)} class="btn btn--primary">Bắt đầu học →</a>
+        <a href="#modules" class="btn">Xem toàn bộ module</a>
+      </div>
+
+      <div class="hero__progress">
+        <div class="hero__progress-top">
+          <span>Tiến độ của bạn</span>
+          <span><b data-progress-count>0</b> / {total} module hoàn thành</span>
+        </div>
+        <div class="hero__progress-track">
+          <div class="hero__progress-fill" data-progress-fill data-total={total}></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="block">
+      <h2 class="block__title">🗺️ Lộ trình đề xuất cho người mới</h2>
+      <p class="block__sub">Gợi ý ~5 tuần onboarding. Bạn có thể học theo tốc độ của mình.</p>
+      <div class="roadmap">
+        {roadmap.map((r) => (
+          <div class="roadmap__col">
+            <span class="roadmap__phase">{r.phase}</span>
+            <h3 class="roadmap__heading">{r.title}</h3>
+            <ul class="roadmap__list">
+              {r.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- MODULES -->
+    <section class="block" id="modules">
+      <h2 class="block__title">📚 Tất cả module</h2>
+      <p class="block__sub">Nhấp vào từng module để bắt đầu. Trạng thái hoàn thành được lưu tự động trong trình duyệt.</p>
+      <div class="cards">
+        {modules.map((m) => (
+          <a href={url(m.slug)} class="card" data-module-slug={m.slug}>
+            <div class="card__top">
+              <span class="card__num">{m.data.order}</span>
+              <span class={`badge badge--pillar ${pillarClass[m.data.pillar]}`}>{m.data.pillar}</span>
+              <span class="card__check" aria-hidden="true">✓</span>
+            </div>
+            <h3 class="card__title">{m.data.icon} {m.data.title}</h3>
+            <p class="card__summary">{m.data.summary}</p>
+            <div class="card__foot">
+              <span class="badge">{m.data.level}</span>
+              {m.data.readingTime && <span class="card__time">⏱ {m.data.readingTime} phút</span>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <footer class="home__footer">
+      <p>Khóa đào tạo SEO nội bộ · Biên soạn từ tài liệu quy trình của công ty và tham khảo learningseo.io.</p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 32px 96px;
+  }
+  @media (max-width: 900px) {
+    .home { padding-top: 68px; }
+  }
+  @media (max-width: 640px) {
+    .home { padding: 68px 20px 72px; }
+  }
+
+  /* HERO */
+  .hero {
+    padding: 24px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .hero__eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hero__title {
+    font-size: 2.9rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+  .hero__title span { color: var(--accent); }
+  .hero__sub {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    line-height: 1.65;
+    margin: 0 0 28px;
+  }
+  .hero__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .hero__progress {
+    max-width: 460px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .hero__progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .hero__progress-top b { color: var(--accent); }
+  .hero__progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hero__progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+  @media (max-width: 640px) {
+    .hero__title { font-size: 2.1rem; }
+  }
+
+  /* BLOCK */
+  .block { margin-bottom: 56px; }
+  .block__title {
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+  .block__sub {
+    color: var(--text-muted);
+    margin: 0 0 24px;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .roadmap__col {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    background: var(--bg-elevated);
+  }
+  .roadmap__phase {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  .roadmap__heading {
+    font-size: 1rem;
+    margin: 6px 0 10px;
+  }
+  .roadmap__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .roadmap__list li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-left: 14px;
+    position: relative;
+  }
+  .roadmap__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    background: var(--bg-elevated);
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+  .card__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card__num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+  .card__check {
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    color: transparent;
+    transition: all 0.15s ease;
+  }
+  .card.is-done .card__check {
+    background: var(--pillar-do-luong);
+    border-color: var(--pillar-do-luong);
+    color: #fff;
+  }
+  .card.is-done { border-color: var(--tip-border); }
+  .card__title {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  .card__summary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0 0 16px;
+    flex: 1;
+  }
+  .card__foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card__time {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+
+  .home__footer {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+</style>

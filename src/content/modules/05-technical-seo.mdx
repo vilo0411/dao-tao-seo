@@ -1,0 +1,205 @@
+---
+order: '05'
+title: 'Technical SEO cơ bản'
+summary: 'Nền tảng kỹ thuật: crawl/index, robots.txt, sitemap, canonical, redirect, cấu trúc URL, structured data, Core Web Vitals và mobile — kèm quy trình audit nhanh.'
+pillar: 'Technical'
+level: 'Trung cấp'
+icon: '⚙️'
+readingTime: 18
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import CrawlPipeline from '../../components/CrawlPipeline.astro';
+import RobotsTester from '../../components/RobotsTester.astro';
+import CoreWebVitals from '../../components/CoreWebVitals.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Technical SEO đảm bảo Google **<Term k="crawl">crawl</Term>, <Term k="index">index</Term> và hiển thị** website dễ dàng, và người dùng có trải nghiệm nhanh, ổn định. Nội dung hay đến đâu mà kỹ thuật hỏng thì vẫn không lên hạng. Đây là trụ cột Technical trong quy trình tổng thể.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+Technical SEO xoay quanh chuỗi **Crawl → Index → Rank**. Các "công tắc" điều khiển: <Term k="robots" />, <Term k="sitemap" />, meta robots (noindex), <Term k="canonical" />, redirect **301/302**. Cộng thêm: cấu trúc URL phẳng, <Term k="schema">structured data</Term>, **Core Web Vitals** (LCP/INP/CLS) và **mobile-first**. Kết bằng quy trình audit 7 bước.
+</Callout>
+
+<Objectives>
+- Giải thích chuỗi **Crawl → Index → Rank** và cách kiểm tra index.
+- Nêu vai trò robots.txt, sitemap, meta robots, canonical và phân biệt **301 vs 302**.
+- Đọc 3 chỉ số **Core Web Vitals** và biết cách cải thiện cơ bản.
+- Chạy được quy trình **audit technical 7 bước** cho một website.
+</Objectives>
+
+## Crawl & Index — nền tảng của mọi thứ
+
+Nhắc lại từ Module 00: Google phải **Crawl** (đọc) rồi **Index** (lưu) thì trang mới có cơ hội xếp hạng. Phần lớn công việc technical xoay quanh việc giúp hai bước này diễn ra trơn tru.
+
+<CrawlPipeline />
+
+<Callout type="note" title="Cách kiểm tra nhanh một trang đã được index chưa">
+Gõ lên Google: `site:giayviet.com/giay-chay-bo-nam`. Nếu ra kết quả → đã index. Không ra → chưa index, cần kiểm tra nguyên nhân (bị chặn, lỗi, hoặc chưa được crawl). Hoặc dùng công cụ **URL Inspection** trong GSC.
+</Callout>
+
+## Các file & thẻ điều khiển crawl/index
+
+### robots.txt
+
+File đặt ở gốc website (`giayviet.com/robots.txt`), chỉ dẫn bot được/không được crawl phần nào.
+
+```
+User-agent: *
+Disallow: /gio-hang/
+Disallow: /tai-khoan/
+Sitemap: https://giayviet.com/sitemap.xml
+```
+
+<Callout type="warn">
+`Disallow` chỉ chặn **crawl**, không đảm bảo chặn **index**. Sai lầm nguy hiểm nhất là vô tình `Disallow: /` — chặn toàn bộ website khỏi Google. Luôn kiểm tra kỹ file này khi lên website mới.
+</Callout>
+
+Thử ngay với file robots.txt mẫu bên dưới — gõ một đường dẫn hoặc bấm các nút gợi ý để xem đường dẫn đó **bị chặn** hay **được crawl**:
+
+<RobotsTester />
+
+### XML Sitemap
+
+File liệt kê các URL quan trọng để Google crawl hiệu quả. Khai báo trong GSC và trong robots.txt. Chỉ nên chứa các URL muốn index (không chứa trang bị noindex, redirect, hay lỗi).
+
+### Thẻ meta robots
+
+Đặt trong `<head>` của trang:
+- `index, follow` — cho phép index và đi theo link (mặc định).
+- `noindex` — không index trang này (dùng cho trang cảm ơn, trang lọc trùng lặp...).
+
+### Canonical
+
+Thẻ `rel="canonical"` chỉ định **URL chuẩn** khi có nhiều URL nội dung giống nhau (VD trang sản phẩm có nhiều tham số lọc). Giúp Google gộp tín hiệu về một URL, tránh trùng lặp và cannibalization (Module 07).
+
+### Redirect (chuyển hướng)
+
+| Loại | Ý nghĩa | Khi dùng |
+| :-- | :-- | :-- |
+| **301** | Chuyển hướng **vĩnh viễn** (giữ ~toàn bộ giá trị SEO) | Đổi URL, gộp trang, xóa trang cũ |
+| **302** | Chuyển hướng **tạm thời** | Bảo trì, A/B test ngắn hạn |
+
+<Callout type="tip">
+Khi xóa hoặc gộp một bài (xem Content Decay ở Module 07), dùng **301** trỏ sang trang liên quan để không mất traffic và không tạo lỗi 404.
+</Callout>
+
+<Quiz
+  question="GiayViet ngừng bán một dòng giày và muốn gộp trang cũ vào một trang danh mục còn hoạt động. Nên dùng redirect nào?"
+  options={[
+    { text: '302 — vì có thể sau này bán lại', explain: '302 là chuyển hướng tạm thời, không dồn giá trị SEO về trang mới. Việc gộp trang là quyết định lâu dài.' },
+    { text: '301 — chuyển hướng vĩnh viễn', correct: true, explain: 'Đúng! 301 dồn ~toàn bộ giá trị SEO sang trang đích và tránh lỗi 404.' },
+    { text: 'Không redirect, cứ để trang trả về 404', explain: 'Để 404 sẽ mất toàn bộ traffic và backlink của trang cũ — nên trỏ 301 về trang liên quan.' },
+  ]}
+/>
+
+## Cấu trúc URL & website
+
+- Cấu trúc phẳng, phân cấp rõ: `giayviet.com/giay-nam/giay-chay-bo` — người dùng và Google đều dễ hiểu.
+- Mỗi trang cách trang chủ càng ít click càng tốt (lý tưởng ≤ 3 click).
+- Cấu trúc thư mục phản ánh **topic cluster** (Module 04).
+
+## Structured Data (Schema Markup)
+
+Đoạn mã đánh dấu (thường JSON-LD) giúp Google **hiểu rõ nội dung** và hiển thị **rich result** (kết quả giàu thông tin: sao đánh giá, giá, FAQ...).
+
+<Collapsible title="Các loại schema phổ biến cho e-commerce/blog">
+
+| Schema | Dùng cho | Kết quả có thể xuất hiện |
+| :-- | :-- | :-- |
+| **Product** | Trang sản phẩm | Giá, tình trạng còn hàng |
+| **Review / AggregateRating** | Sản phẩm có đánh giá | Sao vàng trên SERP |
+| **FAQPage** | Trang có câu hỏi thường gặp | Danh sách Q&A gấp/mở |
+| **BreadcrumbList** | Đường dẫn phân cấp | Breadcrumb trên SERP |
+| **Article** | Bài blog | Hỗ trợ hiển thị tin bài |
+
+Kiểm tra bằng **Rich Results Test** của Google. Rich result giúp tăng CTR dù thứ hạng không đổi.
+
+</Collapsible>
+
+## Core Web Vitals (tốc độ & trải nghiệm)
+
+Bộ ba chỉ số Google dùng làm yếu tố xếp hạng (đã gặp ở Module 07):
+
+| Metric | Đo | Tốt | Kém |
+| :-- | :-- | :-- | :-- |
+| **LCP** | Tốc độ tải nội dung chính | &lt; 2,5s | > 4s |
+| **INP** | Độ phản hồi khi tương tác | &lt; 200ms | > 500ms |
+| **CLS** | Độ ổn định bố cục (không nhảy layout) | &lt; 0,1 | > 0,25 |
+
+Ngưỡng "Tốt / Cần cải thiện / Kém" dễ quên khi chỉ đọc bảng. Hãy **tự kéo thử** để cảm nhận: một trang chỉ **Đạt** khi cả ba chỉ số đều ở vùng xanh.
+
+<CoreWebVitals />
+
+**Cách cải thiện thường gặp:** nén & dùng ảnh WebP, lazy-load ảnh, tối ưu/giảm JavaScript, dùng cache & CDN, đặt kích thước cố định cho ảnh/video (tránh CLS). Đo bằng **PageSpeed Insights** và tab Core Web Vitals trong GSC.
+
+## Mobile-First
+
+Google index theo phiên bản **mobile** của website (mobile-first indexing). Bắt buộc:
+
+- Responsive: hiển thị tốt trên mọi kích thước màn hình.
+- Nút bấm đủ lớn, chữ đủ to, không cần zoom.
+- Nội dung trên mobile phải **đầy đủ** như desktop (đừng ẩn bớt).
+
+## Quy trình audit technical nhanh
+
+<Collapsible title="Checklist audit technical cho người mới">
+
+1. **Index:** Kiểm tra `site:domain.com` — số trang index có hợp lý không? Vào GSC → Coverage/Pages xem lỗi.
+2. **Crawl:** Chạy **Screaming Frog** (hoặc Ahrefs Site Audit) để tìm lỗi 404, 5xx, redirect chain, trang noindex ngoài ý muốn.
+3. **robots.txt & sitemap:** Kiểm tra không chặn nhầm, sitemap khai báo đúng trong GSC.
+4. **Tốc độ:** Chạy PageSpeed Insights cho trang chủ + trang sản phẩm chủ lực; ghi lại LCP/INP/CLS.
+5. **Mobile:** Kiểm tra hiển thị trên điện thoại; xem báo cáo Mobile Usability.
+6. **HTTPS:** Toàn site chạy https, không lỗi chứng chỉ, không mixed content.
+7. **Structured data:** Kiểm tra Rich Results Test cho trang sản phẩm/bài viết.
+
+</Collapsible>
+
+<Callout type="example">
+Audit GiayViet phát hiện trang sản phẩm có **LCP = 6 giây** (mức Kém) do ảnh chưa nén. Đây chính là điểm rò rỉ khiến tỷ lệ thoát tăng và conversion giảm ở Module 07. Sửa: nén ảnh sang WebP + lazy-load → LCP về ~2,2s.
+</Callout>
+
+<Scenario title="Vì sao trang mới không lên Google?">
+GiayViet đăng một trang danh mục mới 3 tuần trước. Gõ `site:giayviet.com/giay-leo-nui` **không ra kết quả**. Kiểm tra thì thấy trang không được link từ menu hay bài nào, không có trong sitemap, và trong `<head>` có dòng `<meta name="robots" content="noindex">`.
+
+**Câu hỏi:** Có mấy nguyên nhân khiến trang chưa được index? Sửa thế nào?
+
+<Fragment slot="answer">
+Có **2 tầng vấn đề** — trang đang kẹt ở cả bước phát hiện lẫn index:
+1. **Không được phát hiện:** không link nội bộ + không nằm trong <Term k="sitemap" /> → Google khó biết trang tồn tại. **Sửa:** thêm internal link từ menu/bài liên quan và khai báo URL trong sitemap.
+2. **Bị chặn index:** thẻ **`noindex`** yêu cầu Google không lưu trang. **Sửa:** gỡ thẻ noindex (đổi thành `index, follow`).
+3. Sau đó dùng **URL Inspection** trong <Term k="gsc" /> để yêu cầu index lại.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Một trang trả về kết quả khi tìm `site:giayviet.com/trang-abc` nhưng lại không có traffic organic. Vấn đề nằm ở bước nào?"
+  options={[
+    { text: 'Chưa được index', explain: 'Có kết quả với site: nghĩa là trang ĐÃ được index rồi.' },
+    { text: 'Bị chặn crawl bởi robots.txt', explain: 'Nếu bị chặn crawl và index thì đã không xuất hiện với truy vấn site:.' },
+    { text: 'Đã index nhưng xếp hạng thấp (bước Rank)', correct: true, explain: 'Chính xác! Trang đã qua Crawl + Index nhưng kẹt ở Rank — thường do nội dung yếu, thiếu backlink hoặc tốc độ kém.' },
+  ]}
+/>
+
+<Quiz
+  question="Trang sản phẩm có LCP = 3,5s. Theo Core Web Vitals, chỉ số này đang ở mức nào?"
+  options={[
+    { text: 'Tốt', explain: 'Tốt là khi LCP ≤ 2,5s.' },
+    { text: 'Cần cải thiện', correct: true, explain: 'Đúng! 2,5s < LCP ≤ 4s là vùng "Cần cải thiện". Trên 4s mới là "Kém".' },
+    { text: 'Kém', explain: 'Kém là khi LCP > 4s. 3,5s vẫn nằm trong vùng "Cần cải thiện".' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 05
+
+- [ ] Hiểu chuỗi **Crawl → Index → Rank** và cách kiểm tra index bằng `site:` và URL Inspection.
+- [ ] Biết vai trò robots.txt, sitemap, meta robots (noindex), canonical.
+- [ ] Phân biệt **301 vs 302** và biết dùng 301 khi gộp/xóa trang.
+- [ ] Nắm 3 chỉ số **Core Web Vitals** và cách cải thiện cơ bản.
+- [ ] Hiểu **mobile-first indexing** và biết chạy quy trình audit 7 bước.

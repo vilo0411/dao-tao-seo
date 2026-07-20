@@ -1,0 +1,154 @@
+---
+order: '11'
+title: 'Lập kế hoạch & Báo cáo SEO'
+summary: 'Biến chiến lược thành lộ trình: từ audit → mục tiêu (OKR/KPI) → roadmap theo giai đoạn → phân bổ nguồn lực và phân vai (RACI); và cách viết báo cáo tháng gắn với doanh thu, tránh vanity metric.'
+pillar: 'Đo lường'
+level: 'Trung cấp'
+icon: '🗺️'
+readingTime: 16
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import StepExplorer from '../../components/StepExplorer.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Biết làm SEO là một chuyện; biết **sắp xếp việc gì làm trước, ai làm, bao giờ xong, và báo cáo kết quả cho sếp/khách** lại là kỹ năng khác — thứ quyết định dự án có được tiếp tục cấp ngân sách hay không. Module này biến toàn bộ kiến thức kỹ thuật thành một **lộ trình có thể trình bày và theo dõi**.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+Một kế hoạch SEO tốt đi từ **audit → mục tiêu (<Term k="okr" />/<Term k="kpi" />) → roadmap chia giai đoạn → phân bổ nguồn lực → phân vai (<Term k="raci" />)**. Báo cáo tốt **không khoe <Term k="vanity">vanity metric</Term>** mà nối chỉ số về **doanh thu/lead** (phễu Module 07): so KPI với mục tiêu, giải thích "vì sao", và nêu **kế hoạch tháng tới**. Nguyên tắc: *nói ngôn ngữ của người trả tiền, không phải ngôn ngữ SEO.*
+</Callout>
+
+<Objectives>
+- Chuyển kết quả **audit** thành **mục tiêu SMART** và KPI đo được.
+- Dựng một **roadmap SEO** chia giai đoạn 3–6–12 tháng, gắn với nguồn lực thực tế.
+- Dùng ma trận **RACI** để phân vai rõ ràng, tránh việc "cha chung không ai khóc".
+- Viết một **báo cáo tháng** gắn với doanh thu, tránh vanity metric.
+</Objectives>
+
+## 1. Từ audit tới mục tiêu
+
+Kế hoạch không bắt đầu từ "viết bao nhiêu bài", mà từ **hiện trạng**. Gom đầu ra của các module trước:
+
+- **Hiện trạng site** (Module 05, 07): index, lỗi kỹ thuật, traffic nền, trang mạnh/yếu.
+- **Cơ hội từ khóa** (Module 02) và **khoảng trống đối thủ** (Module 03): các "Topic Win".
+- **Sức mạnh offpage** (Module 06): RD/DR so với đối thủ.
+
+Từ đó đặt **mục tiêu SMART** — cụ thể, đo được, khả thi, liên quan, có hạn.
+
+<Callout type="warn" title="Tránh mục tiêu 'nghe hay mà vô nghĩa'">
+"Tăng thứ hạng" hay "lên top Google" **không** phải mục tiêu đo được. Đặt kiểu: *"Tăng organic traffic có chuyển đổi cho nhóm từ khóa giao dịch từ 8.000 → 15.000 phiên/tháng trong 6 tháng, đóng góp thêm ~120 lead/tháng."* — gắn thẳng vào <Term k="kpi" /> kinh doanh.
+</Callout>
+
+## 2. Roadmap chia giai đoạn
+
+SEO có độ trễ: việc làm hôm nay 2–4 tháng sau mới ra kết quả. Nên roadmap chia **giai đoạn theo mục đích**, không dàn đều:
+
+<StepExplorer steps={[
+  { icon: '🩺', title: 'Giai đoạn 1 — Nền móng', sub: 'Tháng 1–2', points: [
+    { label: 'Trọng tâm', text: 'Gỡ nút thắt: sửa lỗi kỹ thuật chặn index, tối ưu onpage các trang sẵn có, dựng cấu trúc topic cluster.' },
+    { label: 'Vì sao trước', text: 'Sửa lỗi kỹ thuật cho kết quả nhanh nhất và là điều kiện để mọi việc sau có tác dụng.' },
+  ]},
+  { icon: '✍️', title: 'Giai đoạn 2 — Tăng trưởng nội dung', sub: 'Tháng 2–6', points: [
+    { label: 'Trọng tâm', text: 'Sản xuất nội dung theo cụm chủ đề ưu tiên (Topic Win), refresh bài cũ tiềm năng (Module 12).' },
+    { label: 'Nhịp độ', text: 'Đặt sản lượng thực tế: ví dụ 8–12 bài/tháng tùy nguồn lực.' },
+  ]},
+  { icon: '🔗', title: 'Giai đoạn 3 — Củng cố uy tín', sub: 'Tháng 4–9', points: [
+    { label: 'Trọng tâm', text: 'Xây backlink chất lượng cho các trang trụ, digital PR, hoàn thiện E-E-A-T.' },
+    { label: 'Lưu ý', text: 'Link cho nội dung đã tốt — không xây link cho trang mỏng.' },
+  ]},
+  { icon: '📈', title: 'Giai đoạn 4 — Tối ưu & mở rộng', sub: 'Tháng 6–12', points: [
+    { label: 'Trọng tâm', text: 'Đọc chỉ số (Module 07), CRO, refresh liên tục, mở rộng sang cụm chủ đề mới.' },
+    { label: 'Đầu ra', text: 'Vòng lặp đo → học → điều chỉnh, không phải "làm xong rồi thôi".' },
+  ]},
+]} />
+
+<Callout type="tip">
+Các giai đoạn **chồng lấn** nhau, không nối tiếp cứng. Nhưng thứ tự *trọng tâm* thì cố định: kỹ thuật → nội dung → link → tối ưu. Xây link cho một site còn lỗi index là đổ tiền qua cửa sổ.
+</Callout>
+
+## 3. Phân bổ nguồn lực & phân vai (RACI)
+
+Roadmap chỉ thành hiện thực nếu gắn với **năng lực thật**: bao nhiêu người viết, bao nhiêu giờ dev, ngân sách link/tháng. Ước lượng ngược từ nguồn lực → ra sản lượng khả thi, đừng hứa sản lượng rồi mới lo người.
+
+Dùng ma trận **<Term k="raci" />** để mỗi đầu việc có người chịu trách nhiệm rõ:
+
+| Đầu việc | Responsible (làm) | Accountable (chịu trách nhiệm) | Consulted | Informed |
+| :-- | :-- | :-- | :-- | :-- |
+| Nghiên cứu từ khóa | SEO Executive | SEO Lead | Content | — |
+| Viết nội dung | Content Writer | Content Lead | SEO Executive | SEO Lead |
+| Sửa lỗi kỹ thuật | Dev | SEO Lead | SEO Executive | PM |
+| Xây backlink | SEO Executive | SEO Lead | — | Khách hàng |
+| Báo cáo | SEO Lead | SEO Lead | — | Khách hàng/Sếp |
+
+<Callout type="note">
+**A (Accountable) chỉ có một người** cho mỗi việc — người "đứng mũi chịu sào". Nhiều R được, nhưng một A. Đây là cách tránh tình trạng chậm tiến độ mà không ai nhận trách nhiệm.
+</Callout>
+
+## 4. Báo cáo SEO gắn với doanh thu
+
+Báo cáo là nơi dự án được đánh giá. Sai lầm phổ biến của người mới: **liệt kê việc đã làm và khoe chỉ số ấn tượng** ("tăng 300% backlink!") mà không nối về tiền.
+
+<Callout type="warn" title="Vanity metric vs chỉ số kinh doanh">
+<Term k="vanity">Vanity metric</Term> gây ấn tượng nhưng tự thân vô nghĩa: tổng backlink, tổng từ khóa, "top 10 cho 50 từ khóa". Người trả tiền quan tâm: **traffic có chuyển đổi, lead, doanh thu, chi phí/lead**. Luôn nối chỉ số SEO về cuối phễu (Module 07).
+</Callout>
+
+Cấu trúc một báo cáo tháng gọn mà đủ:
+
+<Collapsible title="Khung báo cáo tháng — 5 phần">
+
+1. **Tóm tắt điều hành (Executive Summary)** — 3–5 gạch đầu dòng: kết quả nổi bật, so với mục tiêu, việc cần quyết định. Sếp bận chỉ đọc phần này.
+2. **KPI vs Mục tiêu** — bảng: chỉ số | tháng này | tháng trước | mục tiêu | ✅/⚠️. Gồm traffic có chuyển đổi, lead/đơn, thứ hạng nhóm từ khóa trọng tâm, <Term k="sov">Share of Voice</Term>.
+3. **Đã làm gì** — tóm tắt theo trụ cột (content/technical/offpage), nối mỗi việc với KPI nó phục vụ.
+4. **Phân tích & học được gì** — *vì sao* chỉ số lên/xuống (VD: trùng Core Update — Module 10; hay một cụm bài mới bắt đầu ra traffic).
+5. **Kế hoạch tháng tới & rủi ro** — 3–5 việc ưu tiên, và rủi ro/điều cần khách hỗ trợ (VD: chờ dev đẩy bản sửa tốc độ).
+
+</Collapsible>
+
+<Callout type="tip" title="Nguyên tắc trình bày">
+**Trung thực khi chỉ số xấu.** Traffic giảm thì nói rõ, kèm nguyên nhân và cách xử lý — điều này xây niềm tin hơn là giấu. Một báo cáo chỉ toàn màu xanh khiến người trả tiền nghi ngờ; một báo cáo giải thích được cả cái xấu khiến họ tin bạn kiểm soát được dự án.
+</Callout>
+
+<Scenario title="Sếp hỏi: 'Tháng này SEO mang lại gì?'">
+Bạn định trình bày: *"Đã viết 10 bài, xây 25 backlink, tăng 40 từ khóa vào top 100, tổng impressions tăng 20%."* Sếp cau mày.
+
+**Câu hỏi:** Báo cáo này có vấn đề gì? Trình bày lại thế nào cho đúng?
+
+<Fragment slot="answer">
+- **Vấn đề:** toàn bộ là **đầu việc + <Term k="vanity">vanity metric</Term>**. "10 bài, 25 link, top 100, impressions" không trả lời câu hỏi của sếp: *mang lại gì cho kinh doanh?* Top 100 và impressions gần như chưa ra tiền.
+- **Trình bày lại:** dẫn bằng kết quả cuối phễu — *"Organic traffic có chuyển đổi tăng từ 6.000 → 7.200 phiên (+20%), ước tính đóng góp thêm ~35 lead, tương đương ~X doanh thu. Đạt 80% mục tiêu quý."* Rồi mới nói **các việc (10 bài, 25 link) như là nguyên nhân** dẫn tới kết quả đó, và kế hoạch tháng tới.
+- **Chốt:** nói **kết quả trước, hoạt động sau**; nối mọi thứ về lead/doanh thu.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Trong ma trận RACI, với mỗi đầu việc thì vai trò nào chỉ được có ĐÚNG MỘT người?"
+  options={[
+    { text: 'Responsible (người làm)', explain: 'Một việc có thể có nhiều người cùng làm (nhiều R).' },
+    { text: 'Accountable (người chịu trách nhiệm cuối)', correct: true, explain: 'Đúng! Mỗi việc chỉ một A — người "đứng mũi chịu sào" — để tránh đùn đẩy.' },
+    { text: 'Informed (người được thông báo)', explain: 'Có thể thông báo cho nhiều người.' },
+  ]}
+/>
+
+<Quiz
+  question="Đâu là cách mở đầu báo cáo tháng phù hợp nhất với sếp/khách hàng?"
+  options={[
+    { text: '"Tháng này team xây được 25 backlink và viết 10 bài."', explain: 'Đây là đầu việc, chưa phải kết quả kinh doanh — dễ bị hỏi "rồi sao?".' },
+    { text: '"Traffic có chuyển đổi tăng 20%, ước tính thêm ~35 lead, đạt 80% mục tiêu quý."', correct: true, explain: 'Chính xác! Dẫn bằng kết quả gắn doanh thu/lead, so với mục tiêu — đúng ngôn ngữ người trả tiền.' },
+    { text: '"Chúng ta đã lên top 10 cho 50 từ khóa mới."', explain: 'Thứ hạng đơn thuần là vanity nếu không nối về traffic có chuyển đổi và lead.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 11
+
+- [ ] Bắt đầu kế hoạch từ **audit**, đặt **mục tiêu SMART** gắn KPI kinh doanh (không "lên top").
+- [ ] Dựng **roadmap chia giai đoạn**: kỹ thuật → nội dung → link → tối ưu (chồng lấn nhưng đúng thứ tự trọng tâm).
+- [ ] Ước lượng sản lượng **từ nguồn lực thật**; phân vai bằng **RACI** (mỗi việc một A).
+- [ ] Viết báo cáo theo khung 5 phần, **dẫn bằng kết quả doanh thu**, tránh vanity metric.
+- [ ] **Trung thực cả khi chỉ số xấu** — kèm nguyên nhân và hướng xử lý.

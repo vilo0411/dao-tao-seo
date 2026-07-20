@@ -1,0 +1,198 @@
+---
+order: '04'
+title: 'Onpage & Content SEO'
+summary: 'Tối ưu trực tiếp trên trang: URL, Title, Meta, Heading, ảnh, internal link; xây topic cluster; hiểu E-E-A-T và quy trình viết một bài chuẩn SEO.'
+pillar: 'Content'
+level: 'Trung cấp'
+icon: '✍️'
+readingTime: 18
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import SerpPreview from '../../components/SerpPreview.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Sau khi có bộ từ khóa (Module 02), việc tiếp theo là **biến từ khóa thành nội dung lên hạng**. Module này gồm hai phần gắn liền: **Onpage SEO** (tối ưu các yếu tố kỹ thuật ngay trên trang) và **Content SEO** (viết nội dung đúng và đủ). Đây là trụ cột Content trong quy trình tổng thể.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+**Onpage** = tối ưu ngay trên trang: URL, Title (quan trọng nhất, ảnh hưởng <Term k="ctr" />), Meta, Heading, ảnh, internal link. **Content** = viết đúng **intent**, đủ sâu, tổ chức theo **topic cluster** (pillar ↔ cluster) và thể hiện **E-E-A-T**. Nguyên tắc vàng: viết cho **người đọc trước**, tối ưu cho Google sau.
+</Callout>
+
+<Objectives>
+- Tối ưu 6 yếu tố Onpage: URL, Title, Meta, Heading, ảnh, internal link.
+- Viết Title & Meta đúng độ dài, hấp dẫn (và xem trước hiển thị trên Google).
+- Tổ chức nội dung theo mô hình **Topic Cluster + Pillar Page**.
+- Áp dụng **E-E-A-T** và quy trình 5 bước viết một bài chuẩn SEO.
+</Objectives>
+
+## Phần A — Onpage SEO
+
+Onpage là tối ưu những gì nằm **ngay trên trang** để cả Google và người dùng hiểu trang nói về gì. Dưới đây là các yếu tố theo thứ tự ưu tiên.
+
+### 1. URL
+
+- Ngắn gọn, có chứa từ khóa chính, dùng dấu gạch ngang: `giayviet.com/giay-chay-bo-nam`.
+- Không dấu tiếng Việt, không ký tự đặc biệt, không tham số dài dòng.
+- Không nhồi từ khóa: tránh `/giay-chay-bo-giay-chay-bo-nam-gia-re`.
+
+### 2. Title Tag (thẻ tiêu đề)
+
+Là dòng chữ xanh hiển thị trên SERP — **yếu tố onpage quan trọng nhất** và ảnh hưởng trực tiếp CTR.
+
+- Chứa từ khóa chính, ưu tiên đặt gần đầu.
+- Độ dài ~50–60 ký tự để không bị cắt trên SERP.
+- Mỗi trang một Title **duy nhất**; thêm yếu tố hấp dẫn (con số, năm, lợi ích).
+
+<Callout type="example">
+Yếu: "Giày chạy bộ nam". Tốt: **"Giày Chạy Bộ Nam 2026: Top 15 Mẫu Nhẹ, Êm, Bền | GiayViet"**. Bản tốt vừa có từ khóa, vừa có con số và lời hứa giá trị → CTR cao hơn.
+</Callout>
+
+### 3. Meta Description
+
+Đoạn mô tả dưới Title trên SERP. **Không phải yếu tố xếp hạng trực tiếp** nhưng ảnh hưởng CTR mạnh.
+
+- ~140–160 ký tự, chứa từ khóa (sẽ được bôi đậm khi trùng truy vấn), có lời kêu gọi hành động.
+- Nếu để trống, Google tự lấy một đoạn trong bài — thường kém hấp dẫn.
+
+**Thử chỉnh Title & Meta bên dưới** để xem chúng hiển thị thế nào trên Google — và bị cắt (✂) ra sao khi vượt giới hạn ký tự:
+
+<SerpPreview />
+
+### 4. Heading (H1–H6)
+
+- **H1 duy nhất một cái/trang**, chứa từ khóa chính (thường trùng hoặc gần Title).
+- H2, H3 chia bài theo các ý phụ / từ khóa phụ, giúp bài dễ đọc và giúp Google hiểu cấu trúc.
+- Không nhảy cóc bậc (đừng từ H2 xuống thẳng H4).
+
+### 5. Tối ưu hình ảnh
+
+- Đặt tên file có nghĩa: `giay-chay-bo-nam-nike.jpg` thay vì `IMG_2311.jpg`.
+- Viết **alt text** mô tả ảnh (cho SEO ảnh và cho người khiếm thị).
+- Nén ảnh (WebP) để không làm chậm trang — liên quan trực tiếp Core Web Vitals (Module 05).
+
+### 6. Internal Link (liên kết nội bộ)
+
+Link từ trang này sang trang khác trong cùng website. Vai trò:
+
+- Điều hướng "sức mạnh" (link equity) đến các trang quan trọng.
+- Giúp Google crawl và hiểu mối quan hệ giữa các trang.
+- Giữ người đọc ở lại lâu hơn.
+
+<Callout type="tip">
+Dùng **anchor text mô tả** khi đặt internal link (VD: "cách chọn size giày chạy bộ") thay vì "xem tại đây". Anchor text giúp Google hiểu trang đích nói về gì.
+</Callout>
+
+<Collapsible title="Checklist Onpage nhanh cho mỗi bài">
+
+- [ ] URL ngắn, chứa từ khóa, không dấu.
+- [ ] Title 50–60 ký tự, có từ khóa + yếu tố hấp dẫn.
+- [ ] Meta description 140–160 ký tự, có CTA.
+- [ ] Đúng 1 thẻ H1 chứa từ khóa chính.
+- [ ] H2/H3 chia ý rõ ràng, có từ khóa phụ.
+- [ ] Ảnh có tên file ý nghĩa + alt text + đã nén.
+- [ ] Có ≥2–3 internal link tới trang liên quan với anchor mô tả.
+- [ ] Từ khóa xuất hiện tự nhiên trong 100 từ đầu.
+
+</Collapsible>
+
+## Phần B — Content SEO
+
+Onpage tốt nhưng nội dung rỗng thì vẫn không lên hạng. Google ngày càng ưu tiên nội dung **hữu ích, đúng intent**.
+
+### Topic Cluster & Pillar Page
+
+Thay vì viết rời rạc, tổ chức nội dung thành **cụm chủ đề**: một **trang trụ (pillar)** bao quát chủ đề lớn, liên kết tới nhiều **bài cluster** đi sâu từng khía cạnh.
+
+<div class="flow flow--wrap">
+  <div class="flow__step"><b>Pillar</b><span>"Giày chạy bộ" — tổng quan</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>Cluster 1</b><span>Cách chọn size giày chạy bộ</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>Cluster 2</b><span>Giày chạy bộ cho người mới</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>Cluster 3</b><span>Top giày chạy bộ dưới 1,5 triệu</span></div>
+</div>
+
+Các bài cluster đều **internal link về pillar** (và ngược lại). Mô hình này giúp Google thấy website có **độ phủ chủ đề sâu** → tăng uy tín cả cụm. Đây cũng là cách chống cannibalization: mỗi bài nhắm một intent riêng.
+
+### E-E-A-T
+
+Bộ tiêu chí Google dùng để đánh giá chất lượng nội dung, đặc biệt quan trọng với chủ đề "tiền bạc, sức khỏe" (YMYL):
+
+| Chữ | Nghĩa | Cách thể hiện trên trang |
+| :-- | :-- | :-- |
+| **E** – Experience | Kinh nghiệm thực tế | Ảnh thật, review đã dùng sản phẩm |
+| **E** – Expertise | Chuyên môn | Tác giả có chuyên môn, thông tin chính xác |
+| **A** – Authoritativeness | Độ uy tín | Được trang khác trích dẫn, có backlink (Module 06) |
+| **T** – Trust | Độ tin cậy | Thông tin liên hệ rõ, HTTPS, chính sách minh bạch |
+
+### Quy trình viết một bài chuẩn SEO
+
+<div class="flow flow--wrap">
+  <div class="flow__step"><b>1. Xác định intent</b><span>Xem top 10 Google</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>2. Lập dàn ý</b><span>Từ H2/H3 + People Also Ask</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>3. Viết</b><span>Đúng intent, đủ sâu</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>4. Tối ưu Onpage</b><span>Title/Meta/ảnh/link</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>5. Đăng & theo dõi</b><span>GSC sau 2–4 tuần</span></div>
+</div>
+
+<Callout type="warn" title="Sai lầm nội dung thường gặp">
+- **Nhồi từ khóa (keyword stuffing):** lặp từ khóa vô tội vạ → Google phạt, người đọc khó chịu.
+- **Viết cho máy, không cho người:** nội dung lan man chỉ để "đủ 2000 từ". Google ưu tiên bài trả lời đúng và nhanh, không phải bài dài nhất.
+- **Sai intent:** làm trang bán hàng cho từ khóa mà top 10 toàn bài hướng dẫn (xem lại Module 00).
+</Callout>
+
+<Callout type="tip" title="Nguyên tắc vàng">
+Viết cho **người đọc trước, tối ưu cho Google sau**. Một bài trả lời trọn vẹn câu hỏi của người dùng, đúng intent, có trải nghiệm thật — cộng với Onpage sạch — là công thức bền vững nhất.
+</Callout>
+
+<Scenario title="Sửa một bài Onpage yếu">
+Một bài trên GiayViet có Title **"Giày"** (7 ký tự), không có Meta description, dùng **3 thẻ H1**, ảnh đặt tên `IMG_2311.jpg` không alt, và không có internal link nào.
+
+**Câu hỏi:** Kể ra ít nhất 4 lỗi Onpage và cách sửa từng lỗi.
+
+<Fragment slot="answer">
+1. **Title quá ngắn, thiếu từ khóa & sức hút** → viết lại ~50–60 ký tự, có từ khóa + con số/lợi ích, VD "Giày Chạy Bộ Nam 2026: Top 15 Mẫu Nhẹ, Êm | GiayViet".
+2. **Thiếu Meta description** → Google tự lấy đoạn kém hấp dẫn; viết 140–160 ký tự có <Term k="ctr">CTR</Term>-driver + CTA.
+3. **3 thẻ H1** → chỉ giữ **1 H1** chứa từ khóa chính; các mục còn lại chuyển thành H2/H3.
+4. **Ảnh `IMG_2311.jpg` không alt** → đổi tên có nghĩa `giay-chay-bo-nam.jpg`, thêm alt mô tả, nén WebP.
+5. **Không internal link** → thêm 2–3 link tới trang liên quan với **anchor mô tả** (không dùng "xem tại đây").
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Top 10 Google cho từ khóa 'cách chọn size giày chạy bộ' toàn là bài blog hướng dẫn. Bạn nên làm loại trang nào để có cơ hội lên hạng?"
+  options={[
+    { text: 'Trang sản phẩm để bán giày luôn', explain: 'Sai intent — Google đã "bỏ phiếu" cho bài hướng dẫn. Trang bán hàng gần như không lên được cho truy vấn này.' },
+    { text: 'Bài blog/hướng dẫn đúng như top 10', correct: true, explain: 'Chính xác! Khớp intent mà top 10 thể hiện là điều kiện tiên quyết trước khi tối ưu Onpage.' },
+    { text: 'Trang chủ GiayViet', explain: 'Trang chủ phục vụ intent điều hướng thương hiệu, không hợp với truy vấn thông tin này.' },
+  ]}
+/>
+
+<Quiz
+  question="Trong mô hình Topic Cluster, các bài cluster nên liên kết thế nào?"
+  options={[
+    { text: 'Không cần link gì, để riêng lẻ', explain: 'Để rời rạc thì Google không thấy được độ phủ chủ đề của cả cụm.' },
+    { text: 'Internal link về trang pillar (và ngược lại)', correct: true, explain: 'Đúng! Cluster ↔ pillar liên kết hai chiều giúp Google hiểu độ sâu chủ đề và chống cannibalization.' },
+    { text: 'Chỉ link ra ngoài sang website khác', explain: 'Link ngoài không xây được cấu trúc cụm chủ đề nội bộ — cần internal link về pillar.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 04
+
+- [ ] Thuộc 6 yếu tố Onpage: URL, Title, Meta, Heading, ảnh, internal link.
+- [ ] Nhớ Title là yếu tố onpage quan trọng nhất & ảnh hưởng CTR.
+- [ ] Hiểu mô hình **Topic Cluster + Pillar Page** và vì sao nó tăng độ phủ chủ đề.
+- [ ] Thuộc 4 chữ **E-E-A-T** và cách thể hiện trên trang.
+- [ ] Nắm quy trình 5 bước viết bài, luôn bắt đầu từ **xác định intent**.

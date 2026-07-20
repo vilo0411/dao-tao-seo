@@ -1,0 +1,165 @@
+---
+// Đường ống Crawl → Index → Rank tương tác — bấm từng bước để hiện
+// chuyện gì xảy ra và lỗi thường gặp khiến trang "kẹt" tại bước đó.
+const steps = [
+  {
+    key: 'discover', icon: '🔗', title: 'Phát hiện URL',
+    what: 'Google tìm ra URL qua liên kết nội bộ, sitemap hoặc backlink.',
+    fail: 'URL không có link nào trỏ tới và không nằm trong sitemap → Google không biết nó tồn tại.',
+  },
+  {
+    key: 'crawl', icon: '🕷️', title: 'Crawl (đọc)',
+    what: 'Googlebot tải trang về, đọc HTML, CSS, JS và đi theo các link.',
+    fail: 'Bị chặn bởi robots.txt (Disallow), lỗi 5xx, hoặc chặn tài nguyên → bot không đọc được.',
+  },
+  {
+    key: 'index', icon: '🗂️', title: 'Index (lưu)',
+    what: 'Google lưu trang vào chỉ mục để có cơ hội xuất hiện khi tìm kiếm.',
+    fail: 'Thẻ noindex, canonical trỏ nơi khác, nội dung trùng lặp/mỏng → không được lưu.',
+  },
+  {
+    key: 'rank', icon: '🏆', title: 'Rank (xếp hạng)',
+    what: 'Khi có truy vấn phù hợp, Google chọn và xếp hạng trang trên SERP.',
+    fail: 'Đã index nhưng nội dung yếu, thiếu backlink, tốc độ kém → xếp hạng thấp, ít traffic.',
+  },
+];
+---
+
+<div class="pipe" data-pipe>
+  <p class="pipe__hint">Bấm vào từng bước để xem điều gì xảy ra — và vì sao trang có thể bị "kẹt" ở đó.</p>
+  <div class="pipe__flow" role="tablist" aria-label="Các bước Crawl Index Rank">
+    {steps.map((s, i) => (
+      <Fragment>
+        <button
+          type="button"
+          class={`pipe__node${i === 0 ? ' is-active' : ''}`}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-pipe-node={s.key}
+        >
+          <span class="pipe__icon" aria-hidden="true">{s.icon}</span>
+          <span class="pipe__title">{s.title}</span>
+        </button>
+        {i < steps.length - 1 && <span class="pipe__arrow" aria-hidden="true">→</span>}
+      </Fragment>
+    ))}
+  </div>
+
+  <div class="pipe__panels">
+    {steps.map((s, i) => (
+      <div class={`pipe__panel${i === 0 ? ' is-active' : ''}`} data-pipe-panel={s.key} role="tabpanel" hidden={i !== 0}>
+        <p class="pipe__what"><span class="pipe__pill pipe__pill--ok">Chuyện gì xảy ra</span> {s.what}</p>
+        <p class="pipe__fail"><span class="pipe__pill pipe__pill--no">Kẹt khi nào</span> {s.fail}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  function initPipe(root: HTMLElement) {
+    const nodes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pipe-node]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-pipe-panel]'));
+
+    function select(key: string) {
+      nodes.forEach((n) => {
+        const on = n.getAttribute('data-pipe-node') === key;
+        n.classList.toggle('is-active', on);
+        n.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        const on = p.getAttribute('data-pipe-panel') === key;
+        p.classList.toggle('is-active', on);
+        p.hidden = !on;
+      });
+    }
+
+    nodes.forEach((n) => {
+      n.addEventListener('click', () => select(n.getAttribute('data-pipe-node')!));
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-pipe]').forEach(initPipe);
+</script>
+
+<style>
+  .pipe {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .pipe__hint {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+  .pipe__flow {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .pipe__node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    text-align: center;
+    padding: 14px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pipe__node:hover { border-color: var(--accent); color: var(--text); }
+  .pipe__node.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .pipe__icon { font-size: 1.5rem; line-height: 1; }
+  .pipe__title { font-size: 0.82rem; font-weight: 650; }
+  .pipe__arrow {
+    display: grid;
+    place-items: center;
+    color: var(--text-faint);
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+  }
+
+  .pipe__panel { display: none; }
+  .pipe__panel.is-active { display: block; }
+  .pipe__what, .pipe__fail {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .pipe__fail { margin-bottom: 0; }
+  .pipe__pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .pipe__pill--ok { color: var(--tip-icon); background: var(--tip-bg); border: 1px solid var(--tip-border); }
+  .pipe__pill--no { color: var(--warn-icon); background: var(--warn-bg); border: 1px solid var(--warn-border); }
+
+  @media (max-width: 560px) {
+    .pipe__flow { flex-direction: column; }
+    .pipe__node { flex-direction: row; justify-content: flex-start; gap: 12px; text-align: left; }
+    .pipe__icon { font-size: 1.2rem; }
+    .pipe__arrow { transform: rotate(90deg); padding: 2px 0; }
+  }
+</style>

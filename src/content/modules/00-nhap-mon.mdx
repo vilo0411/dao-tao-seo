@@ -1,0 +1,157 @@
+---
+order: '00'
+title: 'Nhập môn SEO'
+summary: 'SEO là gì, công cụ tìm kiếm hoạt động ra sao, ba trụ cột và ý định tìm kiếm — nền tảng cần nắm trước khi vào quy trình của công ty.'
+pillar: 'Nền tảng'
+level: 'Cơ bản'
+icon: '🌱'
+readingTime: 12
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import Quiz from '../../components/Quiz.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Term from '../../components/Term.astro';
+
+Trước khi học quy trình SEO của công ty, người mới cần một bản đồ tổng quan: **SEO là gì, tại sao nó tạo ra tiền, và công cụ tìm kiếm quyết định thứ hạng như thế nào**. Module này đặt nền tảng cho toàn bộ các module sau. Xuyên suốt khóa học, ta dùng chung một ví dụ minh họa: cửa hàng giày trực tuyến **GiayViet.com**.
+
+<Objectives>
+- Giải thích được SEO là gì và khác quảng cáo ở điểm nào.
+- Mô tả 3 bước Google xử lý một trang: **Crawl → Index → Rank**.
+- Kể tên 3 trụ cột SEO và vì sao cả ba phải cùng đạt chuẩn.
+- Nhận diện 4 loại **search intent** và biết kiểm tra intent qua top 10 Google.
+</Objectives>
+
+## SEO là gì?
+
+SEO (Search Engine Optimization — Tối ưu hóa công cụ tìm kiếm) là tập hợp các công việc giúp website xuất hiện **cao hơn và thường xuyên hơn** trên trang kết quả tìm kiếm tự nhiên (không trả phí) của Google, Bing... cho những từ khóa mà khách hàng mục tiêu đang tìm.
+
+Điểm khác biệt cốt lõi so với quảng cáo:
+
+| | SEO (Organic) | Quảng cáo (Paid/Ads) |
+| :-- | :-- | :-- |
+| Chi phí mỗi lượt click | Không trả trực tiếp cho Google | Trả tiền theo từng click (CPC) |
+| Thời gian có kết quả | Chậm (thường 3–6 tháng+) | Ngay khi bật chiến dịch |
+| Độ bền | Bền, tích lũy theo thời gian | Dừng tiền là dừng traffic |
+| Niềm tin người dùng | Cao hơn (kết quả tự nhiên) | Thấp hơn (có nhãn "Quảng cáo") |
+
+<Callout type="note">
+SEO không phải "thủ thuật lên top" mà là **xây tài sản dài hạn**. Một bài viết tốt có thể mang traffic miễn phí trong nhiều năm. Đây là lý do doanh nghiệp đầu tư SEO song song với quảng cáo.
+</Callout>
+
+## Công cụ tìm kiếm hoạt động như thế nào?
+
+Google xử lý mỗi trang web qua ba bước. Hiểu ba bước này giúp bạn hiểu *vì sao* mọi kỹ thuật SEO tồn tại.
+
+<div class="flow">
+  <div class="flow__step"><b>1. Crawl</b><span>Googlebot đi theo các đường link, "đọc" nội dung website</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>2. Index</b><span>Google lưu và phân loại trang vào kho dữ liệu khổng lồ</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>3. Rank</b><span>Khi có người tìm kiếm, Google chọn & xếp hạng trang phù hợp nhất</span></div>
+</div>
+
+- **Crawl (Thu thập):** Googlebot — một chương trình tự động — đi từ link này sang link khác để phát hiện và tải nội dung trang. Nếu trang không được crawl, nó **không tồn tại** với Google. (Chi tiết ở Module 05 — Technical SEO.)
+- **Index (Lập chỉ mục):** Sau khi crawl, Google phân tích nội dung và lưu vào chỉ mục. Chỉ những trang được index mới có cơ hội hiển thị. Một trang bị lỗi index = không bao giờ lên kết quả tìm kiếm.
+- **Rank (Xếp hạng):** Khi người dùng gõ một từ khóa, thuật toán xét hàng trăm yếu tố để chọn thứ tự hiển thị. Ba nhóm yếu tố lớn nhất tương ứng với **ba trụ cột** dưới đây.
+
+<Callout type="warn" title="Sai lầm thường gặp của người mới">
+Nghĩ rằng "viết bài hay là đủ để lên top". Thực tế, bài hay mà không được **crawl/index** (lỗi kỹ thuật), hoặc không ai trỏ link về (thiếu uy tín), thì vẫn không lên hạng. SEO cần cả ba trụ cột.
+</Callout>
+
+## Ba trụ cột của SEO
+
+Toàn bộ công việc SEO — và toàn bộ khóa học này — xoay quanh ba trụ cột. Kết quả chỉ đến khi **cả ba** cùng đạt chuẩn.
+
+| Trụ cột | Trả lời câu hỏi | Ví dụ công việc | Module |
+| :-- | :-- | :-- | :-- |
+| **Content** (Nội dung) | Trang có trả lời đúng và đủ điều người dùng tìm không? | Nghiên cứu từ khóa, viết bài, tối ưu Onpage, topic cluster | 02, 04 |
+| **Technical** (Kỹ thuật) | Google có crawl, index và hiển thị trang dễ dàng không? | Tốc độ tải, sitemap, cấu trúc URL, structured data | 05 |
+| **Backlink** (Liên kết ngoài) | Website có được các trang khác tin tưởng, trỏ link về không? | Xây link báo chí, guest post, đánh giá chất lượng RD/DR | 06 |
+
+<Callout type="example">
+GiayViet có nội dung tốt về "giày chạy bộ" nhưng trang tải mất 6 giây (Technical kém) và gần như không có backlink (Backlink yếu). Kết quả: dù bài viết chất lượng, trang vẫn đứng trang 2 Google. Muốn lên top phải xử lý đồng thời cả ba trụ cột, không chỉ viết thêm bài.
+</Callout>
+
+## Ý định tìm kiếm (Search Intent)
+
+Đây là khái niệm quan trọng nhất khi làm nội dung: **mỗi từ khóa ẩn chứa một <Term k="intent">ý định tìm kiếm</Term>**. Nhiệm vụ của SEO là đoán đúng ý định đó và đáp ứng nó. Có bốn nhóm chính:
+
+| Loại intent | Người dùng muốn gì | Ví dụ từ khóa | Loại trang phù hợp |
+| :-- | :-- | :-- | :-- |
+| **Thông tin** (Informational) | Tìm hiểu, học hỏi | "cách chọn size giày chạy bộ" | Bài blog, hướng dẫn |
+| **Điều hướng** (Navigational) | Đến một trang/thương hiệu cụ thể | "giayviet khuyến mãi" | Trang chủ, landing page |
+| **Thương mại** (Commercial) | Cân nhắc trước khi mua | "giày chạy bộ nào tốt nhất 2026" | Bài so sánh, review, top list |
+| **Giao dịch** (Transactional) | Sẵn sàng mua ngay | "mua giày chạy bộ nam giá rẻ" | Trang sản phẩm, danh mục |
+
+<Callout type="tip">
+Trước khi viết bất kỳ bài nào, hãy **gõ từ khóa lên Google và xem top 10 đang là loại trang gì**. Nếu top 10 toàn bài blog mà bạn làm trang bán hàng, gần như chắc chắn không lên được — vì bạn hiểu sai intent. Google đã "bỏ phiếu" cho loại nội dung nào phù hợp.
+</Callout>
+
+<Quiz
+  question="Từ khóa 'mua giày chạy bộ nam giá rẻ' thể hiện ý định tìm kiếm nào?"
+  options={[
+    { text: 'Thông tin (Informational)', explain: 'Người tìm thông tin muốn học hỏi, ví dụ "cách chọn size giày" — không phải mua ngay.' },
+    { text: 'Giao dịch (Transactional)', correct: true, explain: 'Đúng! Có "mua" + "giá rẻ" → người dùng sẵn sàng mua ngay, hợp với trang sản phẩm/danh mục.' },
+    { text: 'Điều hướng (Navigational)', explain: 'Điều hướng là khi tìm một trang/thương hiệu cụ thể, ví dụ "giayviet khuyến mãi".' },
+  ]}
+/>
+
+## Vòng đời một dự án SEO
+
+SEO không phải việc làm một lần. Nó là chu trình lặp lại mà bạn sẽ học chi tiết trong các module tiếp theo:
+
+<div class="flow flow--wrap">
+  <div class="flow__step"><b>Nghiên cứu</b><span>Từ khóa, đối thủ, hiện trạng</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>Lập mục tiêu</b><span>OKR/KPI, lượng hóa theo 3 trụ cột</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>Triển khai</b><span>Content · Technical · Backlink</span></div>
+  <div class="flow__arrow">→</div>
+  <div class="flow__step"><b>Đo lường & Điều chỉnh</b><span>Phân tích chỉ số, tối ưu lại</span></div>
+</div>
+
+<Collapsible title="Người mới nên học theo thứ tự nào?">
+
+1. **Module 00–01:** Nắm nền tảng và quy trình tổng thể của công ty.
+2. **Module 02–03:** Học nghiên cứu (từ khóa & đối thủ) — bước đầu tiên của mọi dự án.
+3. **Module 04–06:** Học triển khai theo ba trụ cột (Content, Technical, Backlink).
+4. **Module 07–08:** Học đo lường và sử dụng công cụ.
+5. **Module 09:** Cập nhật xu hướng AI Search (GEO) — kỹ năng của năm 2026.
+
+Đừng vội. Hoàn thành và **đánh dấu "đã học"** từng module để theo dõi tiến độ ở thanh bên trái.
+
+</Collapsible>
+
+<Scenario title="Chọn loại trang theo intent">
+Sếp giao bạn làm nội dung cho từ khóa **"giày chạy bộ nào tốt nhất 2026"**. Bạn gõ thử lên Google và thấy top 10 gần như toàn **bài so sánh, review, top-list** của các trang khác — không có trang bán hàng nào.
+
+**Câu hỏi:** Bạn nên tạo loại trang gì? Và bước đầu tiên trước khi viết là gì?
+
+<Fragment slot="answer">
+- **Loại trang:** một **bài so sánh / top-list** ("Top giày chạy bộ nam tốt nhất 2026"), *không* phải trang bán hàng. Từ khóa có "nào tốt nhất" → intent **thương mại** (đang cân nhắc, chưa mua ngay).
+- **Vì sao:** top 10 chính là "lá phiếu" của Google cho loại nội dung phù hợp. Làm trang sản phẩm ở đây gần như chắc chắn không lên được vì lệch intent.
+- **Bước đầu tiên:** luôn **xem top 10 để xác định intent** trước khi viết — đây là thói quen bắt buộc ở mọi module sau.
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="GiayViet có bài viết rất hay về giày chạy bộ nhưng trang tải mất 6 giây và gần như không có backlink. Vì sao vẫn khó lên top?"
+  options={[
+    { text: 'Vì nội dung chưa đủ dài', explain: 'Vấn đề không phải độ dài — bài đã hay. Google cần cả ba trụ cột cùng đạt.' },
+    { text: 'Vì thiếu Technical (tốc độ) và Backlink (uy tín)', correct: true, explain: 'Chính xác! Content tốt nhưng Technical kém + Backlink yếu → chỉ 1/3 trụ cột đạt, vẫn khó lên hạng.' },
+    { text: 'Vì chưa chạy quảng cáo Google Ads', explain: 'SEO organic không phụ thuộc quảng cáo — vấn đề là hai trụ cột Technical và Backlink còn yếu.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 00
+
+- [ ] Hiểu SEO khác quảng cáo ở điểm: bền vững, tích lũy, không trả tiền mỗi click.
+- [ ] Thuộc ba bước của Google: **Crawl → Index → Rank**.
+- [ ] Thuộc ba trụ cột: **Content – Technical – Backlink**, và biết cả ba phải cùng đạt chuẩn.
+- [ ] Phân biệt được 4 loại **search intent** và biết kiểm tra intent bằng cách xem top 10 Google.

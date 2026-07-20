@@ -1,0 +1,65 @@
+---
+// Section thu gọn được (dùng <details> gốc — không cần JS)
+interface Props {
+  title: string;
+  open?: boolean;
+}
+const { title, open = false } = Astro.props;
+---
+
+<details class="collapsible" open={open}>
+  <summary class="collapsible__summary">
+    <span class="collapsible__chevron" aria-hidden="true">›</span>
+    <span>{title}</span>
+  </summary>
+  <div class="collapsible__body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .collapsible {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 1.2em 0;
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+  .collapsible__summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    user-select: none;
+  }
+  .collapsible__summary::-webkit-details-marker {
+    display: none;
+  }
+  .collapsible__summary:hover {
+    color: var(--accent);
+  }
+  .collapsible__chevron {
+    display: inline-block;
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.18s ease;
+    color: var(--accent);
+  }
+  .collapsible[open] .collapsible__chevron {
+    transform: rotate(90deg);
+  }
+  .collapsible__body {
+    padding: 0 18px 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .collapsible__body :global(> :first-child) {
+    margin-top: 0;
+  }
+  .collapsible__body :global(> :last-child) {
+    margin-bottom: 0;
+  }
+</style>

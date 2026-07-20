@@ -1,0 +1,17 @@
+{
+  "name": "dao-tao-seo",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Website đào tạo SEO nội bộ cho nhân sự mới",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.9",
+    "astro": "^4.16.18"
+  }
+}
