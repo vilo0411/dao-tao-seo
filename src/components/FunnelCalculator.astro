@@ -96,11 +96,11 @@ const inputs = [
       const dropConv = 1 - conv / 100; // rơi rụng ở bước Clicks→Đơn
       let msg = '';
       if (impr === 0 || ctr === 0) {
-        msg = '💡 Chưa có click nào — tăng Impressions (đầu phễu) hoặc CTR (Title/Meta hấp dẫn hơn).';
+        msg = 'Chưa có click nào — tăng Impressions (đầu phễu) hoặc CTR (Title/Meta hấp dẫn hơn).';
       } else if (dropCTR >= dropConv) {
-        msg = `💡 Rò rỉ lớn nhất ở bước <b>Hiển thị → Click</b>: cứ 100 lượt hiển thị chỉ ${ctr.toFixed(1)} lượt bấm. Cải thiện Title/Meta & thứ hạng để tăng CTR.`;
+        msg = `Rò rỉ lớn nhất ở bước <b>Hiển thị → Click</b>: cứ 100 lượt hiển thị chỉ ${ctr.toFixed(1)} lượt bấm. Cải thiện Title/Meta & thứ hạng để tăng CTR.`;
       } else {
-        msg = `💡 Rò rỉ lớn nhất ở bước <b>Click → Đơn</b>: cứ 100 người vào chỉ ${conv.toFixed(1)} người mua. Tối ưu trang bán hàng (CRO): giá, nút mua, đánh giá.`;
+        msg = `Rò rỉ lớn nhất ở bước <b>Click → Đơn</b>: cứ 100 người vào chỉ ${conv.toFixed(1)} người mua. Tối ưu trang bán hàng (CRO): giá, nút mua, đánh giá.`;
       }
       insight.innerHTML = msg;
     }

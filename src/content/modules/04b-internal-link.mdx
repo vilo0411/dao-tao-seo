@@ -1,0 +1,187 @@
+---
+order: '04b'
+title: 'Internal Link & Cấu trúc website'
+summary: 'Liên kết nội bộ: vai trò link equity, mô hình silo/topic cluster, anchor text nội bộ, orphan page, click depth và quy trình audit internal link.'
+pillar: 'Content'
+level: 'Trung cấp'
+icon: '🔗'
+readingTime: 15
+source: 'Biên soạn mới'
+---
+
+import Callout from '../../components/Callout.astro';
+import Collapsible from '../../components/Collapsible.astro';
+import Objectives from '../../components/Objectives.astro';
+import Scenario from '../../components/Scenario.astro';
+import Quiz from '../../components/Quiz.astro';
+import StepExplorer from '../../components/StepExplorer.astro';
+import InternalLinkFlow from '../../components/InternalLinkFlow.astro';
+import Term from '../../components/Term.astro';
+
+Ở Module 04 bạn đã gặp **internal link** như một yếu tố Onpage và mô hình **topic cluster**. Module này đào sâu riêng chủ đề đó: internal link không chỉ là "gắn thêm vài cái link", mà là cách bạn **thiết kế cấu trúc cả website** để Google dễ crawl, hiểu quan hệ giữa các trang và phân bổ sức mạnh đến đúng trang cần lên hạng.
+
+<Callout type="note" title="Ý chính trong 30 giây">
+**Internal link** = link giữa các trang trong cùng một website. Chúng làm ba việc: **phân bổ link equity** (sức mạnh SEO) tới trang quan trọng, giúp **Google crawl & hiểu** cấu trúc chủ đề, và **dẫn dắt người đọc** đi sâu hơn. Tổ chức theo **silo / topic cluster** (pillar ↔ cluster), dùng **anchor text mô tả**, giữ mọi trang trong **≤ 3 click** từ trang chủ và **không để trang nào mồ côi**.
+</Callout>
+
+<Objectives>
+- Hiểu 3 vai trò của internal link: link equity, crawl/hiểu cấu trúc, trải nghiệm người đọc.
+- Phân biệt link **navigational** (menu, footer, breadcrumb) và **contextual** (trong thân bài).
+- Tổ chức nội dung theo **silo / topic cluster** và biết vì sao nó tăng sức mạnh cả cụm.
+- Nhận diện & xử lý **trang mồ côi (orphan)** và trang có **click depth** quá sâu.
+- Thực hiện một quy trình **audit internal link** 5 bước.
+</Objectives>
+
+## Internal link là gì & vì sao quan trọng
+
+Internal link là liên kết từ một trang này sang một trang khác **trong cùng tên miền**. Khác với <Term k="backlink" /> (link từ website khác trỏ về), internal link do **chính bạn kiểm soát hoàn toàn** — nên đây là một trong số ít đòn bẩy SEO bạn chủ động 100%.
+
+Ba vai trò cốt lõi:
+
+- **Phân bổ link equity.** Google truyền "sức mạnh" (<Term k="pagerank" />) qua link. Một trang nhận nhiều internal link từ các trang mạnh sẽ được ngầm hiểu là quan trọng hơn → có lợi thế xếp hạng.
+- **Giúp Google crawl & hiểu cấu trúc.** Googlebot đi theo link để <Term k="crawl">crawl</Term> và dựng bản đồ chủ đề của site. Link nội bộ hợp lý giúp Google hiểu trang nào thuộc chủ đề nào, trang nào là trung tâm.
+- **Dẫn dắt người đọc.** Link tới bài liên quan giữ người đọc ở lại lâu hơn, tăng số trang/phiên và cơ hội chuyển đổi.
+
+<Callout type="tip" title="Vì sao đáng ưu tiên">
+Internal link là "tài nguyên miễn phí": không tốn chi phí như đi backlink, không phụ thuộc bên thứ ba, và có thể triển khai ngay hôm nay trên nội dung sẵn có. Nhiều trang bị "kẹt" thứ hạng chỉ vì thiếu link nội bộ trỏ tới, chứ không phải vì nội dung yếu.
+</Callout>
+
+## Các loại internal link
+
+| Loại | Ví dụ | Vai trò chính |
+| :-- | :-- | :-- |
+| **Navigational** | Menu, footer, **breadcrumb**, sidebar | Có mặt trên toàn site, dựng khung điều hướng & phân cấp |
+| **Contextual** | Link nằm trong thân bài, dùng anchor mô tả | **Giá trị SEO cao nhất** — thể hiện quan hệ chủ đề rõ ràng |
+
+<Term k="breadcrumb">Breadcrumb</Term> (VD `Trang chủ › Giày chạy bộ › Giày nam`) vừa giúp người dùng định vị, vừa tạo internal link phân cấp rõ ràng cho Google. Nhưng **link contextual trong thân bài mới là "vũ khí" mạnh nhất**: nó đặt link đúng ngữ cảnh, đúng anchor, và Google đánh giá cao hơn hẳn link trong menu/footer lặp lại ở mọi trang.
+
+## Silo & Topic Cluster
+
+Thay vì để các bài rời rạc, hãy nhóm chúng thành **cụm chủ đề (silo)**: một **trang trụ (<Term k="pillar" />)** bao quát chủ đề lớn, liên kết hai chiều với nhiều bài **<Term k="cluster">cluster</Term>** đi sâu từng khía cạnh.
+
+<div class="flow flow--wrap">
+  <div class="flow__step"><b>Pillar</b><span>"Giày chạy bộ" — tổng quan</span></div>
+  <div class="flow__arrow">↔</div>
+  <div class="flow__step"><b>Cluster 1</b><span>Cách chọn size giày chạy bộ</span></div>
+  <div class="flow__arrow">↔</div>
+  <div class="flow__step"><b>Cluster 2</b><span>Giày cho người mới chạy</span></div>
+  <div class="flow__arrow">↔</div>
+  <div class="flow__step"><b>Cluster 3</b><span>Top giày dưới 1,5 triệu</span></div>
+</div>
+
+**<Term k="silo">Silo</Term>** là cách gom nội dung cùng chủ đề vào một "khối" liên kết chặt bên trong và ít link chéo lung tung sang chủ đề khác. Lợi ích: Google thấy website có **độ phủ chủ đề sâu** → tăng uy tín cả cụm, đồng thời chống <Term k="cannibalization" /> vì mỗi bài nhắm một intent riêng và cùng trỏ về pillar.
+
+## Thử nghiệm: cấu trúc link của một site mini
+
+Bật/tắt các liên kết bên dưới để thấy internal link ảnh hưởng thế nào tới **click depth** và **trang mồ côi**:
+
+<InternalLinkFlow />
+
+## Anchor text nội bộ
+
+<Term k="anchor">Anchor text</Term> của internal link giúp Google hiểu **trang đích nói về gì**. Nguyên tắc:
+
+- Dùng **anchor mô tả**: "cách chọn size giày chạy bộ" thay vì "xem tại đây", "nhấn vào đây".
+- **Đa dạng tự nhiên**: không cần và không nên nhồi cùng một anchor exact-match tới một trang ở khắp nơi.
+- Anchor phải **khớp ngữ cảnh** câu văn, đọc trôi chảy cho người thật.
+
+<Callout type="tip">
+Với internal link bạn được phép dùng anchor mô tả/chính xác **thoải mái hơn** so với anchor của backlink — vì đây là link do bạn kiểm soát, Google hiểu điều đó. Nhưng vẫn tránh lạm dụng một anchor exact-match máy móc ở mọi trang (đối chiếu bài học anchor backlink ở Module 06).
+</Callout>
+
+## Orphan page & Click depth
+
+**Trang mồ côi (orphan page)** là trang **không có internal link nào trỏ tới**. Hệ quả: Google khó phát hiện, gần như không nhận được link equity, và thường không được index hoặc xếp hạng — dù nội dung tốt. (Xem lại `<IndexabilitySimulator>` ở Module 05: orphan làm URL kẹt ngay ở bước *Phát hiện*.)
+
+**Click depth** là số cú nhấp ngắn nhất từ **trang chủ** để tới một trang. Quy tắc kinh nghiệm: **giữ các trang quan trọng trong ≤ 3 click**. Trang càng sâu, Google càng ít ưu tiên crawl và người dùng càng khó tìm.
+
+<Callout type="warn" title="Dấu hiệu cấu trúc có vấn đề">
+- **Trang mồ côi** — bài viết không được link từ đâu (thường do đăng xong rồi quên gắn link).
+- **Trang quá sâu** — phải nhấp 5–6 lần mới tới (hay gặp với sản phẩm nằm cuối chuỗi phân trang dài).
+- **Trang trụ ít link về** — pillar quan trọng nhưng chỉ được vài trang trỏ tới.
+</Callout>
+
+Cách chữa: thêm **contextual link** từ các trang mạnh liên quan, dùng **hub page** gom link tới nhóm bài, và rút ngắn chuỗi phân trang.
+
+## Số lượng & chất lượng link hợp lý
+
+- **Ưu tiên liên quan hơn số lượng.** Mỗi link nên thực sự hữu ích cho người đọc; đừng nhồi 30 link chỉ để "cho có".
+- **Trỏ từ trang mạnh → trang cần đẩy.** Xác định trang nhiều traffic/uy tín và dùng nó "kéo" trang đang yếu.
+- **Đừng `nofollow` link nội bộ vô cớ.** Trước đây có kỹ thuật "PageRank sculpting" bằng nofollow nội bộ — nay không còn tác dụng, chỉ làm rối luồng link equity.
+
+<Collapsible title="Checklist internal link nhanh cho mỗi bài">
+
+- [ ] Bài mới có **≥ 2–3 contextual link** tới trang liên quan, anchor mô tả.
+- [ ] Bài mới **được ≥ 1 trang khác link tới** (không để mồ côi).
+- [ ] Cluster **link về pillar**, pillar **link xuống** cluster.
+- [ ] Trang quan trọng nằm trong **≤ 3 click** từ trang chủ.
+- [ ] Anchor đọc tự nhiên, không nhồi exact-match máy móc.
+- [ ] Không `nofollow` link nội bộ trừ khi có lý do rõ ràng.
+
+</Collapsible>
+
+## Quy trình audit internal link
+
+<StepExplorer steps={[
+  { icon: '🕵️', title: 'Tìm orphan', sub: 'Bước 1', points: [
+    { label: 'Cách làm', text: 'Đối chiếu danh sách URL trong sitemap với các trang thực sự được link tới; công cụ như Screaming Frog / GSC giúp lọc trang không có internal link.' },
+    { label: 'Đầu ra', text: 'Danh sách trang mồ côi cần được đưa vào cấu trúc.' },
+  ]},
+  { icon: '🏷️', title: 'Rà anchor text', sub: 'Bước 2', points: [
+    { label: 'Cách làm', text: 'Tìm các anchor chung chung ("xem tại đây", "chi tiết") và các anchor exact-match lặp lại quá nhiều.' },
+    { label: 'Đầu ra', text: 'Sửa thành anchor mô tả, đa dạng, khớp ngữ cảnh.' },
+  ]},
+  { icon: '💪', title: 'Thêm contextual link', sub: 'Bước 3', points: [
+    { label: 'Cách làm', text: 'Từ các trang mạnh (nhiều traffic/uy tín) thêm link tới trang cần đẩy và tới pillar.' },
+    { label: 'Đầu ra', text: 'Link equity chảy về đúng trang mục tiêu.' },
+  ]},
+  { icon: '📏', title: 'Kiểm click depth', sub: 'Bước 4', points: [
+    { label: 'Cách làm', text: 'Đảm bảo trang quan trọng nằm trong ≤ 3 click từ trang chủ; rút ngắn chuỗi phân trang, thêm hub page nếu cần.' },
+    { label: 'Đầu ra', text: 'Cấu trúc phẳng hơn, dễ crawl hơn.' },
+  ]},
+  { icon: '📈', title: 'Theo dõi', sub: 'Bước 5', points: [
+    { label: 'Cách làm', text: 'Sau 2–4 tuần xem GSC: trang được đẩy có tăng impressions/thứ hạng không.' },
+    { label: 'Đầu ra', text: 'Lặp lại chu kỳ với các trang tiếp theo.' },
+  ]},
+]} />
+
+<Scenario title="Sửa cấu trúc internal link cho một cụm bài">
+GiayViet có trang trụ **"Giày chạy bộ"** và 3 bài cluster (chọn size, cho người mới, top dưới 1,5 triệu). Hiện trạng: pillar có link **xuống** 3 cluster, nhưng **không cluster nào link ngược về pillar**. Ngoài ra có một bài cũ **"Kinh nghiệm chạy marathon đầu tiên"** rất hay nhưng **không trang nào link tới**, anchor duy nhất trên site trỏ về pillar là chữ **"xem tại đây"**.
+
+**Câu hỏi:** Chỉ ra các vấn đề và cách sửa.
+
+<Fragment slot="answer">
+1. **Cluster không link về pillar** → thêm contextual link hai chiều: mỗi cluster trỏ về pillar (và pillar đã trỏ xuống) để Google thấy cụm chủ đề chặt chẽ, dồn sức mạnh về pillar.
+2. **Bài marathon là trang mồ côi** → thêm internal link từ pillar và từ cluster "cho người mới" (ngữ cảnh liên quan) để đưa nó vào cấu trúc; nếu không, Google khó phát hiện và nó gần như vô hình.
+3. **Anchor "xem tại đây"** → đổi thành anchor mô tả như "hướng dẫn chọn giày chạy bộ" để Google hiểu trang đích nói về gì.
+4. **Kiểm click depth** → đảm bảo cả 4 bài nằm trong ≤ 3 click từ trang chủ (trang chủ → pillar → cluster).
+</Fragment>
+</Scenario>
+
+## Tự kiểm tra nhanh
+
+<Quiz
+  question="Đâu là anchor text nội bộ TỐT nhất khi trỏ tới bài hướng dẫn chọn size giày?"
+  options={[
+    { text: '"Nhấn vào đây"', explain: 'Anchor chung chung không cho Google (và người đọc) biết trang đích nói về gì.' },
+    { text: '"cách chọn size giày chạy bộ"', correct: true, explain: 'Chính xác! Anchor mô tả, khớp chủ đề trang đích — vừa tốt cho SEO vừa rõ cho người đọc.' },
+    { text: '"giày giày giày size size"', explain: 'Nhồi từ khóa, đọc không tự nhiên — phản tác dụng.' },
+  ]}
+/>
+
+<Quiz
+  question="Một bài viết chất lượng cao nhưng KHÔNG có trang nào trong site link tới. Điều gì dễ xảy ra nhất?"
+  options={[
+    { text: 'Vẫn lên top bình thường vì nội dung tốt', explain: 'Nội dung tốt là cần nhưng chưa đủ — không có link nội bộ, Google khó phát hiện và không truyền link equity.' },
+    { text: 'Là trang mồ côi — khó được phát hiện, index và xếp hạng', correct: true, explain: 'Đúng! Đây là orphan page. Cần thêm internal link từ các trang liên quan để đưa nó vào cấu trúc.' },
+    { text: 'Google tự động tìm ra và ưu tiên vì nó "ẩn"', explain: 'Không có chuyện đó — không có đường link, Googlebot gần như không có cách nào tới trang.' },
+  ]}
+/>
+
+## Checklist ghi nhớ Module 04b
+
+- [ ] Thuộc 3 vai trò của internal link: link equity, crawl/hiểu cấu trúc, trải nghiệm người đọc.
+- [ ] Phân biệt link **navigational** và **contextual** (contextual mạnh nhất về SEO).
+- [ ] Hiểu mô hình **silo / topic cluster** và liên kết hai chiều pillar ↔ cluster.
+- [ ] Nhận diện **orphan page** và biết giữ trang quan trọng trong **≤ 3 click**.
+- [ ] Nắm quy trình **audit internal link** 5 bước và luôn dùng **anchor mô tả**.

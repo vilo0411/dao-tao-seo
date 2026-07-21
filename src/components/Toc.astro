@@ -1,0 +1,174 @@
+---
+// Mục lục tự động của module — sinh từ danh sách heading (h2/h3) do Astro trả về
+// khi render nội dung. Có scroll-spy: tự làm nổi mục đang đọc khi cuộn trang.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const { headings } = Astro.props;
+
+// Chỉ lấy h2 & h3 để mục lục gọn, không quá sâu.
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{items.length > 1 && (
+  <nav class="toc" data-toc aria-label="Mục lục module">
+    <details class="toc__wrap" open>
+      <summary class="toc__summary">
+        <span class="toc__chevron" aria-hidden="true">›</span>
+        <span class="toc__label">Mục lục</span>
+        <span class="toc__count">{items.filter((h) => h.depth === 2).length} phần</span>
+      </summary>
+      <ol class="toc__list">
+        {items.map((h) => (
+          <li class={`toc__item toc__item--h${h.depth}`}>
+            <a href={`#${h.slug}`} class="toc__link" data-toc-link={h.slug}>
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </nav>
+)}
+
+<script>
+  function initToc(root: HTMLElement) {
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (!links.length) return;
+
+    const bySlug = new Map(links.map((l) => [l.getAttribute('data-toc-link')!, l]));
+    const targets = links
+      .map((l) => document.getElementById(l.getAttribute('data-toc-link')!))
+      .filter((el): el is HTMLElement => !!el);
+
+    let current: HTMLAnchorElement | null = null;
+    function setActive(slug: string) {
+      const link = bySlug.get(slug);
+      if (!link || link === current) return;
+      current?.classList.remove('is-active');
+      link.classList.add('is-active');
+      current = link;
+    }
+
+    // Scroll-spy: mục nào có heading gần đỉnh viewport nhất thì được làm nổi.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Chọn heading đang hiển thị cao nhất trên màn hình.
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-72px 0px -70% 0px', threshold: 0 }
+    );
+    targets.forEach((t) => observer.observe(t));
+
+    // Cuộn mượt + đặt active ngay khi bấm.
+    links.forEach((link) => {
+      link.addEventListener('click', () => setActive(link.getAttribute('data-toc-link')!));
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach(initToc);
+</script>
+
+<style>
+  .toc {
+    margin: 0 0 2em;
+  }
+  /* Khi nằm trong cột phải (rail) trên màn rộng: bỏ khoảng cách dưới thừa */
+  @media (min-width: 1200px) {
+    .toc { margin: 0; }
+  }
+  .toc__wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    overflow: hidden;
+  }
+  .toc__summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  .toc__summary::-webkit-details-marker { display: none; }
+  .toc__chevron {
+    color: var(--accent);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform 0.18s ease;
+  }
+  .toc__wrap[open] .toc__chevron { transform: rotate(90deg); }
+  .toc__label { flex: 1; }
+  .toc__count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 4px 6px 8px;
+    border-top: 1px solid var(--border);
+    counter-reset: toc;
+  }
+  .toc__item { margin: 0; }
+  .toc__link {
+    display: block;
+    padding: 3px 8px 3px 12px;
+    border-left: 2px solid transparent;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    /* Mỗi mục 1 dòng, tiêu đề dài cắt bằng dấu … cho gọn */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toc__link:hover {
+    color: var(--accent);
+    background: var(--bg-elevated);
+    text-decoration: none;
+  }
+  .toc__item--h2 > .toc__link {
+    counter-increment: toc;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .toc__item--h2 > .toc__link::before {
+    content: counter(toc) '. ';
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .toc__item--h3 > .toc__link {
+    padding-left: 24px;
+    font-size: 0.77rem;
+  }
+  .toc__link.is-active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 650;
+  }
+</style>

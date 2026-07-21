@@ -1,0 +1,243 @@
+---
+// Trực quan hóa chuỗi redirect — mỗi bước có thể đổi 301/302, thấy ngay số hop,
+// cảnh báo chuỗi dài / lẫn 302, và nút "rút gọn về 1 bước 301" đúng chuẩn SEO.
+// Số liệu minh họa GiayViet: URL cũ http → cuối cùng https.
+interface Hop { from: string; to: string; type: '301' | '302'; }
+const initialChain: Hop[] = [
+  { from: 'http://giayviet.com/giay-cu', to: 'http://www.giayviet.com/giay-cu', type: '301' },
+  { from: 'http://www.giayviet.com/giay-cu', to: 'https://www.giayviet.com/giay-cu', type: '301' },
+  { from: 'https://www.giayviet.com/giay-cu', to: 'https://giayviet.com/giay-the-thao', type: '302' },
+];
+---
+
+<div class="rc" data-rc data-chain={JSON.stringify(initialChain)}>
+  <p class="rc__hint">
+    Bấm nhãn <b>301/302</b> ở mỗi bước để đổi loại. Xem số hop và cảnh báo thay đổi ra sao —
+    rồi thử nút <b>Rút gọn</b> để về đúng chuẩn.
+  </p>
+
+  <div class="rc__chain" data-rc-chain></div>
+
+  <div class="rc__meta">
+    <div class="rc__stat">
+      <span class="rc__stat-num" data-rc-hops>0</span>
+      <span class="rc__stat-label">số hop</span>
+    </div>
+    <div class="rc__verdict" data-rc-verdict>
+      <span class="rc__verdict-dot"></span>
+      <span data-rc-verdict-text>—</span>
+    </div>
+  </div>
+
+  <div class="rc__actions">
+    <button type="button" class="rc__btn rc__btn--primary" data-rc-optimize>Rút gọn về 1 bước 301</button>
+    <button type="button" class="rc__btn" data-rc-reset>Khôi phục chuỗi gốc</button>
+  </div>
+</div>
+
+<script>
+  interface Hop { from: string; to: string; type: '301' | '302'; }
+
+  function initRC(root: HTMLElement) {
+    const initial: Hop[] = JSON.parse(root.getAttribute('data-rc-chain') || '[]');
+    let chain: Hop[] = structuredClone(initial);
+
+    const chainEl = root.querySelector<HTMLElement>('[data-rc-chain]')!;
+    const hopsEl = root.querySelector<HTMLElement>('[data-rc-hops]')!;
+    const verdict = root.querySelector<HTMLElement>('[data-rc-verdict]')!;
+    const verdictText = root.querySelector<HTMLElement>('[data-rc-verdict-text]')!;
+
+    function render() {
+      chainEl.innerHTML = '';
+      // URL xuất phát
+      const start = document.createElement('div');
+      start.className = 'rc__url rc__url--start';
+      start.textContent = chain[0]?.from ?? '';
+      chainEl.appendChild(start);
+
+      chain.forEach((hop, i) => {
+        const step = document.createElement('div');
+        step.className = 'rc__step';
+
+        const badge = document.createElement('button');
+        badge.type = 'button';
+        badge.className = 'rc__badge rc__badge--' + hop.type;
+        badge.textContent = hop.type;
+        badge.setAttribute('aria-label', 'Đổi loại redirect bước ' + (i + 1));
+        badge.addEventListener('click', () => {
+          chain[i].type = chain[i].type === '301' ? '302' : '301';
+          render();
+        });
+        step.appendChild(badge);
+
+        const url = document.createElement('div');
+        url.className = 'rc__url';
+        url.textContent = hop.to;
+        step.appendChild(url);
+
+        chainEl.appendChild(step);
+      });
+
+      const hops = chain.length;
+      hopsEl.textContent = String(hops);
+
+      const has302 = chain.some((h) => h.type === '302');
+      const finalHop = chain[chain.length - 1];
+      const finalIs302 = finalHop && finalHop.type === '302';
+
+      let level: 'good' | 'warn' | 'bad';
+      let msg: string;
+      if (hops <= 1 && !has302) {
+        level = 'good';
+        msg = 'Tối ưu: 1 bước 301 trực tiếp — giữ ~toàn bộ giá trị SEO, không lãng phí crawl.';
+      } else if (hops >= 3) {
+        level = 'bad';
+        msg = `Chuỗi dài ${hops} bước — mỗi hop làm chậm tải, hao crawl budget và rò rỉ dần giá trị. Nên gộp về 1 bước 301.`;
+      } else if (finalIs302) {
+        level = 'warn';
+        msg = 'Bước cuối là 302 (tạm thời) — Google giữ index URL cũ, không dồn giá trị sang URL đích. Đổi thành 301 nếu chuyển vĩnh viễn.';
+      } else if (has302) {
+        level = 'warn';
+        msg = 'Có 302 xen giữa chuỗi — tín hiệu lẫn lộn, giá trị có thể không truyền hết. Nên dùng 301 xuyên suốt.';
+      } else {
+        level = 'warn';
+        msg = `${hops} bước 301 — vẫn truyền giá trị nhưng thừa 1 hop. Gộp trực tiếp về đích để tối ưu.`;
+      }
+      verdict.dataset.level = level;
+      verdictText.textContent = msg;
+    }
+
+    root.querySelector('[data-rc-optimize]')!.addEventListener('click', () => {
+      if (!chain.length) return;
+      chain = [{ from: chain[0].from, to: chain[chain.length - 1].to, type: '301' }];
+      render();
+    });
+    root.querySelector('[data-rc-reset]')!.addEventListener('click', () => {
+      chain = structuredClone(initial);
+      render();
+    });
+
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-rc]').forEach(initRC);
+</script>
+
+<style>
+  .rc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .rc__hint { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 16px; line-height: 1.55; }
+
+  .rc__chain { display: flex; flex-direction: column; gap: 0; margin-bottom: 18px; }
+  .rc__url {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 9px 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    word-break: break-all;
+  }
+  .rc__url--start { border-color: var(--border-strong); font-weight: 600; }
+  .rc__step {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    position: relative;
+    padding: 8px 0 8px 0;
+  }
+  .rc__step::before {
+    /* đường nối dọc */
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: -1px;
+    bottom: 50%;
+    width: 2px;
+    background: var(--border-strong);
+  }
+  .rc__badge {
+    flex: 0 0 auto;
+    align-self: center;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.78rem;
+    width: 46px;
+    padding: 5px 0;
+    border-radius: 999px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.13s ease;
+  }
+  .rc__badge--301 { color: var(--tip-icon); background: var(--tip-bg); border-color: var(--tip-border); }
+  .rc__badge--302 { color: var(--example-icon); background: var(--example-bg); border-color: var(--example-border); }
+  .rc__badge:hover { box-shadow: var(--shadow-sm); }
+  .rc__step .rc__url { flex: 1; align-self: center; }
+
+  .rc__meta {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .rc__stat {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 74px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+  .rc__stat-num { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .rc__stat-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-top: 3px; }
+  .rc__verdict {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .rc__verdict-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--text-faint); flex: 0 0 auto; }
+  .rc__verdict[data-level='good'] { background: var(--tip-bg); border-color: var(--tip-border); }
+  .rc__verdict[data-level='good'] .rc__verdict-dot { background: var(--tip-icon); }
+  .rc__verdict[data-level='warn'] { background: var(--example-bg); border-color: var(--example-border); }
+  .rc__verdict[data-level='warn'] .rc__verdict-dot { background: var(--example-icon); }
+  .rc__verdict[data-level='bad'] { background: var(--warn-bg); border-color: var(--warn-border); }
+  .rc__verdict[data-level='bad'] .rc__verdict-dot { background: var(--warn-icon); }
+
+  .rc__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rc__btn {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.13s ease;
+  }
+  .rc__btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rc__btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rc__btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+
+  @media (max-width: 560px) {
+    .rc__meta { flex-direction: column; }
+  }
+</style>

@@ -1,12 +1,15 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
+import Toc from '../components/Toc.astro';
 import { url } from '../utils/url';
 
 interface Props {
   module: CollectionEntry<'modules'>;
+  headings?: MarkdownHeading[];
 }
-const { module } = Astro.props;
+const { module, headings = [] } = Astro.props;
 const { data, slug } = module;
 
 const all = (await getCollection('modules')).sort((a, b) =>
@@ -26,23 +29,27 @@ const pillarClass: Record<string, string> = {
 ---
 
 <BaseLayout title={`${data.title} · Đào tạo SEO`} description={data.summary} current={slug}>
-  <div class="content-wrap">
+  <div class="module-shell">
     <div class="module-head">
       <div class="module-head__meta">
         <span class="module-head__num">Module {data.order}</span>
         <span class={`badge badge--pillar ${pillarClass[data.pillar]}`}>{data.pillar}</span>
         <span class="badge">{data.level}</span>
-        {data.readingTime && <span class="badge">⏱ {data.readingTime} phút đọc</span>}
+        {data.readingTime && <span class="badge">{data.readingTime} phút đọc</span>}
         <span class="badge">{data.source}</span>
       </div>
-      <h1 class="module-head__title">{data.icon} {data.title}</h1>
+      <h1 class="module-head__title">{data.title}</h1>
       <p class="module-head__summary">{data.summary}</p>
 
       <button class="complete-btn" data-complete-btn={slug}>
-        <span class="complete-btn__box">✓</span>
+        <span class="complete-btn__box" aria-hidden="true"></span>
         <span data-btn-label>Đánh dấu đã học</span>
       </button>
     </div>
+
+    <aside class="toc-rail">
+      <Toc headings={headings} />
+    </aside>
 
     <article class="prose">
       <slot />
@@ -52,18 +59,18 @@ const pillarClass: Record<string, string> = {
       {prev ? (
         <a href={url(prev.slug)} class="module-nav__link module-nav__link--prev">
           <span class="module-nav__dir">← Trước đó</span>
-          <span class="module-nav__name">{prev.data.icon} {prev.data.title}</span>
+          <span class="module-nav__name">{prev.data.title}</span>
         </a>
       ) : (
         <a href={url('/')} class="module-nav__link module-nav__link--prev">
           <span class="module-nav__dir">← Quay lại</span>
-          <span class="module-nav__name">🏠 Trang chủ</span>
+          <span class="module-nav__name">Trang chủ</span>
         </a>
       )}
       {next && (
         <a href={url(next.slug)} class="module-nav__link module-nav__link--next">
           <span class="module-nav__dir">Tiếp theo →</span>
-          <span class="module-nav__name">{next.data.icon} {next.data.title}</span>
+          <span class="module-nav__name">{next.data.title}</span>
         </a>
       )}
     </nav>
@@ -71,6 +78,44 @@ const pillarClass: Record<string, string> = {
 </BaseLayout>
 
 <style>
+  /* Khung module: 1 cột (mặc định), 2 cột với mục lục bên phải trên màn rộng */
+  .module-shell {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+  }
+  @media (max-width: 900px) {
+    .module-shell { padding-top: 68px; }
+  }
+  @media (max-width: 640px) {
+    .module-shell { padding: 68px 20px 72px; }
+  }
+
+  /* Trên màn đủ rộng: đưa mục lục thành cột phải, dính (sticky) khi cuộn */
+  @media (min-width: 1200px) {
+    .module-shell {
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 208px;
+      column-gap: 40px;
+      align-items: start;
+      grid-template-areas:
+        'head head'
+        'body toc'
+        'nav  nav';
+    }
+    .module-head { grid-area: head; }
+    .prose { grid-area: body; min-width: 0; }
+    .module-nav { grid-area: nav; }
+    .toc-rail {
+      grid-area: toc;
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+  }
+
   .module-head {
     border-bottom: 1px solid var(--border);
     padding-bottom: 24px;
@@ -133,6 +178,7 @@ const pillarClass: Record<string, string> = {
     color: transparent;
     transition: all 0.15s ease;
   }
+  .complete-btn__box::after { content: '✓'; }
   .complete-btn.is-done {
     border-color: var(--pillar-do-luong);
     color: var(--pillar-do-luong);

@@ -1,0 +1,244 @@
+---
+// Trình khám phá mã trạng thái HTTP — bấm từng mã để hiểu ý nghĩa và ảnh hưởng SEO.
+// Dùng cho Technical SEO: giúp phân biệt 301/302, 404/410, 500/503...
+interface Code {
+  code: string;
+  cls: '2xx' | '3xx' | '4xx' | '5xx';
+  name: string;
+  meaning: string;
+  seo: string;
+  when: string;
+}
+const codes: Code[] = [
+  {
+    code: '200', cls: '2xx', name: 'OK',
+    meaning: 'Máy chủ trả về trang bình thường.',
+    seo: 'Trạng thái lý tưởng — trang được crawl và có thể index bình thường.',
+    when: 'Mọi URL muốn xếp hạng đều phải trả về 200.',
+  },
+  {
+    code: '301', cls: '3xx', name: 'Moved Permanently',
+    meaning: 'Chuyển hướng vĩnh viễn sang URL khác.',
+    seo: 'Dồn ~toàn bộ giá trị (link equity) sang URL đích. Đây là redirect chuẩn cho SEO.',
+    when: 'Đổi URL, gộp trang, chuyển http→https, bỏ www...',
+  },
+  {
+    code: '302', cls: '3xx', name: 'Found (tạm thời)',
+    meaning: 'Chuyển hướng tạm thời — URL gốc sẽ quay lại.',
+    seo: 'Google giữ index URL gốc. Nếu để lâu, Google có thể tự coi như 301 — nhưng đừng dựa vào đó.',
+    when: 'Bảo trì ngắn, A/B test, chuyển hướng theo địa lý tạm thời.',
+  },
+  {
+    code: '304', cls: '3xx', name: 'Not Modified',
+    meaning: 'Nội dung không đổi từ lần crawl trước (dùng cache).',
+    seo: 'Tiết kiệm crawl budget — Googlebot không cần tải lại. Trung tính, có lợi cho site lớn.',
+    when: 'Máy chủ phản hồi khi trang chưa thay đổi (ETag/Last-Modified).',
+  },
+  {
+    code: '404', cls: '4xx', name: 'Not Found',
+    meaning: 'Không tìm thấy trang tại URL này.',
+    seo: 'Bình thường nếu trang thật sự không tồn tại. Xấu khi link nội bộ/sitemap vẫn trỏ tới 404.',
+    when: 'Trang bị xóa mà không cần giữ giá trị SEO; URL gõ sai.',
+  },
+  {
+    code: '410', cls: '4xx', name: 'Gone',
+    meaning: 'Trang đã bị xóa vĩnh viễn, có chủ đích.',
+    seo: 'Tín hiệu mạnh hơn 404 — Google gỡ khỏi index nhanh hơn. Dùng khi chắc chắn bỏ hẳn.',
+    when: 'Xóa hẳn sản phẩm/bài viết không có trang thay thế.',
+  },
+  {
+    code: '429', cls: '4xx', name: 'Too Many Requests',
+    meaning: 'Máy chủ chặn vì quá nhiều request trong thời gian ngắn.',
+    seo: 'Nếu chặn nhầm Googlebot → giảm tốc độ crawl, sót trang. Cần whitelist bot hợp lệ.',
+    when: 'Rate-limit, chống DDoS cấu hình quá gắt.',
+  },
+  {
+    code: '500', cls: '5xx', name: 'Internal Server Error',
+    meaning: 'Lỗi phía máy chủ, trang không tải được.',
+    seo: 'Nguy hiểm: bot bỏ crawl, kéo dài có thể rớt index. Cần sửa gấp.',
+    when: 'Lỗi code, database sập, cấu hình sai — luôn là sự cố cần xử lý.',
+  },
+  {
+    code: '503', cls: '5xx', name: 'Service Unavailable',
+    meaning: 'Máy chủ tạm không phục vụ (thường do bảo trì).',
+    seo: 'ĐÚNG cách để bảo trì: bot hiểu là tạm thời, quay lại sau, giữ nguyên index. Thêm Retry-After.',
+    when: 'Bảo trì có kế hoạch, quá tải tạm thời.',
+  },
+];
+
+const clsLabel: Record<string, string> = {
+  '2xx': 'Thành công',
+  '3xx': 'Chuyển hướng',
+  '4xx': 'Lỗi phía client',
+  '5xx': 'Lỗi phía máy chủ',
+};
+---
+
+<div class="sc" data-sc data-codes={JSON.stringify(codes)}>
+  <p class="sc__hint">Bấm một mã trạng thái để xem ý nghĩa và ảnh hưởng tới SEO.</p>
+  <div class="sc__grid" role="tablist" aria-label="Mã trạng thái HTTP">
+    {codes.map((c, i) => (
+      <button
+        type="button"
+        class={`sc__code sc__code--${c.cls}${i === 0 ? ' is-active' : ''}`}
+        role="tab"
+        aria-selected={i === 0 ? 'true' : 'false'}
+        data-sc-code={c.code}
+      >
+        <span class="sc__num">{c.code}</span>
+        <span class="sc__label">{c.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="sc__panel" data-sc-panel aria-live="polite">
+    <div class="sc__panel-head">
+      <span class="sc__panel-code" data-sc-out="code"></span>
+      <span class="sc__panel-cls" data-sc-out="cls"></span>
+    </div>
+    <dl class="sc__rows">
+      <div class="sc__row"><dt>Ý nghĩa</dt><dd data-sc-out="meaning"></dd></div>
+      <div class="sc__row"><dt>Ảnh hưởng SEO</dt><dd data-sc-out="seo"></dd></div>
+      <div class="sc__row"><dt>Khi nào gặp</dt><dd data-sc-out="when"></dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+  interface Code {
+    code: string; cls: string; name: string;
+    meaning: string; seo: string; when: string;
+  }
+  const clsLabel: Record<string, string> = {
+    '2xx': 'Thành công', '3xx': 'Chuyển hướng',
+    '4xx': 'Lỗi phía client', '5xx': 'Lỗi phía máy chủ',
+  };
+
+  function initSC(root: HTMLElement) {
+    const codes: Code[] = JSON.parse(root.getAttribute('data-codes') || '[]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sc-code]'));
+    const panel = root.querySelector<HTMLElement>('[data-sc-panel]')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-sc-out="${k}"]`)!;
+
+    function select(code: string) {
+      const c = codes.find((x) => x.code === code);
+      if (!c) return;
+      buttons.forEach((b) => {
+        const on = b.getAttribute('data-sc-code') === code;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panel.dataset.cls = c.cls;
+      out('code').textContent = c.code + ' · ' + c.name;
+      out('cls').textContent = clsLabel[c.cls] || c.cls;
+      out('meaning').textContent = c.meaning;
+      out('seo').textContent = c.seo;
+      out('when').textContent = c.when;
+    }
+
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.getAttribute('data-sc-code')!)));
+    select(codes[0].code);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-sc]').forEach(initSC);
+</script>
+
+<style>
+  .sc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .sc__hint { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 14px; }
+  .sc__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .sc__code {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+    text-align: left;
+    font-family: inherit;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-left-width: 3px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    cursor: pointer;
+    transition: all 0.13s ease;
+  }
+  .sc__code:hover { border-color: var(--accent); }
+  .sc__code.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .sc__num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .sc__label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+  /* Màu theo lớp mã */
+  .sc__code--2xx { border-left-color: var(--tip-icon); }
+  .sc__code--3xx { border-left-color: var(--note-icon); }
+  .sc__code--4xx { border-left-color: var(--example-icon); }
+  .sc__code--5xx { border-left-color: var(--warn-icon); }
+
+  .sc__panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    padding: 16px;
+    border-left: 4px solid var(--border-strong);
+  }
+  .sc__panel[data-cls='2xx'] { border-left-color: var(--tip-icon); }
+  .sc__panel[data-cls='3xx'] { border-left-color: var(--note-icon); }
+  .sc__panel[data-cls='4xx'] { border-left-color: var(--example-icon); }
+  .sc__panel[data-cls='5xx'] { border-left-color: var(--warn-icon); }
+  .sc__panel-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .sc__panel-code { font-weight: 750; font-size: 1.05rem; }
+  .sc__panel-cls {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .sc__rows { margin: 0; display: flex; flex-direction: column; gap: 9px; }
+  .sc__row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: start; }
+  .sc__row dt {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    padding-top: 1px;
+  }
+  .sc__row dd { margin: 0; font-size: 0.92rem; line-height: 1.55; }
+
+  @media (max-width: 560px) {
+    .sc__row { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

@@ -83,14 +83,14 @@ const { question, options, multi = false } = Astro.props;
           lock();
           feedback.hidden = false;
           feedback.className = 'quiz__feedback ' + (correct ? 'is-ok' : 'is-no');
-          feedback.textContent = (correct ? '✅ ' : '❌ ') + (explain || (correct ? 'Chính xác!' : 'Chưa đúng.'));
+          feedback.textContent = explain || (correct ? 'Chính xác!' : 'Chưa đúng.');
           resetBtn.hidden = false;
         } else {
           // Chế độ nhiều lựa chọn: hiện giải thích từng ý, không khóa
           opt.disabled = true;
           feedback.hidden = false;
           feedback.className = 'quiz__feedback ' + (correct ? 'is-ok' : 'is-no');
-          feedback.textContent = (correct ? '✅ ' : '❌ ') + (explain || '');
+          feedback.textContent = explain || (correct ? 'Đúng.' : 'Sai.');
           if (opts.every((o) => o.disabled)) resetBtn.hidden = false;
         }
       });

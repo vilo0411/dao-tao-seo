@@ -52,7 +52,7 @@ const roadmap = [
 
     <!-- ROADMAP -->
     <section class="block">
-      <h2 class="block__title">🗺️ Lộ trình đề xuất cho người mới</h2>
+      <h2 class="block__title">Lộ trình đề xuất cho người mới</h2>
       <p class="block__sub">Gợi ý ~5 tuần onboarding. Bạn có thể học theo tốc độ của mình.</p>
       <div class="roadmap">
         {roadmap.map((r) => (
@@ -69,7 +69,7 @@ const roadmap = [
 
     <!-- MODULES -->
     <section class="block" id="modules">
-      <h2 class="block__title">📚 Tất cả module</h2>
+      <h2 class="block__title">Tất cả module</h2>
       <p class="block__sub">Nhấp vào từng module để bắt đầu. Trạng thái hoàn thành được lưu tự động trong trình duyệt.</p>
       <div class="cards">
         {modules.map((m) => (
@@ -77,13 +77,13 @@ const roadmap = [
             <div class="card__top">
               <span class="card__num">{m.data.order}</span>
               <span class={`badge badge--pillar ${pillarClass[m.data.pillar]}`}>{m.data.pillar}</span>
-              <span class="card__check" aria-hidden="true">✓</span>
+              <span class="card__check" aria-hidden="true"></span>
             </div>
-            <h3 class="card__title">{m.data.icon} {m.data.title}</h3>
+            <h3 class="card__title">{m.data.title}</h3>
             <p class="card__summary">{m.data.summary}</p>
             <div class="card__foot">
               <span class="badge">{m.data.level}</span>
-              {m.data.readingTime && <span class="card__time">⏱ {m.data.readingTime} phút</span>}
+              {m.data.readingTime && <span class="card__time">{m.data.readingTime} phút</span>}
             </div>
           </a>
         ))}
@@ -91,7 +91,7 @@ const roadmap = [
     </section>
 
     <footer class="home__footer">
-      <p>Khóa đào tạo SEO nội bộ · Biên soạn từ tài liệu quy trình của công ty và tham khảo learningseo.io.</p>
+      <p>Khóa đào tạo SEO nội bộ · Biên soạn từ tài liệu quy trình của công ty</p>
     </footer>
   </div>
 </BaseLayout>
@@ -292,6 +292,7 @@ const roadmap = [
     color: transparent;
     transition: all 0.15s ease;
   }
+  .card__check::after { content: '✓'; }
   .card.is-done .card__check {
     background: var(--pillar-do-luong);
     border-color: var(--pillar-do-luong);

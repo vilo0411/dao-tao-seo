@@ -11,9 +11,9 @@ export async function getStaticPaths() {
 }
 
 const { module } = Astro.props;
-const { Content } = await module.render();
+const { Content, headings } = await module.render();
 ---
 
-<ModuleLayout module={module}>
+<ModuleLayout module={module} headings={headings}>
   <Content />
 </ModuleLayout>

@@ -3,22 +3,22 @@
 // chuyện gì xảy ra và lỗi thường gặp khiến trang "kẹt" tại bước đó.
 const steps = [
   {
-    key: 'discover', icon: '🔗', title: 'Phát hiện URL',
+    key: 'discover', title: 'Phát hiện URL',
     what: 'Google tìm ra URL qua liên kết nội bộ, sitemap hoặc backlink.',
     fail: 'URL không có link nào trỏ tới và không nằm trong sitemap → Google không biết nó tồn tại.',
   },
   {
-    key: 'crawl', icon: '🕷️', title: 'Crawl (đọc)',
+    key: 'crawl', title: 'Crawl (đọc)',
     what: 'Googlebot tải trang về, đọc HTML, CSS, JS và đi theo các link.',
     fail: 'Bị chặn bởi robots.txt (Disallow), lỗi 5xx, hoặc chặn tài nguyên → bot không đọc được.',
   },
   {
-    key: 'index', icon: '🗂️', title: 'Index (lưu)',
+    key: 'index', title: 'Index (lưu)',
     what: 'Google lưu trang vào chỉ mục để có cơ hội xuất hiện khi tìm kiếm.',
     fail: 'Thẻ noindex, canonical trỏ nơi khác, nội dung trùng lặp/mỏng → không được lưu.',
   },
   {
-    key: 'rank', icon: '🏆', title: 'Rank (xếp hạng)',
+    key: 'rank', title: 'Rank (xếp hạng)',
     what: 'Khi có truy vấn phù hợp, Google chọn và xếp hạng trang trên SERP.',
     fail: 'Đã index nhưng nội dung yếu, thiếu backlink, tốc độ kém → xếp hạng thấp, ít traffic.',
   },
@@ -37,7 +37,7 @@ const steps = [
           aria-selected={i === 0 ? 'true' : 'false'}
           data-pipe-node={s.key}
         >
-          <span class="pipe__icon" aria-hidden="true">{s.icon}</span>
+          <span class="pipe__num" aria-hidden="true">{i + 1}</span>
           <span class="pipe__title">{s.title}</span>
         </button>
         {i < steps.length - 1 && <span class="pipe__arrow" aria-hidden="true">→</span>}
@@ -124,7 +124,19 @@ const steps = [
     color: var(--text);
     box-shadow: var(--shadow-sm);
   }
-  .pipe__icon { font-size: 1.5rem; line-height: 1; }
+  .pipe__num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: var(--border);
+    color: var(--text);
+  }
+  .pipe__node.is-active .pipe__num { background: var(--accent); color: #fff; }
   .pipe__title { font-size: 0.82rem; font-weight: 650; }
   .pipe__arrow {
     display: grid;
@@ -159,7 +171,7 @@ const steps = [
   @media (max-width: 560px) {
     .pipe__flow { flex-direction: column; }
     .pipe__node { flex-direction: row; justify-content: flex-start; gap: 12px; text-align: left; }
-    .pipe__icon { font-size: 1.2rem; }
+    .pipe__num { width: 24px; height: 24px; font-size: 0.78rem; }
     .pipe__arrow { transform: rotate(90deg); padding: 2px 0; }
   }
 </style>

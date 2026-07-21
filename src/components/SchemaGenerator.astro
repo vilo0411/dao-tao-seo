@@ -1,0 +1,262 @@
+---
+// Trình sinh Structured Data (JSON-LD) — chọn loại schema, điền vài trường,
+// xem ngay mã JSON-LD dán vào <head>. Minh họa Product/FAQ/Breadcrumb cho e-commerce.
+---
+
+<div class="sg" data-sg>
+  <p class="sg__hint">Chọn loại schema và điền thông tin — mã JSON-LD sinh ngay bên dưới, sẵn sàng dán vào <code>&lt;head&gt;</code>.</p>
+
+  <div class="sg__types" role="tablist" aria-label="Loại schema">
+    <button type="button" class="sg__type is-active" role="tab" data-sg-type="product">Product</button>
+    <button type="button" class="sg__type" role="tab" data-sg-type="faq">FAQPage</button>
+    <button type="button" class="sg__type" role="tab" data-sg-type="breadcrumb">Breadcrumb</button>
+  </div>
+
+  <div class="sg__fields" data-sg-fields></div>
+
+  <div class="sg__output">
+    <div class="sg__output-head">
+      <span>JSON-LD</span>
+      <button type="button" class="sg__copy" data-sg-copy>Sao chép</button>
+    </div>
+    <pre class="sg__code" data-sg-code></pre>
+  </div>
+</div>
+
+<script>
+  type Field = { key: string; label: string; value: string; type?: 'text' | 'number' };
+
+  const forms: Record<string, Field[]> = {
+    product: [
+      { key: 'name', label: 'Tên sản phẩm', value: 'Giày Chạy Bộ Nam GiayViet Pro' },
+      { key: 'brand', label: 'Thương hiệu', value: 'GiayViet' },
+      { key: 'price', label: 'Giá (VND)', value: '890000', type: 'number' },
+      { key: 'rating', label: 'Điểm đánh giá (0–5)', value: '4.7', type: 'number' },
+      { key: 'reviews', label: 'Số lượt đánh giá', value: '128', type: 'number' },
+    ],
+    faq: [
+      { key: 'q1', label: 'Câu hỏi 1', value: 'Giày có bảo hành không?' },
+      { key: 'a1', label: 'Trả lời 1', value: 'Có, bảo hành keo 6 tháng.' },
+      { key: 'q2', label: 'Câu hỏi 2', value: 'Đổi size được không?' },
+      { key: 'a2', label: 'Trả lời 2', value: 'Đổi size miễn phí trong 30 ngày.' },
+    ],
+    breadcrumb: [
+      { key: 'c1', label: 'Cấp 1', value: 'Trang chủ' },
+      { key: 'c2', label: 'Cấp 2', value: 'Giày nam' },
+      { key: 'c3', label: 'Cấp 3', value: 'Giày chạy bộ' },
+    ],
+  };
+
+  function build(type: string, v: Record<string, string>): object {
+    if (type === 'product') {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: v.name,
+        brand: { '@type': 'Brand', name: v.brand },
+        offers: {
+          '@type': 'Offer',
+          price: Number(v.price) || 0,
+          priceCurrency: 'VND',
+          availability: 'https://schema.org/InStock',
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: Number(v.rating) || 0,
+          reviewCount: Number(v.reviews) || 0,
+        },
+      };
+    }
+    if (type === 'faq') {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          { q: v.q1, a: v.a1 },
+          { q: v.q2, a: v.a2 },
+        ].filter((x) => x.q).map((x) => ({
+          '@type': 'Question',
+          name: x.q,
+          acceptedAnswer: { '@type': 'Answer', text: x.a },
+        })),
+      };
+    }
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [v.c1, v.c2, v.c3].filter(Boolean).map((name, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+      })),
+    };
+  }
+
+  function initSG(root: HTMLElement) {
+    const typeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sg-type]'));
+    const fieldsEl = root.querySelector<HTMLElement>('[data-sg-fields]')!;
+    const codeEl = root.querySelector<HTMLElement>('[data-sg-code]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-sg-copy]')!;
+    let current = 'product';
+    const values: Record<string, Record<string, string>> = {};
+
+    function renderCode() {
+      const json = build(current, values[current]);
+      const inner = JSON.stringify(json, null, 2);
+      codeEl.textContent = '<script type="application/ld+json">\n' + inner + '\n<\/script>';
+    }
+
+    function renderFields() {
+      const fields = forms[current];
+      if (!values[current]) {
+        values[current] = {};
+        fields.forEach((f) => (values[current][f.key] = f.value));
+      }
+      fieldsEl.innerHTML = '';
+      fields.forEach((f) => {
+        const wrap = document.createElement('label');
+        wrap.className = 'sg__field';
+        const span = document.createElement('span');
+        span.className = 'sg__label';
+        span.textContent = f.label;
+        const input = document.createElement('input');
+        input.className = 'sg__input';
+        input.type = f.type === 'number' ? 'number' : 'text';
+        input.value = values[current][f.key];
+        input.addEventListener('input', () => {
+          values[current][f.key] = input.value;
+          renderCode();
+        });
+        wrap.appendChild(span);
+        wrap.appendChild(input);
+        fieldsEl.appendChild(wrap);
+      });
+      renderCode();
+    }
+
+    typeBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        current = b.getAttribute('data-sg-type')!;
+        typeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+        renderFields();
+      });
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || '');
+        copyBtn.textContent = 'Đã chép';
+        setTimeout(() => (copyBtn.textContent = 'Sao chép'), 1400);
+      } catch {
+        copyBtn.textContent = 'Không chép được';
+        setTimeout(() => (copyBtn.textContent = 'Sao chép'), 1400);
+      }
+    });
+
+    renderFields();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-sg]').forEach(initSG);
+</script>
+
+<style>
+  .sg {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .sg__hint { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 14px; line-height: 1.5; }
+  .sg__hint code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .sg__types { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .sg__type {
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.13s ease;
+  }
+  .sg__type:hover { border-color: var(--accent); color: var(--accent); }
+  .sg__type.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .sg__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sg__field { display: flex; flex-direction: column; gap: 4px; }
+  .sg__label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+  .sg__input {
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+  }
+  .sg__input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .sg__output { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .sg__output-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .sg__copy {
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.13s ease;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .sg__copy:hover { border-color: var(--accent); color: var(--accent); }
+  .sg__code {
+    margin: 0;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: auto;
+    white-space: pre;
+  }
+</style>

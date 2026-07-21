@@ -57,7 +57,6 @@ const { title, description = 'Khóa đào tạo SEO nội bộ cho nhân sự m�
 
       // --- Đổi giao diện sáng/tối ---
       const themeBtn = document.querySelector('[data-theme-toggle]');
-      const themeIcon = document.querySelector('[data-theme-icon]');
       const themeLabel = document.querySelector('[data-theme-label]');
       function currentTheme() {
         return (
@@ -67,7 +66,6 @@ const { title, description = 'Khóa đào tạo SEO nội bộ cho nhân sự m�
       }
       function paintThemeBtn() {
         const isDark = currentTheme() === 'dark';
-        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
         if (themeLabel) themeLabel.textContent = isDark ? 'Giao diện sáng' : 'Giao diện tối';
       }
       paintThemeBtn();

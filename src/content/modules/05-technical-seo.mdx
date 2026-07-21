@@ -1,11 +1,11 @@
 ---
 order: '05'
 title: 'Technical SEO cơ bản'
-summary: 'Nền tảng kỹ thuật: crawl/index, robots.txt, sitemap, canonical, redirect, cấu trúc URL, structured data, Core Web Vitals và mobile — kèm quy trình audit nhanh.'
+summary: 'Nền tảng kỹ thuật: crawl/index, mã trạng thái HTTP, robots.txt, sitemap, meta robots, canonical, redirect & redirect chain, crawl budget, JavaScript rendering, cấu trúc URL, structured data, HTTPS, Core Web Vitals và mobile — kèm nhiều công cụ tương tác và quy trình audit.'
 pillar: 'Technical'
 level: 'Trung cấp'
 icon: '⚙️'
-readingTime: 18
+readingTime: 28
 source: 'Biên soạn mới'
 ---
 
@@ -14,78 +14,117 @@ import Collapsible from '../../components/Collapsible.astro';
 import CrawlPipeline from '../../components/CrawlPipeline.astro';
 import RobotsTester from '../../components/RobotsTester.astro';
 import CoreWebVitals from '../../components/CoreWebVitals.astro';
+import StatusCodeExplorer from '../../components/StatusCodeExplorer.astro';
+import IndexabilitySimulator from '../../components/IndexabilitySimulator.astro';
+import RedirectChainVisualizer from '../../components/RedirectChainVisualizer.astro';
+import RequestFlow from '../../components/RequestFlow.astro';
+import SchemaGenerator from '../../components/SchemaGenerator.astro';
 import Quiz from '../../components/Quiz.astro';
 import Objectives from '../../components/Objectives.astro';
 import Scenario from '../../components/Scenario.astro';
 import Term from '../../components/Term.astro';
 
-Technical SEO đảm bảo Google **<Term k="crawl">crawl</Term>, <Term k="index">index</Term> và hiển thị** website dễ dàng, và người dùng có trải nghiệm nhanh, ổn định. Nội dung hay đến đâu mà kỹ thuật hỏng thì vẫn không lên hạng. Đây là trụ cột Technical trong quy trình tổng thể.
+Technical SEO đảm bảo Google **<Term k="crawl">crawl</Term>, <Term k="index">index</Term> và hiển thị** website dễ dàng, đồng thời người dùng có trải nghiệm nhanh, ổn định. Nội dung hay đến đâu mà kỹ thuật hỏng thì vẫn không lên hạng. Đây là trụ cột Technical trong quy trình tổng thể — và cũng là phần dễ "âm thầm" phá hỏng cả một website nếu cấu hình sai.
 
 <Callout type="note" title="Ý chính trong 30 giây">
-Technical SEO xoay quanh chuỗi **Crawl → Index → Rank**. Các "công tắc" điều khiển: <Term k="robots" />, <Term k="sitemap" />, meta robots (noindex), <Term k="canonical" />, redirect **301/302**. Cộng thêm: cấu trúc URL phẳng, <Term k="schema">structured data</Term>, **Core Web Vitals** (LCP/INP/CLS) và **mobile-first**. Kết bằng quy trình audit 7 bước.
+Technical SEO xoay quanh chuỗi **Crawl → Index → Rank**. Máy chủ giao tiếp với bot qua **mã trạng thái HTTP**. Các "công tắc" điều khiển: <Term k="robots" />, <Term k="sitemap" />, meta robots (noindex), <Term k="canonical" />, redirect **301/302**. Cộng thêm: crawl budget, cách Google **render JavaScript**, cấu trúc URL phẳng, <Term k="schema">structured data</Term>, **HTTPS**, **Core Web Vitals** (LCP/INP/CLS) và **mobile-first**. Kết bằng quy trình audit.
 </Callout>
 
 <Objectives>
-- Giải thích chuỗi **Crawl → Index → Rank** và cách kiểm tra index.
-- Nêu vai trò robots.txt, sitemap, meta robots, canonical và phân biệt **301 vs 302**.
-- Đọc 3 chỉ số **Core Web Vitals** và biết cách cải thiện cơ bản.
-- Chạy được quy trình **audit technical 7 bước** cho một website.
+- Giải thích chuỗi **Crawl → Index → Rank** và đọc được **mã trạng thái HTTP** theo góc nhìn SEO.
+- Nêu vai trò robots.txt, sitemap, meta robots, canonical và phân biệt **301 vs 302**, phát hiện **redirect chain**.
+- Hiểu **crawl budget** và cách Google xử lý **JavaScript rendering**.
+- Đọc 3 chỉ số **Core Web Vitals**, biết nguyên nhân & cách cải thiện từng chỉ số.
+- Tự sinh được **structured data (JSON-LD)** cơ bản và chạy quy trình **audit technical** cho một website.
 </Objectives>
 
 ## Crawl & Index — nền tảng của mọi thứ
 
-Nhắc lại từ Module 00: Google phải **Crawl** (đọc) rồi **Index** (lưu) thì trang mới có cơ hội xếp hạng. Phần lớn công việc technical xoay quanh việc giúp hai bước này diễn ra trơn tru.
+Nhắc lại từ Module 00: Google phải **Crawl** (đọc) rồi **Index** (lưu) thì trang mới có cơ hội xếp hạng. Phần lớn công việc technical xoay quanh việc giúp hai bước này diễn ra trơn tru — và tránh những cấu hình vô tình chặn chúng.
 
 <CrawlPipeline />
 
 <Callout type="note" title="Cách kiểm tra nhanh một trang đã được index chưa">
-Gõ lên Google: `site:giayviet.com/giay-chay-bo-nam`. Nếu ra kết quả → đã index. Không ra → chưa index, cần kiểm tra nguyên nhân (bị chặn, lỗi, hoặc chưa được crawl). Hoặc dùng công cụ **URL Inspection** trong GSC.
+Gõ lên Google: `site:giayviet.com/giay-chay-bo-nam`. Nếu ra kết quả → đã index. Không ra → chưa index, cần kiểm tra nguyên nhân (bị chặn, lỗi, hoặc chưa được crawl). Chính xác hơn: dùng **URL Inspection** trong GSC để xem trạng thái crawl/index thực tế của từng URL.
+</Callout>
+
+## Mã trạng thái HTTP — ngôn ngữ giữa máy chủ và bot
+
+Mỗi lần Googlebot (hoặc trình duyệt) yêu cầu một URL, máy chủ trả về một **mã trạng thái HTTP** báo chuyện gì đã xảy ra. Đọc đúng mã này là kỹ năng gỡ lỗi technical quan trọng nhất — vì nó cho biết trang có tồn tại, có chuyển hướng, hay đang lỗi.
+
+<StatusCodeExplorer />
+
+<Callout type="tip">
+Nhớ nhanh theo "lớp": **2xx** = ổn, **3xx** = chuyển hướng, **4xx** = lỗi phía trang/URL, **5xx** = lỗi phía máy chủ. Khi audit, ưu tiên xử lý **5xx** (bot bỏ crawl) và **4xx từ link nội bộ** (rò rỉ trải nghiệm + crawl).
 </Callout>
 
 ## Các file & thẻ điều khiển crawl/index
 
 ### robots.txt
 
-File đặt ở gốc website (`giayviet.com/robots.txt`), chỉ dẫn bot được/không được crawl phần nào.
+File đặt ở gốc website (`giayviet.com/robots.txt`), chỉ dẫn bot được/không được crawl phần nào. Nó điều khiển **crawl**, không phải **index**.
 
 ```
 User-agent: *
 Disallow: /gio-hang/
 Disallow: /tai-khoan/
+Disallow: /*?loc=
+Allow: /
 Sitemap: https://giayviet.com/sitemap.xml
 ```
 
 <Callout type="warn">
-`Disallow` chỉ chặn **crawl**, không đảm bảo chặn **index**. Sai lầm nguy hiểm nhất là vô tình `Disallow: /` — chặn toàn bộ website khỏi Google. Luôn kiểm tra kỹ file này khi lên website mới.
+`Disallow` chỉ chặn **crawl**, không đảm bảo chặn **index**: nếu một URL bị Disallow nhưng vẫn có link trỏ tới, Google có thể index nó ở dạng "URL trần" (không mô tả). Sai lầm nguy hiểm nhất là vô tình `Disallow: /` — chặn toàn bộ website. Luôn kiểm tra kỹ file này khi lên website mới hoặc sau khi chuyển từ staging sang production.
 </Callout>
 
-Thử ngay với file robots.txt mẫu bên dưới — gõ một đường dẫn hoặc bấm các nút gợi ý để xem đường dẫn đó **bị chặn** hay **được crawl**:
+Thử ngay với file robots.txt mẫu bên dưới — gõ một đường dẫn hoặc bấm các nút gợi ý để xem đường dẫn đó **bị chặn** hay **được crawl** (luật cụ thể hơn sẽ thắng):
 
 <RobotsTester />
 
 ### XML Sitemap
 
-File liệt kê các URL quan trọng để Google crawl hiệu quả. Khai báo trong GSC và trong robots.txt. Chỉ nên chứa các URL muốn index (không chứa trang bị noindex, redirect, hay lỗi).
+File liệt kê các URL quan trọng để Google crawl hiệu quả. Khai báo trong GSC và trong robots.txt. Nguyên tắc: sitemap **chỉ nên chứa URL trả về 200 và muốn index** — không chứa trang noindex, redirect (3xx), lỗi (4xx/5xx) hay canonical trỏ nơi khác. Sitemap "bẩn" làm Google mất niềm tin và crawl kém hiệu quả.
 
 ### Thẻ meta robots
 
-Đặt trong `<head>` của trang:
+Đặt trong `<head>` của trang, điều khiển **index** (khác với robots.txt điều khiển crawl):
+
 - `index, follow` — cho phép index và đi theo link (mặc định).
-- `noindex` — không index trang này (dùng cho trang cảm ơn, trang lọc trùng lặp...).
+- `noindex` — không index trang này (dùng cho trang cảm ơn, kết quả lọc trùng lặp, trang giỏ hàng...).
+- `nofollow` — không truyền tín hiệu qua link trên trang (ít dùng ở cấp trang).
+
+<Callout type="warn">
+**Nghịch lý noindex + Disallow:** nếu bạn vừa `Disallow` một URL trong robots.txt, vừa đặt `noindex` trong trang, Google **không crawl được nên không bao giờ thấy thẻ noindex** → trang vẫn có thể bị index. Muốn gỡ index chắc chắn: **cho phép crawl** và để `noindex` làm việc.
+</Callout>
 
 ### Canonical
 
-Thẻ `rel="canonical"` chỉ định **URL chuẩn** khi có nhiều URL nội dung giống nhau (VD trang sản phẩm có nhiều tham số lọc). Giúp Google gộp tín hiệu về một URL, tránh trùng lặp và cannibalization (Module 07).
+Thẻ `rel="canonical"` chỉ định **URL chuẩn** khi có nhiều URL nội dung giống nhau (VD trang sản phẩm có tham số lọc/sắp xếp: `?loc=`, `?sort=`). Giúp Google gộp tín hiệu về một URL, tránh trùng lặp và cannibalization (Module 07). Canonical là **gợi ý**, không phải lệnh tuyệt đối — Google có thể chọn URL khác nếu tín hiệu mâu thuẫn.
 
-### Redirect (chuyển hướng)
+### Ghép các tín hiệu lại: URL này có được index không?
 
-| Loại | Ý nghĩa | Khi dùng |
-| :-- | :-- | :-- |
-| **301** | Chuyển hướng **vĩnh viễn** (giữ ~toàn bộ giá trị SEO) | Đổi URL, gộp trang, xóa trang cũ |
-| **302** | Chuyển hướng **tạm thời** | Bảo trì, A/B test ngắn hạn |
+Crawl, robots.txt, meta robots, canonical, sitemap, link nội bộ và chất lượng nội dung **cùng nhau** quyết định số phận một URL. Hãy tự thử: bật/tắt từng tín hiệu và xem URL đi được tới đâu trong chuỗi Phát hiện → Crawl → Index → Xếp hạng.
+
+<IndexabilitySimulator />
+
+## Redirect (chuyển hướng)
+
+| Loại | Ý nghĩa | Truyền giá trị SEO | Khi dùng |
+| :-- | :-- | :-- | :-- |
+| **301** | Chuyển hướng **vĩnh viễn** | Dồn ~toàn bộ | Đổi URL, gộp trang, http→https, bỏ/thêm www |
+| **302** | Chuyển hướng **tạm thời** | Giữ URL gốc, không dồn | Bảo trì ngắn, A/B test, chuyển hướng tạm |
+| **307/308** | Bản HTTP/1.1 của 302/301 | Như 302/301 | Ít gặp thủ công, do server sinh ra |
+
+### Redirect chain — kẻ thù thầm lặng
+
+**Redirect chain** là khi một URL phải qua **nhiều bước** mới tới đích (A → B → C → D). Mỗi hop làm chậm tải, hao **crawl budget** và rò rỉ dần giá trị; xen một 302 vào giữa còn khiến tín hiệu lẫn lộn. Mục tiêu luôn là **1 bước 301 trực tiếp** từ URL cũ tới URL đích cuối.
+
+Thử sửa chuỗi bên dưới — đổi loại từng bước hoặc bấm "Rút gọn":
+
+<RedirectChainVisualizer />
 
 <Callout type="tip">
-Khi xóa hoặc gộp một bài (xem Content Decay ở Module 07), dùng **301** trỏ sang trang liên quan để không mất traffic và không tạo lỗi 404.
+Khi xóa hoặc gộp một bài (xem Content Decay ở Module 07), dùng **301** trỏ **thẳng** sang trang liên quan cuối cùng — đừng trỏ qua một URL trung gian mà bạn biết cũng sẽ redirect tiếp.
 </Callout>
 
 <Quiz
@@ -97,15 +136,81 @@ Khi xóa hoặc gộp một bài (xem Content Decay ở Module 07), dùng **301*
   ]}
 />
 
+## Crawl budget — Google dành bao nhiêu công sức cho site bạn
+
+**Crawl budget** là số lượng URL Googlebot sẵn sàng crawl trên site bạn trong một khoảng thời gian. Với site nhỏ (vài trăm trang) hầu như không cần lo. Nhưng với **e-commerce lớn** (hàng chục nghìn URL, nhiều tham số lọc), lãng phí crawl budget khiến trang mới/quan trọng lâu được index.
+
+Những thứ **ngốn crawl budget** cần dọn:
+
+- URL tham số vô tận từ bộ lọc (`?loc=`, `?sort=`, `?page=`) — chặn crawl hoặc canonical hợp lý.
+- Redirect chain và trang 4xx/5xx.
+- Nội dung trùng lặp, trang phân trang không kiểm soát.
+- Trang chất lượng thấp/mỏng chiếm chỗ.
+
+<Callout type="example">
+GiayViet có bộ lọc tạo ra hàng nghìn URL kiểu `?loc=mau-den&size=42`. Googlebot dành phần lớn thời gian crawl các biến thể này thay vì trang sản phẩm mới. Giải pháp: `Disallow: /*?loc=` trong robots.txt + canonical các biến thể về trang danh mục gốc → crawl budget dồn về trang có giá trị.
+</Callout>
+
+## Cách trình duyệt truy cập & hiển thị website
+
+Từ lúc bạn gõ URL đến khi thấy trang, trình duyệt đi qua một chuỗi bước — chia làm hai nhóm: **mạng** (lấy dữ liệu về) và **hiển thị** (biến dữ liệu thành pixel). Googlebot cũng đi qua chuỗi tương tự. Hiểu chuỗi này giúp bạn lý giải *vì sao trang chậm*, *vì sao layout nhảy*, và *vì sao bot có thể không thấy nội dung*.
+
+Bấm từng bước hoặc bấm "Chạy mô phỏng" để đi qua cả vòng đời:
+
+<RequestFlow />
+
+### Từ URL đến byte đầu tiên (phần mạng)
+
+1. **DNS** — đổi tên miền `giayviet.com` thành địa chỉ IP của máy chủ.
+2. **TCP + TLS** — mở kết nối và thiết lập mã hóa HTTPS (vài vòng khứ hồi tới server).
+3. **HTTP request** — trình duyệt gửi yêu cầu `GET` kèm header (User-Agent, Cookie...).
+4. **Response** — server trả **mã trạng thái** + HTML. Khoảng thời gian tới byte đầu tiên gọi là **TTFB** — TTFB cao là dấu hiệu server/database chậm và sẽ kéo lùi **LCP**.
+
+### Từ HTML đến pixel (phần hiển thị / render)
+
+5. **Parse HTML → DOM** — trình duyệt đọc HTML, dựng cây DOM; gặp CSS/JS/ảnh thì tải thêm.
+6. **CSS → CSSOM → Render tree** — kết hợp DOM với CSS để biết cái gì hiển thị và trông ra sao. CSS và JS đồng bộ **chặn hiển thị** (render-blocking).
+7. **Layout + Paint** — tính vị trí (layout) rồi vẽ pixel (paint). Nội dung tải sau đẩy bố cục = **CLS**.
+8. **JS thực thi** — JavaScript chạy, sửa DOM, gọi API, gắn tương tác. JS nặng làm chậm phản hồi khi bấm/gõ = **INP** kém.
+
+<Callout type="note" title="Mối liên hệ với Core Web Vitals">
+Nhìn lại chuỗi trên: **TTFB + tải/paint nội dung chính → LCP**; **layout nhảy khi tải thêm → CLS**; **JS chặn luồng khi tương tác → INP**. Ba chỉ số Core Web Vitals thực chất đo ba điểm nghẽn trên đường đi này.
+</Callout>
+
+### Googlebot khác trình duyệt ở đâu
+
+Google crawl theo **hai đợt**: đọc **HTML thô** trước, rồi mới **render JavaScript** ở một hàng đợi sau (có độ trễ). Hệ quả cho SEO:
+
+- Nội dung quan trọng (tiêu đề, text, link) nên có sẵn trong **HTML ban đầu** — đừng để phụ thuộc hoàn toàn vào JS mới hiện ra.
+- Website render phía client thuần (**CSR**, kiểu SPA rỗng) dễ bị index chậm hoặc thiếu nội dung. Ưu tiên **SSR** (render phía máy chủ) hoặc **SSG** (tạo tĩnh sẵn — như chính trang đào tạo này).
+- Link điều hướng nên là thẻ `<a href>` thật, không phải `onclick` bằng JS — để bot đi theo được.
+
+<Callout type="tip">
+Kiểm tra nhanh: mở trang, tắt JavaScript (hoặc xem "View Source" thay vì "Inspect") — nếu nội dung chính biến mất thì Google cũng có nguy cơ không thấy. Dùng **URL Inspection → View crawled page** trong GSC để xem Google thực sự render ra gì.
+</Callout>
+
 ## Cấu trúc URL & website
 
 - Cấu trúc phẳng, phân cấp rõ: `giayviet.com/giay-nam/giay-chay-bo` — người dùng và Google đều dễ hiểu.
+- URL ngắn, có dấu gạch nối, không tham số thừa, không ký tự lạ; giữ chữ thường và nhất quán.
 - Mỗi trang cách trang chủ càng ít click càng tốt (lý tưởng ≤ 3 click).
-- Cấu trúc thư mục phản ánh **topic cluster** (Module 04).
+- Cấu trúc thư mục phản ánh **topic cluster** (Module 04); internal link mạnh giúp bot phát hiện & phân bổ giá trị.
+
+## HTTPS & bảo mật
+
+HTTPS là yếu tố xếp hạng (nhẹ) và là **điều kiện tin cậy** cơ bản. Cần đảm bảo:
+
+- Toàn site chạy `https://`, chứng chỉ SSL còn hạn, không lỗi.
+- Không **mixed content**: trang https nhưng còn tải ảnh/script qua http → trình duyệt cảnh báo.
+- Chọn **một** phiên bản chuẩn (https + non-www hoặc www) và 301 mọi biến thể còn lại về đó — tránh Google thấy 4 "website" khác nhau.
 
 ## Structured Data (Schema Markup)
 
-Đoạn mã đánh dấu (thường JSON-LD) giúp Google **hiểu rõ nội dung** và hiển thị **rich result** (kết quả giàu thông tin: sao đánh giá, giá, FAQ...).
+Đoạn mã đánh dấu (thường **JSON-LD**) giúp Google **hiểu rõ nội dung** và hiển thị **rich result** (kết quả giàu thông tin: sao đánh giá, giá, FAQ, breadcrumb...). Rich result không nâng thứ hạng trực tiếp nhưng **tăng CTR** rõ rệt.
+
+Tự sinh thử một đoạn JSON-LD — chọn loại schema, điền thông tin, rồi copy đoạn mã dán vào `<head>`:
+
+<SchemaGenerator />
 
 <Collapsible title="Các loại schema phổ biến cho e-commerce/blog">
 
@@ -116,8 +221,9 @@ Khi xóa hoặc gộp một bài (xem Content Decay ở Module 07), dùng **301*
 | **FAQPage** | Trang có câu hỏi thường gặp | Danh sách Q&A gấp/mở |
 | **BreadcrumbList** | Đường dẫn phân cấp | Breadcrumb trên SERP |
 | **Article** | Bài blog | Hỗ trợ hiển thị tin bài |
+| **Organization / LocalBusiness** | Trang chủ / doanh nghiệp | Thông tin thương hiệu, Knowledge Panel |
 
-Kiểm tra bằng **Rich Results Test** của Google. Rich result giúp tăng CTR dù thứ hạng không đổi.
+Luôn kiểm tra bằng **Rich Results Test** và báo cáo Enhancements trong GSC. Chỉ đánh dấu nội dung **thật sự hiển thị** trên trang — đánh dấu sai (spam schema) có thể bị phạt thủ công.
 
 </Collapsible>
 
@@ -125,42 +231,52 @@ Kiểm tra bằng **Rich Results Test** của Google. Rich result giúp tăng CT
 
 Bộ ba chỉ số Google dùng làm yếu tố xếp hạng (đã gặp ở Module 07):
 
-| Metric | Đo | Tốt | Kém |
-| :-- | :-- | :-- | :-- |
-| **LCP** | Tốc độ tải nội dung chính | &lt; 2,5s | > 4s |
-| **INP** | Độ phản hồi khi tương tác | &lt; 200ms | > 500ms |
-| **CLS** | Độ ổn định bố cục (không nhảy layout) | &lt; 0,1 | > 0,25 |
+| Metric | Đo | Tốt | Cần cải thiện | Kém |
+| :-- | :-- | :-- | :-- | :-- |
+| **LCP** | Tốc độ tải nội dung chính | &lt; 2,5s | 2,5–4s | > 4s |
+| **INP** | Độ phản hồi khi tương tác | &lt; 200ms | 200–500ms | > 500ms |
+| **CLS** | Độ ổn định bố cục (không nhảy layout) | &lt; 0,1 | 0,1–0,25 | > 0,25 |
 
-Ngưỡng "Tốt / Cần cải thiện / Kém" dễ quên khi chỉ đọc bảng. Hãy **tự kéo thử** để cảm nhận: một trang chỉ **Đạt** khi cả ba chỉ số đều ở vùng xanh.
+Ngưỡng dễ quên khi chỉ đọc bảng. Hãy **tự kéo thử** để cảm nhận: một trang chỉ **Đạt** khi cả ba chỉ số đều ở vùng xanh (Google đo theo **phân vị 75%** người dùng thực).
 
 <CoreWebVitals />
 
-**Cách cải thiện thường gặp:** nén & dùng ảnh WebP, lazy-load ảnh, tối ưu/giảm JavaScript, dùng cache & CDN, đặt kích thước cố định cho ảnh/video (tránh CLS). Đo bằng **PageSpeed Insights** và tab Core Web Vitals trong GSC.
+<Collapsible title="Nguyên nhân & cách cải thiện từng chỉ số">
+
+- **LCP kém** (thường do ảnh/hero nặng, server chậm): nén & dùng ảnh **WebP/AVIF**, đặt `width`/`height`, ưu tiên tải ảnh chính (`fetchpriority="high"`), dùng **CDN** & cache, giảm thời gian phản hồi máy chủ (TTFB).
+- **INP kém** (JavaScript chặn luồng chính khi người dùng bấm/gõ): giảm & chia nhỏ JS, bỏ script bên thứ ba không cần, tránh xử lý nặng đồng bộ, dùng `requestIdleCallback`/web worker.
+- **CLS kém** (layout nhảy): luôn đặt **kích thước cố định** cho ảnh/video/iframe/quảng cáo, chừa chỗ trước cho nội dung tải sau, tránh chèn banner đẩy nội dung xuống.
+
+Đo bằng **PageSpeed Insights** (dữ liệu lab + field), tab **Core Web Vitals** trong GSC (dữ liệu người dùng thực từ CrUX), và **Lighthouse** trong Chrome DevTools.
+
+</Collapsible>
 
 ## Mobile-First
 
 Google index theo phiên bản **mobile** của website (mobile-first indexing). Bắt buộc:
 
 - Responsive: hiển thị tốt trên mọi kích thước màn hình.
-- Nút bấm đủ lớn, chữ đủ to, không cần zoom.
-- Nội dung trên mobile phải **đầy đủ** như desktop (đừng ẩn bớt).
+- Nút bấm đủ lớn, chữ đủ to, không cần zoom; vùng chạm không quá sát nhau.
+- Nội dung & structured data trên mobile phải **đầy đủ** như desktop (đừng ẩn bớt để "cho gọn").
 
-## Quy trình audit technical nhanh
+## Quy trình audit technical
 
-<Collapsible title="Checklist audit technical cho người mới">
+<Collapsible title="Checklist audit technical cho người mới" open={true}>
 
-1. **Index:** Kiểm tra `site:domain.com` — số trang index có hợp lý không? Vào GSC → Coverage/Pages xem lỗi.
-2. **Crawl:** Chạy **Screaming Frog** (hoặc Ahrefs Site Audit) để tìm lỗi 404, 5xx, redirect chain, trang noindex ngoài ý muốn.
-3. **robots.txt & sitemap:** Kiểm tra không chặn nhầm, sitemap khai báo đúng trong GSC.
-4. **Tốc độ:** Chạy PageSpeed Insights cho trang chủ + trang sản phẩm chủ lực; ghi lại LCP/INP/CLS.
-5. **Mobile:** Kiểm tra hiển thị trên điện thoại; xem báo cáo Mobile Usability.
-6. **HTTPS:** Toàn site chạy https, không lỗi chứng chỉ, không mixed content.
-7. **Structured data:** Kiểm tra Rich Results Test cho trang sản phẩm/bài viết.
+1. **Index:** Kiểm tra `site:domain.com` — số trang index có hợp lý không? Vào GSC → Pages/Coverage xem lý do trang bị loại.
+2. **Mã trạng thái & crawl:** Chạy **Screaming Frog** (hoặc Ahrefs Site Audit) tìm lỗi 4xx/5xx, redirect chain, trang noindex ngoài ý muốn, canonical sai.
+3. **robots.txt & sitemap:** Không chặn nhầm tài nguyên/trang quan trọng; sitemap sạch (chỉ URL 200) và khai báo đúng trong GSC.
+4. **Redirect:** Không còn chain > 1 hop; mọi biến thể http/www đã 301 về bản chuẩn.
+5. **Tốc độ:** Chạy PageSpeed Insights cho trang chủ + trang sản phẩm chủ lực; ghi lại LCP/INP/CLS ở cả mobile.
+6. **Mobile:** Kiểm tra hiển thị trên điện thoại thật; nội dung đầy đủ như desktop.
+7. **HTTPS:** Toàn site https, chứng chỉ hợp lệ, không mixed content.
+8. **Render:** View Source đảm bảo nội dung chính có trong HTML; kiểm tra JS-rendered qua URL Inspection.
+9. **Structured data:** Rich Results Test cho trang sản phẩm/bài viết; xem Enhancements trong GSC.
 
 </Collapsible>
 
 <Callout type="example">
-Audit GiayViet phát hiện trang sản phẩm có **LCP = 6 giây** (mức Kém) do ảnh chưa nén. Đây chính là điểm rò rỉ khiến tỷ lệ thoát tăng và conversion giảm ở Module 07. Sửa: nén ảnh sang WebP + lazy-load → LCP về ~2,2s.
+Audit GiayViet phát hiện trang sản phẩm có **LCP = 6 giây** (mức Kém) do ảnh chưa nén, cộng một **redirect chain 3 bước** từ URL cũ. Đây chính là điểm rò rỉ khiến tỷ lệ thoát tăng và conversion giảm ở Module 07. Sửa: nén ảnh sang WebP + lazy-load → LCP về ~2,2s; gộp redirect về **1 bước 301** trực tiếp.
 </Callout>
 
 <Scenario title="Vì sao trang mới không lên Google?">
@@ -173,6 +289,8 @@ Có **2 tầng vấn đề** — trang đang kẹt ở cả bước phát hiện
 1. **Không được phát hiện:** không link nội bộ + không nằm trong <Term k="sitemap" /> → Google khó biết trang tồn tại. **Sửa:** thêm internal link từ menu/bài liên quan và khai báo URL trong sitemap.
 2. **Bị chặn index:** thẻ **`noindex`** yêu cầu Google không lưu trang. **Sửa:** gỡ thẻ noindex (đổi thành `index, follow`).
 3. Sau đó dùng **URL Inspection** trong <Term k="gsc" /> để yêu cầu index lại.
+
+Bạn có thể tự dựng lại đúng tình huống này bằng **mô phỏng khả năng index** ở phần trên: đặt Phát hiện = "mồ côi" và Meta robots = "noindex" để thấy trang kẹt ở đâu.
 </Fragment>
 </Scenario>
 
@@ -188,6 +306,15 @@ Có **2 tầng vấn đề** — trang đang kẹt ở cả bước phát hiện
 />
 
 <Quiz
+  question="Bạn muốn Google GỠ một trang khỏi index cho chắc chắn. Cách nào đúng?"
+  options={[
+    { text: 'Vừa Disallow trong robots.txt, vừa đặt noindex', explain: 'Sai — Disallow chặn crawl nên Google không đọc được thẻ noindex; trang vẫn có thể bị index.' },
+    { text: 'Cho phép crawl và đặt thẻ noindex', correct: true, explain: 'Đúng! Google phải crawl được mới thấy noindex để gỡ index. Để trang crawlable + noindex.' },
+    { text: 'Chỉ cần Disallow trong robots.txt là đủ', explain: 'Sai — Disallow chỉ chặn crawl; nếu có link trỏ tới, URL vẫn có thể bị index dạng trần.' },
+  ]}
+/>
+
+<Quiz
   question="Trang sản phẩm có LCP = 3,5s. Theo Core Web Vitals, chỉ số này đang ở mức nào?"
   options={[
     { text: 'Tốt', explain: 'Tốt là khi LCP ≤ 2,5s.' },
@@ -198,8 +325,10 @@ Có **2 tầng vấn đề** — trang đang kẹt ở cả bước phát hiện
 
 ## Checklist ghi nhớ Module 05
 
-- [ ] Hiểu chuỗi **Crawl → Index → Rank** và cách kiểm tra index bằng `site:` và URL Inspection.
-- [ ] Biết vai trò robots.txt, sitemap, meta robots (noindex), canonical.
-- [ ] Phân biệt **301 vs 302** và biết dùng 301 khi gộp/xóa trang.
-- [ ] Nắm 3 chỉ số **Core Web Vitals** và cách cải thiện cơ bản.
-- [ ] Hiểu **mobile-first indexing** và biết chạy quy trình audit 7 bước.
+- [ ] Hiểu chuỗi **Crawl → Index → Rank** và đọc được **mã trạng thái HTTP** (2xx/3xx/4xx/5xx).
+- [ ] Biết vai trò robots.txt (crawl) vs meta robots (index), sitemap, canonical — và nghịch lý noindex + Disallow.
+- [ ] Phân biệt **301 vs 302**, phát hiện & gộp **redirect chain** về 1 bước 301.
+- [ ] Hiểu **crawl budget** và **vòng đời một request** (DNS → TLS → response → DOM → render → JS).
+- [ ] Biết cách Google **render JavaScript** hai đợt và vì sao ưu tiên **SSR/SSG**.
+- [ ] Nắm 3 chỉ số **Core Web Vitals** cùng nguyên nhân & cách cải thiện từng cái.
+- [ ] Sinh được **structured data JSON-LD** cơ bản và chạy quy trình **audit technical**.

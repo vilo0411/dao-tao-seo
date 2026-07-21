@@ -74,13 +74,13 @@ const types = [
       let state: string, msg: string;
       if (exactPct > 30) {
         state = 'bad';
-        msg = `🚫 Nguy cơ Penalty cao — Exact match chiếm ${Math.round(exactPct)}%. Hồ sơ trông như thao túng, cần giảm mạnh exact match.`;
+        msg = `Nguy cơ Penalty cao — Exact match chiếm ${Math.round(exactPct)}%. Hồ sơ trông như thao túng, cần giảm mạnh exact match.`;
       } else if (exactPct > 15 || safePct < 40) {
         state = 'warn';
-        msg = `⚠️ Cần thận trọng — Exact match ${Math.round(exactPct)}%, nhóm an toàn (Brand/Naked/Generic) ${Math.round(safePct)}%. Nên tăng anchor thương hiệu & tự nhiên.`;
+        msg = `Cần thận trọng — Exact match ${Math.round(exactPct)}%, nhóm an toàn (Brand/Naked/Generic) ${Math.round(safePct)}%. Nên tăng anchor thương hiệu & tự nhiên.`;
       } else {
         state = 'ok';
-        msg = `✅ Hồ sơ tự nhiên — Exact match chỉ ${Math.round(exactPct)}%, phần lớn là anchor thương hiệu & tự nhiên. An toàn.`;
+        msg = `Hồ sơ tự nhiên — Exact match chỉ ${Math.round(exactPct)}%, phần lớn là anchor thương hiệu & tự nhiên. An toàn.`;
       }
       verdict.dataset.state = state;
       verdictText.textContent = msg;

@@ -1,0 +1,293 @@
+---
+// Mô phỏng khả năng index — bật/tắt từng tín hiệu technical để xem một URL
+// đi được tới đâu trong chuỗi Phát hiện → Crawl → Index → Xếp hạng, và bị "kẹt" ở đâu.
+// Gom robots.txt, meta robots, canonical, sitemap, internal link, chất lượng nội dung.
+interface Toggle {
+  key: string;
+  label: string;
+  hint: string;
+  options: { value: string; text: string; good: boolean }[];
+}
+const toggles: Toggle[] = [
+  {
+    key: 'discover', label: 'Phát hiện', hint: 'Google có đường nào tìm ra URL không?',
+    options: [
+      { value: 'linked', text: 'Có link nội bộ / trong sitemap', good: true },
+      { value: 'orphan', text: 'Trang mồ côi (không link, không sitemap)', good: false },
+    ],
+  },
+  {
+    key: 'robots', label: 'robots.txt', hint: 'File robots.txt có chặn crawl không?',
+    options: [
+      { value: 'allow', text: 'Allow — cho phép crawl', good: true },
+      { value: 'disallow', text: 'Disallow — chặn crawl', good: false },
+    ],
+  },
+  {
+    key: 'meta', label: 'Meta robots', hint: 'Thẻ trong <head> của trang.',
+    options: [
+      { value: 'index', text: 'index, follow', good: true },
+      { value: 'noindex', text: 'noindex', good: false },
+    ],
+  },
+  {
+    key: 'canonical', label: 'Canonical', hint: 'Thẻ rel="canonical" trỏ về đâu?',
+    options: [
+      { value: 'self', text: 'Tự trỏ về chính URL này', good: true },
+      { value: 'other', text: 'Trỏ sang URL khác', good: false },
+    ],
+  },
+  {
+    key: 'content', label: 'Nội dung', hint: 'Chất lượng & độ độc nhất của nội dung.',
+    options: [
+      { value: 'strong', text: 'Đủ sâu, độc nhất, hữu ích', good: true },
+      { value: 'thin', text: 'Mỏng / trùng lặp', good: false },
+    ],
+  },
+];
+
+const stages = [
+  { key: 'discover', name: 'Phát hiện' },
+  { key: 'crawl', name: 'Crawl' },
+  { key: 'index', name: 'Index' },
+  { key: 'rank', name: 'Xếp hạng tốt' },
+];
+---
+
+<div class="idx" data-idx>
+  <p class="idx__hint">Chỉnh từng tín hiệu bên dưới, xem URL đi được tới đâu trong chuỗi và bị kẹt ở đâu.</p>
+
+  <div class="idx__controls">
+    {toggles.map((t) => (
+      <div class="idx__toggle" data-idx-toggle={t.key}>
+        <div class="idx__toggle-head">
+          <span class="idx__toggle-label">{t.label}</span>
+          <span class="idx__toggle-hint">{t.hint}</span>
+        </div>
+        <div class="idx__seg" role="group" aria-label={t.label}>
+          {t.options.map((o, i) => (
+            <button
+              type="button"
+              class={`idx__opt${i === 0 ? ' is-on' : ''}`}
+              data-idx-opt={o.value}
+              data-good={o.good ? '1' : '0'}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >{o.text}</button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="idx__pipe" aria-hidden="true">
+    {stages.map((s, i) => (
+      <Fragment>
+        <div class="idx__stage" data-idx-stage={s.key}>
+          <span class="idx__stage-dot"></span>
+          <span class="idx__stage-name">{s.name}</span>
+        </div>
+        {i < stages.length - 1 && <span class="idx__stage-arrow">→</span>}
+      </Fragment>
+    ))}
+  </div>
+
+  <div class="idx__verdict" data-idx-verdict aria-live="polite">
+    <span class="idx__verdict-title" data-idx-verdict-title>—</span>
+    <span class="idx__verdict-detail" data-idx-verdict-detail></span>
+  </div>
+</div>
+
+<script>
+  function initIdx(root: HTMLElement) {
+    const state: Record<string, string> = {};
+    const toggles = Array.from(root.querySelectorAll<HTMLElement>('[data-idx-toggle]'));
+
+    toggles.forEach((t) => {
+      const key = t.getAttribute('data-idx-toggle')!;
+      const opts = Array.from(t.querySelectorAll<HTMLButtonElement>('[data-idx-opt]'));
+      state[key] = opts[0].getAttribute('data-idx-opt')!;
+      opts.forEach((o) => {
+        o.addEventListener('click', () => {
+          opts.forEach((x) => {
+            const on = x === o;
+            x.classList.toggle('is-on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          state[key] = o.getAttribute('data-idx-opt')!;
+          evaluate();
+        });
+      });
+    });
+
+    const stageEls: Record<string, HTMLElement> = {};
+    root.querySelectorAll<HTMLElement>('[data-idx-stage]').forEach((el) => {
+      stageEls[el.getAttribute('data-idx-stage')!] = el;
+    });
+    const verdict = root.querySelector<HTMLElement>('[data-idx-verdict]')!;
+    const vTitle = root.querySelector<HTMLElement>('[data-idx-verdict-title]')!;
+    const vDetail = root.querySelector<HTMLElement>('[data-idx-verdict-detail]')!;
+
+    function evaluate() {
+      // Chuỗi phụ thuộc: mỗi bước cần bước trước đạt.
+      const pass: Record<string, boolean> = {};
+      pass.discover = state.discover === 'linked';
+      pass.crawl = pass.discover && state.robots === 'allow';
+      pass.index = pass.crawl && state.meta === 'index' && state.canonical === 'self';
+      pass.rank = pass.index && state.content === 'strong';
+
+      Object.entries(pass).forEach(([k, ok]) => {
+        stageEls[k].dataset.state = ok ? 'ok' : 'no';
+      });
+
+      // Xác định bước kẹt đầu tiên + thông điệp.
+      let level: 'good' | 'warn' | 'bad' = 'good';
+      let title = '';
+      let detail = '';
+
+      if (!pass.discover) {
+        level = 'bad';
+        title = 'Kẹt ngay ở bước Phát hiện';
+        detail = 'Trang mồ côi — không có link nội bộ và không nằm trong sitemap nên Google không biết URL tồn tại. Thêm internal link và khai báo trong sitemap.';
+      } else if (!pass.crawl) {
+        level = 'bad';
+        title = 'Bị chặn ở bước Crawl';
+        detail = 'robots.txt Disallow ngăn Googlebot đọc trang. Lưu ý: nếu vẫn có link trỏ tới, Google có thể index URL "trần" (không mô tả) — và sẽ KHÔNG đọc được thẻ noindex vì đã bị chặn crawl.';
+      } else if (!pass.index) {
+        level = 'bad';
+        if (state.meta === 'noindex') {
+          title = 'Crawl được nhưng bị chặn Index';
+          detail = 'Thẻ meta robots "noindex" yêu cầu Google không lưu trang vào chỉ mục. Gỡ noindex nếu bạn muốn trang xuất hiện trên tìm kiếm.';
+        } else {
+          title = 'Không được Index (do canonical)';
+          detail = 'Canonical trỏ sang URL khác → Google gộp tín hiệu về URL đó và thường không index URL này. Chỉ dùng khi đây đúng là bản trùng lặp.';
+        }
+      } else if (!pass.rank) {
+        level = 'warn';
+        title = 'Được Index nhưng khó lên hạng';
+        detail = 'Đã qua Crawl + Index nhưng nội dung mỏng/trùng lặp → kẹt ở bước Rank, ít có cơ hội lên top. Tăng chiều sâu, tính độc nhất và giá trị cho người đọc.';
+      } else {
+        level = 'good';
+        title = 'Đủ điều kiện được index & có cơ hội xếp hạng';
+        detail = 'Cả 4 bước đều thông: URL được phát hiện, crawl, index và có nội dung đủ mạnh để cạnh tranh thứ hạng.';
+      }
+
+      verdict.dataset.level = level;
+      vTitle.textContent = title;
+      vDetail.textContent = detail;
+    }
+
+    evaluate();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-idx]').forEach(initIdx);
+</script>
+
+<style>
+  .idx {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 20px;
+    margin: 1.6em 0;
+  }
+  .idx__hint { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 16px; }
+
+  .idx__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .idx__toggle {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    padding: 11px 12px;
+  }
+  .idx__toggle-head { margin-bottom: 8px; }
+  .idx__toggle-label { display: block; font-weight: 700; font-size: 0.85rem; }
+  .idx__toggle-hint { display: block; font-size: 0.72rem; color: var(--text-faint); line-height: 1.35; margin-top: 1px; }
+  .idx__seg { display: flex; flex-direction: column; gap: 5px; }
+  .idx__opt {
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.13s ease;
+  }
+  .idx__opt:hover { border-color: var(--accent); }
+  .idx__opt.is-on[data-good='1'] {
+    border-color: var(--tip-icon);
+    background: var(--tip-bg);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .idx__opt.is-on[data-good='0'] {
+    border-color: var(--warn-icon);
+    background: var(--warn-bg);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .idx__pipe {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+  }
+  .idx__stage {
+    flex: 1;
+    min-width: 90px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .idx__stage-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--text-faint);
+    flex: 0 0 auto;
+    transition: background 0.15s ease;
+  }
+  .idx__stage[data-state='ok'] { border-color: var(--tip-border); }
+  .idx__stage[data-state='ok'] .idx__stage-dot { background: var(--tip-icon); }
+  .idx__stage[data-state='no'] { border-color: var(--border); opacity: 0.6; }
+  .idx__stage[data-state='no'] .idx__stage-dot { background: var(--text-faint); }
+  .idx__stage-name { font-size: 0.8rem; font-weight: 650; }
+  .idx__stage-arrow { color: var(--text-faint); flex: 0 0 auto; }
+
+  .idx__verdict {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .idx__verdict[data-level='good'] { border-left-color: var(--tip-icon); background: var(--tip-bg); }
+  .idx__verdict[data-level='warn'] { border-left-color: var(--example-icon); background: var(--example-bg); }
+  .idx__verdict[data-level='bad'] { border-left-color: var(--warn-icon); background: var(--warn-bg); }
+  .idx__verdict-title { font-weight: 700; font-size: 0.96rem; }
+  .idx__verdict-detail { font-size: 0.88rem; line-height: 1.55; color: var(--text-muted); }
+
+  @media (max-width: 560px) {
+    .idx__stage-arrow { transform: rotate(90deg); width: 100%; text-align: center; }
+    .idx__pipe { flex-direction: column; align-items: stretch; }
+    .idx__stage { min-width: 0; }
+  }
+</style>

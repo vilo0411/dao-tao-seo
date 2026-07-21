@@ -39,7 +39,7 @@ const DESC_MAX = 160;
     <div class="serp__preview-label">Hiển thị trên Google:</div>
     <div class="serp__result">
       <div class="serp__url">
-        <span class="serp__favicon" aria-hidden="true">🌐</span>
+        <span class="serp__favicon" aria-hidden="true"></span>
         <span class="serp__url-text">{url}</span>
       </div>
       <div class="serp__title" data-serp-out="title"></div>
@@ -180,9 +180,10 @@ const DESC_MAX = 160;
   .serp__title:hover { text-decoration: underline; }
   .serp__title[data-truncated='1']::after,
   .serp__desc[data-truncated='1']::after {
-    content: ' ✂';
+    content: ' · bị cắt';
     color: #dc2626;
-    font-size: 0.8em;
+    font-size: 0.72em;
+    font-family: var(--font-sans);
   }
   .serp__desc {
     color: #4d5156;

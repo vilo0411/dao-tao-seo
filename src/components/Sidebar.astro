@@ -40,9 +40,8 @@ const total = modules.length;
   <nav class="sidebar__nav" aria-label="Danh sách module">
     <a
       href={url('/')}
-      class={`nav-item nav-item--home ${current === undefined ? 'is-active' : ''}`}
+      class={`nav-item nav-item--plain ${current === undefined ? 'is-active' : ''}`}
     >
-      <span class="nav-item__icon">🏠</span>
       <span class="nav-item__text"><span class="nav-item__title">Trang chủ</span></span>
     </a>
 
@@ -54,23 +53,22 @@ const total = modules.length;
       >
         <span class="nav-item__num">{m.data.order}</span>
         <span class="nav-item__text">
-          <span class="nav-item__title">{m.data.icon} {m.data.title}</span>
+          <span class="nav-item__title">{m.data.title}</span>
         </span>
-        <span class="nav-item__check" aria-hidden="true">✓</span>
+        <span class="nav-item__check" aria-hidden="true"></span>
       </a>
     ))}
 
     <a
       href={url('thuat-ngu')}
-      class={`nav-item nav-item--home ${current === 'thuat-ngu' ? 'is-active' : ''}`}
+      class={`nav-item nav-item--plain ${current === 'thuat-ngu' ? 'is-active' : ''}`}
     >
-      <span class="nav-item__icon">📖</span>
       <span class="nav-item__text"><span class="nav-item__title">Thuật ngữ SEO</span></span>
     </a>
   </nav>
 
   <button class="sidebar__theme" data-theme-toggle aria-label="Đổi giao diện sáng/tối">
-    <span data-theme-icon>🌙</span> <span data-theme-label>Giao diện tối</span>
+    <span data-theme-label>Giao diện tối</span>
   </button>
 </aside>
 
@@ -196,11 +194,9 @@ const total = modules.length;
     border-color: var(--accent);
     color: #fff;
   }
-  .nav-item__icon {
-    flex-shrink: 0;
-    width: 26px;
-    text-align: center;
-    font-size: 1rem;
+  .nav-item--plain {
+    padding-left: 20px;
+    font-weight: 600;
   }
   .nav-item__text { flex: 1; min-width: 0; }
   .nav-item__title {
@@ -221,6 +217,7 @@ const total = modules.length;
     border: 1.5px solid var(--border-strong);
     transition: all 0.15s ease;
   }
+  .nav-item__check::after { content: '✓'; }
   .nav-item.is-done .nav-item__check {
     background: var(--pillar-do-luong);
     border-color: var(--pillar-do-luong);

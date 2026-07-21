@@ -24,7 +24,7 @@ const robotsLines = ['User-agent: *', ...rules.map((r) => `${r.type === 'allow' 
 <div class="robots" data-robots data-rules={JSON.stringify(rules)}>
   <div class="robots__grid">
     <div class="robots__file">
-      <div class="robots__file-head">📄 giayviet.com/robots.txt</div>
+      <div class="robots__file-head">giayviet.com/robots.txt</div>
       <pre class="robots__code">{robotsLines.join('\n')}</pre>
     </div>
 
@@ -106,7 +106,6 @@ const robotsLines = ['User-agent: *', ...rules.map((r) => `${r.type === 'allow' 
       }
       const { allowed, rule } = evaluate(path, rules);
       result.dataset.state = allowed ? 'ok' : 'blocked';
-      icon.textContent = allowed ? '✅' : '🚫';
       text.innerHTML = allowed
         ? `Được crawl — bot của Google có thể đọc trang này.` +
           (rule ? ` <em>(khớp luật <code>${rule.type === 'allow' ? 'Allow' : 'Disallow'}: ${rule.path}</code>)</em>` : ' <em>(không luật nào chặn)</em>')
@@ -215,7 +214,15 @@ const robotsLines = ['User-agent: *', ...rules.map((r) => `${r.type === 'allow' 
   }
   .robots__result[data-state='ok'] { background: var(--tip-bg); border-color: var(--tip-border); }
   .robots__result[data-state='blocked'] { background: var(--warn-bg); border-color: var(--warn-border); }
-  .robots__result-icon { font-size: 1.1rem; flex: 0 0 auto; }
+  .robots__result-icon {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-faint);
+  }
+  .robots__result[data-state='ok'] .robots__result-icon { background: var(--tip-icon); }
+  .robots__result[data-state='blocked'] .robots__result-icon { background: var(--warn-icon); }
   .robots__result :global(code) {
     font-family: var(--font-mono);
     font-size: 0.8em;

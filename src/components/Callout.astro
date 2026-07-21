@@ -7,10 +7,10 @@ interface Props {
 const { type = 'note', title } = Astro.props;
 
 const config = {
-  note: { icon: '💡', label: 'Lưu ý' },
-  example: { icon: '👟', label: 'Ví dụ GiayViet.com' },
-  warn: { icon: '⚠️', label: 'Cảnh báo' },
-  tip: { icon: '✅', label: 'Mẹo thực hành' },
+  note: { label: 'Lưu ý' },
+  example: { label: 'Ví dụ GiayViet.com' },
+  warn: { label: 'Cảnh báo' },
+  tip: { label: 'Mẹo thực hành' },
 };
 const c = config[type];
 const heading = title ?? c.label;
@@ -18,7 +18,7 @@ const heading = title ?? c.label;
 
 <aside class={`callout callout--${type}`}>
   <div class="callout__head">
-    <span class="callout__icon" aria-hidden="true">{c.icon}</span>
+    <span class="callout__dot" aria-hidden="true"></span>
     <span class="callout__title">{heading}</span>
   </div>
   <div class="callout__body">
@@ -29,6 +29,7 @@ const heading = title ?? c.label;
 <style>
   .callout {
     border: 1px solid;
+    border-left-width: 4px;
     border-radius: var(--radius);
     padding: 14px 16px;
     margin: 1.4em 0;
@@ -37,13 +38,20 @@ const heading = title ?? c.label;
   .callout__head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-weight: 650;
     margin-bottom: 6px;
   }
-  .callout__icon {
-    font-size: 1.05rem;
+  .callout__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: 0 0 auto;
   }
+  .callout--note .callout__dot { background: var(--note-icon); }
+  .callout--example .callout__dot { background: var(--example-icon); }
+  .callout--warn .callout__dot { background: var(--warn-icon); }
+  .callout--tip .callout__dot { background: var(--tip-icon); }
   .callout__body :global(p) {
     margin: 0.4em 0;
   }
@@ -61,24 +69,28 @@ const heading = title ?? c.label;
   .callout--note {
     background: var(--note-bg);
     border-color: var(--note-border);
+    border-left-color: var(--note-icon);
   }
   .callout--note .callout__title { color: var(--note-icon); }
 
   .callout--example {
     background: var(--example-bg);
     border-color: var(--example-border);
+    border-left-color: var(--example-icon);
   }
   .callout--example .callout__title { color: var(--example-icon); }
 
   .callout--warn {
     background: var(--warn-bg);
     border-color: var(--warn-border);
+    border-left-color: var(--warn-icon);
   }
   .callout--warn .callout__title { color: var(--warn-icon); }
 
   .callout--tip {
     background: var(--tip-bg);
     border-color: var(--tip-border);
+    border-left-color: var(--tip-icon);
   }
   .callout--tip .callout__title { color: var(--tip-icon); }
 </style>

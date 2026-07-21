@@ -28,7 +28,6 @@ const { steps } = Astro.props;
           data-step-node={i}
         >
           <span class="step__num">{i + 1}</span>
-          {s.icon && <span class="step__icon" aria-hidden="true">{s.icon}</span>}
           <span class="step__title">{s.title}</span>
           {s.sub && <span class="step__sub">{s.sub}</span>}
         </button>
@@ -42,7 +41,7 @@ const { steps } = Astro.props;
       <div class={`step__panel${i === 0 ? ' is-active' : ''}`} data-step-panel={i} role="tabpanel" hidden={i !== 0}>
         <h4 class="step__panel-title">
           <span class="step__panel-num">Bước {i + 1}</span>
-          {s.icon && <span aria-hidden="true">{s.icon}</span>} {s.title}
+          {s.title}
           {s.sub && <span class="step__panel-sub">· {s.sub}</span>}
         </h4>
         <dl class="step__points">
